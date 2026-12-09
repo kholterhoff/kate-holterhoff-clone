@@ -38,7 +38,8 @@ export default function BookShowcase({ book, priority = false }: { book: Book; p
                     “<RichText text={item.quote} />”
                   </blockquote>
                   <figcaption className="mt-1 text-base text-muted">
-                    — {item.name},{' '}
+                    — {item.name}
+                    {item.affiliation ? ` (${item.affiliation})` : ''},{' '}
                     {item.url ? (
                       <a href={item.url} className="prose-link" target="_blank" rel="noopener noreferrer">
                         <RichText text={item.source} />

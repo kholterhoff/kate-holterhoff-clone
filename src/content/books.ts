@@ -10,6 +10,8 @@ export interface Praise {
   /** The quoted words only; *asterisks* set italics. */
   quote: string
   name: string
+  /** The reviewer's institution, as given in the review. */
+  affiliation?: string
   /** Where it appeared, or the person's credential. *Asterisks* set italics. */
   source: string
   url?: string
@@ -42,6 +44,7 @@ export const books: Book[] = [
       {
         quote: 'An important contribution to the study of literature and science. … Highly recommended.',
         name: 'R. D. Morrison',
+        affiliation: 'Morehead State University, emeritus',
         source: '*Choice*',
         url: 'https://www.choice360.org/choice-pick/editors-picks-for-december-2025/',
       },
@@ -49,6 +52,7 @@ export const books: Book[] = [
         quote:
           'A clear and compelling case for why speculation was a crucial part of nineteenth-century evolutionary science.',
         name: 'Neil Hultgren',
+        affiliation: 'California State University, Long Beach',
         source: 'author of *Melodramatic Imperial Writing*',
         url: 'https://www.ohioswallow.com/9780821425961/speculation-and-the-darwinian-method-in-british-romance-fiction-1859-1914/',
       },
@@ -56,12 +60,14 @@ export const books: Book[] = [
         quote:
           'Holterhoff makes a valuable contribution to our understanding of Darwin’s influence on the development of science fiction.',
         name: 'James Hamby',
+        affiliation: 'Middle Tennessee State University',
         source: '*Science Fiction Studies*',
         url: 'https://doi.org/10.1525/sfs.2026.53.3.621',
       },
       {
         quote: 'Her specific concentration on Darwin’s scientific method of speculation … gives her analysis a fresh angle.',
         name: 'Rose O’Malley',
+        affiliation: 'Stevens Institute of Technology',
         source: '*Studies in the Novel*',
         url: 'https://doi.org/10.1353/sdn.2026.a997200',
       },
@@ -75,6 +81,7 @@ export const books: Book[] = [
         quote:
           'Holterhoff succeeds in this expansive work of interdisciplinary literary-historical enquiry, which draws upon a wealth of material and which is meticulously historicised.',
         name: 'Johanna Harrison-Oram',
+        affiliation: 'Royal Holloway, University of London',
         source: '*BAVS Newsletter*',
         url: 'https://www.ohioswallow.com/9780821425961/speculation-and-the-darwinian-method-in-british-romance-fiction-1859-1914/',
       },
@@ -94,6 +101,7 @@ export const books: Book[] = [
         quote:
           'Holterhoff makes an important contribution to illustration studies. … Her generously illustrated book … delights in its tantalizing readings of plates.',
         name: 'Catherine J. Golden',
+        affiliation: 'Skidmore College',
         source: '*Victorian Periodicals Review*',
         url: 'https://doi.org/10.1353/vpr.2022.0034',
       },
