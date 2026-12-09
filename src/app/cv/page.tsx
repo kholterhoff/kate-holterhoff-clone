@@ -100,7 +100,7 @@ export default function CvPage() {
           <p>
             A digital archive that preserves, centralizes, and improves access to the illustrations
             from H. Rider Haggard&rsquo;s novels, making them available in high resolution on any
-            device. The site holds about 1,900 images and is a federated archive with{' '}
+            device. The site holds 2,179 illustrations and is a federated archive with{' '}
             <a href="https://nines.org/" className="prose-link">
               NINES, the Networked Infrastructure for Nineteenth-Century Electronic Scholarship
             </a>
