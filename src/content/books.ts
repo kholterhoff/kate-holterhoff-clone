@@ -25,6 +25,8 @@ export interface Book {
   url: string
   cover: { src: string; width: number; height: number }
   description: string
+  /** Awards and shortlists, shown above the description. */
+  honors?: string[]
   praise: Praise[]
   /** Reviews we know exist but haven't quoted yet. */
   alsoReviewedIn?: { source: string; url?: string }[]
@@ -40,6 +42,7 @@ export const books: Book[] = [
     cover: { src: '/books/speculation-and-the-darwinian-method.jpg', width: 800, height: 1267 },
     description:
       'Darwin built his theory on speculation as much as on observation. This book follows that method into the romance fiction of his era, pairing five kinds of romance (scientific, metaphysical, anthropological, gothic, and utopian) with the ways of reasoning that Victorian science used to imagine what it could not yet prove.',
+    honors: ['Shortlisted for the British Science Fiction Association Award, Best Non-Fiction (Long)'],
     praise: [
       {
         quote: 'An important contribution to the study of literature and science. … Highly recommended.',

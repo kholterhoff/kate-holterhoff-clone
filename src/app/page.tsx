@@ -90,7 +90,12 @@ export default async function Home() {
                 <p className="label mb-3">
                   Latest book · {latestBook.publisher}, {latestBook.year}
                 </p>
-                <h3 className="mb-4 text-xl italic leading-snug">{latestBook.title}</h3>
+                <h3 className="mb-3 text-xl italic leading-snug">{latestBook.title}</h3>
+                {latestBook.honors?.map((honor) => (
+                  <p key={honor} className="mb-4 text-sm font-medium text-accent">
+                    {honor}
+                  </p>
+                ))}
                 {bookPraise ? (
                   <figure className="mb-5 border-l-2 border-accent pl-4">
                     <blockquote className="text-base leading-relaxed">

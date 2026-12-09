@@ -27,6 +27,11 @@ export default function BookShowcase({ book, priority = false }: { book: Book; p
             {book.title}
           </a>
         </h3>
+        {book.honors?.map((honor) => (
+          <p key={honor} className="mb-4 border-l-2 border-accent pl-3 text-base font-medium text-accent">
+            {honor}
+          </p>
+        ))}
         <p className="mb-6 max-w-prose text-muted">{book.description}</p>
 
         {book.praise.length > 0 ? (
