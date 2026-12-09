@@ -25,6 +25,14 @@ export const appearances: Appearance[] = [
     image: '/speaking/stir-trek-2026.jpg',
   },
   {
+    title: 'Darwin, Science and Programming',
+    show: 'The Code with Jason Podcast, ep. 286',
+    url: 'https://www.codewithjason.com/podcast/18436675-286-darwin-science-and-programming-with-kate-holterhoff/',
+    kind: 'guest',
+    date: '2026-01-01',
+    image: '/speaking/code-with-jason-286.jpg',
+  },
+  {
     title: 'A 5-Minute History & Future of Platform Engineering',
     show: 'devopsdays Atlanta 2025, ignite talk',
     url: 'https://devopsdays.org/events/2025-atlanta/program/kate-holterhoff',
