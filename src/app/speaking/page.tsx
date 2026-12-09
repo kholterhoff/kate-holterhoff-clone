@@ -80,15 +80,15 @@ export default async function SpeakingPage() {
         <p className="label mb-4">Public Speaking</p>
         <h1 className="page-title">Talks, podcasts, and video</h1>
         <p className="text-muted">
-          Kate speaks at developer conferences, joins other people&rsquo;s podcasts, and hosts{' '}
+          Kate speaks at developer conferences, guests on podcasts, and hosts{' '}
           <a href="https://monkcast.com/" className="prose-link" target="_blank" rel="noopener noreferrer">
             The MonkCast
           </a>{' '}
-          and video series at{' '}
+          among other{' '}
           <a href="https://redmonk.com/video/" className="prose-link" target="_blank" rel="noopener noreferrer">
-            RedMonk
-          </a>
-          .
+            video series
+          </a>{' '}
+          at RedMonk.
         </p>
       </header>
 
