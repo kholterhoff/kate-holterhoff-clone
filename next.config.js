@@ -1,20 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    unoptimized: false,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "source.unsplash.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-    ],
+    // Header images from Kate's RedMonk posts.
+    remotePatterns: [{ protocol: 'https', hostname: 'redmonk.com', pathname: '/kholterhoff/files/**' }],
   },
-};
+  async redirects() {
+    // Keep links to the old site structure working.
+    return [
+      { source: '/academic', destination: '/cv', permanent: true },
+      { source: '/analyst', destination: '/writing', permanent: true },
+    ]
+  },
+}
 
-module.exports = nextConfig;
+module.exports = nextConfig

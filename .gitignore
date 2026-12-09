@@ -40,6 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# RSS cache
-.rss-cache.json
-.monkcast-cache.json
+
+# Salesforce VS Code extension cache (not part of this site)
+.sfdx/

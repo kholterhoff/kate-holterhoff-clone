@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# kateholterhoff.com
 
-## Getting Started
+Personal site of Kate Holterhoff: writer, scholar, and RedMonk analyst. Built with Next.js and Tailwind CSS, deployed on Netlify.
 
-First, run the development server:
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+|---|---|
+| Publications (feeds both `/writing` and `/cv`) | `src/content/writing.ts` |
+| Book covers, descriptions, reviews and blurbs | `src/content/books.ts` (covers in `public/books/`) |
+| CV appointments, education, courses | `src/content/cv.ts` |
+| Podcast appearances outside The MonkCast | `src/content/podcasts.ts` |
+| Site name, description, nav, newsletter settings | `src/lib/site.ts` |
+| Social links | `src/lib/social-platforms.ts` |
+| Colors and type | `src/app/globals.css`, `tailwind.config.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To add a publication, add an entry to `src/content/writing.ts`. Wrap text in `*asterisks*` for italics. Set `cv` to list it on the CV too.
 
-## Learn More
+## Live feeds
 
-To learn more about Next.js, take a look at the following resources:
+`src/lib/feeds.ts` reads two RSS feeds on the server and caches them for an hour:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Kate's RedMonk blog, shown on `/writing` and the home page.
+- The MonkCast, filtered to episodes that mention Kate, shown on `/podcasts` and the home page.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If a feed is down, its section falls back to a link instead of breaking the page.
 
-## Deploy on Vercel
+## Newsletter
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The signup boxes use Buttondown. The form address lives in `newsletter` in `src/lib/site.ts`. Set `action` to an empty string to hide the boxes.
