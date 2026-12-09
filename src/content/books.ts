@@ -102,6 +102,21 @@ export const books: Book[] = [
     praise: [
       {
         quote:
+          'This interdisciplinary account helps to illuminate a relatively underlit corner of Victorian studies. Holterhoff’s nuanced readings of individual illustrations are rooted in a deep understanding of the novels and their cultural moment.',
+        name: 'Nicholas Daly',
+        affiliation: 'University College Dublin',
+        source: '*Victorian Studies*',
+        url: 'https://doi.org/10.2979/vic.00090',
+      },
+      {
+        quote:
+          'An important step forward in the study of illustration’s role in print production that broadens the field. … Holterhoff’s scholarship is solid, and she is an able writer.',
+        name: 'Robert Jenkins',
+        source: '*Australasian Journal of Victorian Studies*',
+        url: 'https://openjournals.library.sydney.edu.au/AJVS/article/view/17824',
+      },
+      {
+        quote:
           'Holterhoff makes an important contribution to illustration studies. … Her generously illustrated book … delights in its tantalizing readings of plates.',
         name: 'Catherine J. Golden',
         affiliation: 'Skidmore College',

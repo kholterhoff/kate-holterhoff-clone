@@ -334,6 +334,15 @@ export const writing: WritingEntry[] = [
     cv: 'public-writing',
   },
   {
+    title: '‘With feelings which I cannot describe’: How Illustrators of Fin-de-Siècle Romance Fiction Depicted Wonders Surpassing Human Description',
+    url: 'https://romanticillustrationnetwork.com/2022/04/01/with-feelings-which-i-cannot-describe-how-illustrators-of-fin-de-siecle-romance-fiction-depicted-wonders-surpassing-human-description%EF%BF%BC%EF%BF%BC/',
+    venue: '*Romantic Illustration Network*',
+    details: '1 April 2022.',
+    year: 2022,
+    category: 'scholarship',
+    cv: 'public-writing',
+  },
+  {
     title: 'How I Learned to Stop Worrying and Love Engineering Documentation',
     url: 'https://www.neboagency.com/blog/how-i-learned-to-stop-worrying-and-love-engineering-documentation/',
     venue: '*Nebo Blog*',
