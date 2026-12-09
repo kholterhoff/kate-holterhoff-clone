@@ -25,6 +25,14 @@ export const appearances: Appearance[] = [
     image: '/speaking/stir-trek-2026.jpg',
   },
   {
+    title: 'Keynote, Developer Meetup',
+    show: 'Dynatrace Perform 2026',
+    url: 'https://community.dynatrace.com/t/developers-at-perform-2026-and-rock-star-awards/55009',
+    kind: 'talk',
+    date: '2026',
+    image: '/speaking/dynatrace-perform-2026.jpg',
+  },
+  {
     title: 'Darwin, Science and Programming',
     show: 'The Code with Jason Podcast, ep. 286',
     url: 'https://www.codewithjason.com/podcast/18436675-286-darwin-science-and-programming-with-kate-holterhoff/',

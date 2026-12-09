@@ -39,8 +39,9 @@ function MediaCard({ item }: { item: MediaItem }) {
           ) : null}
         </div>
         <p className="meta mb-1">
-          {item.eyebrow ? `${item.eyebrow} · ` : ''}
-          {displayDate(item.date)}
+          {[item.eyebrow, item.eyebrow?.includes(item.date) ? '' : displayDate(item.date)]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
         <h3 className="text-lg leading-snug group-hover:text-accent">{item.title}</h3>
       </a>
