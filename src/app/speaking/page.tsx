@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import MediaGrid, { type MediaItem } from '@/components/MediaGrid'
-import { appearances } from '@/content/podcasts'
-import redmonk from '@/content/redmonk-videos.json'
 import { getMonkCastEpisodes } from '@/lib/feeds'
+import { guestSpots, redmonkVideos, talks } from '@/lib/speaking'
 
 export const revalidate = 3600
 
@@ -12,32 +11,6 @@ export const metadata: Metadata = {
     'Talks, podcast appearances, and video by Kate Holterhoff, including The MonkCast, The Docs Are In, and RedMonk Conversations.',
   alternates: { canonical: '/speaking' },
 }
-
-/** Show names for RedMonk-listed appearances, which only have a post title. */
-function cleanTitle(title: string): string {
-  return title.replace(/\s*\(Kate Holterhoff[^)]*\)\s*$/i, '')
-}
-
-const byDate = (a: MediaItem, b: MediaItem) => b.date.localeCompare(a.date)
-
-type Appearance = MediaItem & { kind: string }
-
-const allAppearances: Appearance[] = [
-  ...appearances.map(({ title, url, date, image, show, kind }) => ({ title, url, date, image, kind, eyebrow: show })),
-  ...redmonk.appearances.map(({ title, url, date, image, kind }) => ({ title: cleanTitle(title), url, date, image, kind })),
-]
-const appearancesOfKind = (kind: string): MediaItem[] =>
-  allAppearances
-    .filter((entry) => entry.kind === kind)
-    .map(({ kind: _kind, ...item }) => item)
-    .sort(byDate)
-
-const redmonkVideos: MediaItem[] = redmonk.videos
-  .map(({ title, url, date, image }) => ({ title, url, date, image }))
-  .sort(byDate)
-
-const talks = appearancesOfKind('talk')
-const guestSpots = appearancesOfKind('guest')
 
 export default async function SpeakingPage() {
   const episodes = await getMonkCastEpisodes(9, { withImages: true })

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import MediaGrid, { type MediaItem } from '@/components/MediaGrid'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import RichText from '@/components/RichText'
 import { books } from '@/content/books'
 import { formatDate, getMonkCastEpisodes, getRedMonkPosts } from '@/lib/feeds'
+import { guestSpots, talks } from '@/lib/speaking'
 
 export const revalidate = 3600
 
@@ -13,10 +15,21 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  const [posts, episodes] = await Promise.all([getRedMonkPosts(3), getMonkCastEpisodes(1)])
+  const [posts, episodes] = await Promise.all([getRedMonkPosts(3), getMonkCastEpisodes(1, { withImages: true })])
   const latestEpisode = episodes[0]
   const latestBook = books[0]
   const bookPraise = latestBook?.praise[0]
+  const speaking: MediaItem[] = [
+    latestEpisode && {
+      title: latestEpisode.title,
+      url: latestEpisode.link,
+      date: latestEpisode.date.slice(0, 10),
+      image: latestEpisode.image,
+      eyebrow: 'The MonkCast',
+    },
+    talks[0],
+    guestSpots[0] && { ...guestSpots[0], eyebrow: guestSpots[0].eyebrow ?? 'Guest appearance' },
+  ].filter((item): item is MediaItem => Boolean(item))
 
   return (
     <div className="space-y-24">
@@ -147,18 +160,20 @@ export default async function Home() {
               </li>
             ))}
           </ul>
-          {latestEpisode ? (
-            <p className="mt-10 text-base text-muted">
-              <span className="label mr-2">Latest episode</span>
-              <a href={latestEpisode.link} className="prose-link" target="_blank" rel="noopener noreferrer">
-                {latestEpisode.title}
-              </a>{' '}
-              on The MonkCast.{' '}
-              <Link href="/speaking" className="prose-link">
-                More episodes
-              </Link>
-            </p>
-          ) : null}
+        </section>
+      ) : null}
+
+      {speaking.length ? (
+        <section aria-labelledby="speaking-heading">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id="speaking-heading" className="label">
+              Latest podcasts and talks
+            </h2>
+            <Link href="/speaking" className="action-link">
+              All public speaking →
+            </Link>
+          </div>
+          <MediaGrid items={speaking} initial={3} />
         </section>
       ) : null}
 
