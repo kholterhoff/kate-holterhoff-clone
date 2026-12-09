@@ -1,21 +1,35 @@
-/** Podcast and video appearances outside The MonkCast. Newest first. */
+/**
+ * Talks and appearances that RedMonk's appearances page doesn't list.
+ * Everything RedMonk does list is pulled into redmonk-videos.json by
+ * scripts/update-redmonk-videos.mjs, so only add outside items here.
+ */
 export interface Appearance {
   title: string
+  /** Event or show. */
   show: string
   url: string
-  role: 'Host' | 'Guest' | 'Speaker'
-  year?: number
-  /** Thumbnail saved in public/speaking/, 1200×630 or similar. */
+  kind: 'talk' | 'guest'
+  /** ISO date (YYYY-MM-DD) or year (YYYY). */
+  date: string
+  /** Image saved in public/speaking/, roughly 1200×630. */
   image?: string
 }
 
 export const appearances: Appearance[] = [
   {
-    title: 'How to Measure Incident Response Success with Honeycomb',
-    show: 'EM360Tech Podcast',
-    url: 'https://em360tech.com/podcasts/honeycomb-measuring-success-incident-response-program',
-    role: 'Host',
-    year: 2023,
-    image: '/speaking/em360-honeycomb-incident-response.webp',
+    title: 'The Vibe Analyst’s Guide to AI Coding: From Autocomplete to Agent Orchestration',
+    show: 'Stir Trek 2026',
+    url: 'https://stirtrek.com/2026/03/26/2026-03-26-Kate_Holterhoff/',
+    kind: 'talk',
+    date: '2026-05-01',
+    image: '/speaking/stir-trek-2026.jpg',
+  },
+  {
+    title: 'A 5-Minute History & Future of Platform Engineering',
+    show: 'devopsdays Atlanta 2025, ignite talk',
+    url: 'https://devopsdays.org/events/2025-atlanta/program/kate-holterhoff',
+    kind: 'talk',
+    date: '2025',
+    image: '/speaking/devopsdays-atlanta-2025.jpg',
   },
 ]

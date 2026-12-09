@@ -1,75 +1,126 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import MediaGrid, { type MediaItem } from '@/components/MediaGrid'
 import { appearances } from '@/content/podcasts'
-import { formatDate, getMonkCastEpisodes } from '@/lib/feeds'
+import redmonk from '@/content/redmonk-videos.json'
+import { getMonkCastEpisodes } from '@/lib/feeds'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Public Speaking',
   description:
-    'Podcasts and conversations hosted by Kate Holterhoff on The MonkCast and elsewhere, about developers, open source, and AI.',
+    'Talks, podcast appearances, and video by Kate Holterhoff, including The MonkCast, The Docs Are In, and RedMonk Conversations.',
   alternates: { canonical: '/speaking' },
 }
 
-function Thumbnail({ src }: { src?: string }) {
-  return (
-    <div className="aspect-[16/9] overflow-hidden border border-rule bg-accent-wash">
-      {src ? (
-        <Image
-          src={src}
-          alt=""
-          width={640}
-          height={360}
-          sizes="(min-width: 768px) 280px, 100vw"
-          className="h-full w-full object-cover"
-        />
-      ) : (
-        <span className="flex h-full items-center justify-center text-sm text-muted">The MonkCast</span>
-      )}
-    </div>
-  )
+/** Show names for RedMonk-listed appearances, which only have a post title. */
+function cleanTitle(title: string): string {
+  return title.replace(/\s*\(Kate Holterhoff[^)]*\)\s*$/i, '')
 }
 
+/** "A RedMonk Conversation: X" reads as just "X" under the series heading. */
+function withoutSeriesName(title: string): string {
+  const short = title.replace(/^(A RedMonk Conversation|RedMonk Quick Take|The Docs Are In)\s*[:–—-]\s*/i, '')
+  return short.charAt(0).toUpperCase() + short.slice(1)
+}
+
+const byDate = (a: MediaItem, b: MediaItem) => b.date.localeCompare(a.date)
+
+type Appearance = MediaItem & { kind: string }
+
+const allAppearances: Appearance[] = [
+  ...appearances.map(({ title, url, date, image, show, kind }) => ({ title, url, date, image, kind, eyebrow: show })),
+  ...redmonk.appearances.map(({ title, url, date, image, kind }) => ({ title: cleanTitle(title), url, date, image, kind })),
+]
+const appearancesOfKind = (kind: string): MediaItem[] =>
+  allAppearances
+    .filter((entry) => entry.kind === kind)
+    .map(({ kind: _kind, ...item }) => item)
+    .sort(byDate)
+
+const talks = appearancesOfKind('talk')
+const guestSpots = appearancesOfKind('guest')
+
+const series: { id: string; title: string; description: string }[] = [
+  {
+    id: 'docs-are-in',
+    title: 'The Docs Are In',
+    description: 'Kate’s series on documentation, academia, and the people who move between them.',
+  },
+  {
+    id: 'conversations',
+    title: 'RedMonk Conversations',
+    description: 'Long-form interviews with founders, maintainers, and engineers.',
+  },
+  {
+    id: 'quick-takes',
+    title: 'Quick Takes',
+    description: 'Short analysis from the floor of developer conferences.',
+  },
+  {
+    id: 'what-is',
+    title: 'What Is / How To',
+    description: 'Explainers on new developer technology.',
+  },
+  { id: 'other', title: 'More video', description: '' },
+]
+
 export default async function SpeakingPage() {
-  const episodes = await getMonkCastEpisodes(10, { withImages: true })
+  const episodes = await getMonkCastEpisodes(9, { withImages: true })
+  const monkcast: MediaItem[] = episodes.map((episode) => ({
+    title: episode.title,
+    url: episode.link,
+    date: episode.date.slice(0, 10),
+    image: episode.image,
+  }))
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-20">
       <header className="max-w-prose">
         <p className="label mb-4">Public Speaking</p>
-        <h1 className="page-title">Podcasts and conversations</h1>
+        <h1 className="page-title">Talks, podcasts, and video</h1>
         <p className="text-muted">
-          Kate regularly hosts{' '}
+          Kate speaks at developer conferences, joins other people&rsquo;s podcasts, and hosts{' '}
           <a href="https://monkcast.com/" className="prose-link" target="_blank" rel="noopener noreferrer">
             The MonkCast
+          </a>{' '}
+          and video series at{' '}
+          <a href="https://redmonk.com/video/" className="prose-link" target="_blank" rel="noopener noreferrer">
+            RedMonk
           </a>
-          , RedMonk&rsquo;s podcast, talking with the people building developer tools, open
-          source projects, and AI systems.
+          .
         </p>
       </header>
 
+      {talks.length > 0 ? (
+        <section aria-labelledby="talks-heading">
+          <h2 id="talks-heading" className="section-title mb-8">
+            Talks
+          </h2>
+          <MediaGrid items={talks} />
+        </section>
+      ) : null}
+
+      {guestSpots.length > 0 ? (
+        <section aria-labelledby="guest-heading">
+          <h2 id="guest-heading" className="section-title mb-8">
+            Guest appearances
+          </h2>
+          <MediaGrid items={guestSpots} />
+        </section>
+      ) : null}
+
       <section aria-labelledby="monkcast-heading">
-        <h2 id="monkcast-heading" className="section-title">
-          Recent episodes of The MonkCast
-        </h2>
-        {episodes.length > 0 ? (
-          <ul className="divide-y divide-rule border-y border-rule">
-            {episodes.map((episode) => (
-              <li key={episode.link} className="grid gap-5 py-8 md:grid-cols-[17.5rem_1fr] md:gap-8">
-                <Thumbnail src={episode.image} />
-                <div>
-                  <p className="meta mb-2">{formatDate(episode.date)}</p>
-                  <h3 className="mb-2 text-xl leading-snug">
-                    <a href={episode.link} className="prose-link" target="_blank" rel="noopener noreferrer">
-                      {episode.title}
-                    </a>
-                  </h3>
-                  <p className="line-clamp-3 text-base text-muted">{episode.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="monkcast-heading" className="section-title mb-0">
+            The MonkCast
+          </h2>
+          <a href="https://monkcast.com/" className="action-link" target="_blank" rel="noopener noreferrer">
+            All episodes →
+          </a>
+        </div>
+        {monkcast.length > 0 ? (
+          <MediaGrid items={monkcast} initial={9} />
         ) : (
           <p className="text-muted">
             Episodes are available at{' '}
@@ -79,38 +130,37 @@ export default async function SpeakingPage() {
             .
           </p>
         )}
-        <p className="mt-6">
-          <a href="https://monkcast.com/" className="action-link" target="_blank" rel="noopener noreferrer">
-            All episodes →
-          </a>
-        </p>
       </section>
 
-      {appearances.length > 0 ? (
-        <section aria-labelledby="elsewhere-heading">
-          <h2 id="elsewhere-heading" className="section-title">
-            Elsewhere
+      <section aria-labelledby="redmonk-video-heading" className="space-y-14">
+        <div className="max-w-prose">
+          <h2 id="redmonk-video-heading" className="section-title">
+            Video at RedMonk
           </h2>
-          <ul className="divide-y divide-rule border-y border-rule">
-            {appearances.map((appearance) => (
-              <li key={appearance.url} className="grid gap-5 py-8 md:grid-cols-[17.5rem_1fr] md:gap-8">
-                <Thumbnail src={appearance.image} />
-                <div>
-                  <p className="label mb-2">
-                    {appearance.show} · {appearance.role}
-                    {appearance.year ? ` · ${appearance.year}` : ''}
-                  </p>
-                  <h3 className="text-xl leading-snug">
-                    <a href={appearance.url} className="prose-link" target="_blank" rel="noopener noreferrer">
-                      {appearance.title}
-                    </a>
-                  </h3>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+          <p className="text-muted">
+            More at{' '}
+            <a href="https://redmonk.com/video/" className="prose-link" target="_blank" rel="noopener noreferrer">
+              redmonk.com/video
+            </a>
+            .
+          </p>
+        </div>
+        {series.map(({ id, title, description }) => {
+          const items: MediaItem[] = redmonk.videos
+            .filter((video) => video.series === id)
+            .map((video) => ({ ...video, title: withoutSeriesName(video.title) }))
+          if (items.length === 0) return null
+          return (
+            <section key={id} aria-labelledby={`${id}-heading`}>
+              <h3 id={`${id}-heading`} className="mb-1 text-2xl">
+                {title}
+              </h3>
+              {description ? <p className="mb-6 text-base text-muted">{description}</p> : <div className="mb-6" />}
+              <MediaGrid items={items} />
+            </section>
+          )
+        })}
+      </section>
     </div>
   )
 }

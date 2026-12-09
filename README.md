@@ -16,7 +16,8 @@ npm run dev
 | Publications (feeds both `/writing` and `/cv`) | `src/content/writing.ts` |
 | Book covers, descriptions, reviews and blurbs | `src/content/books.ts` (covers in `public/books/`) |
 | CV appointments, education, courses | `src/content/cv.ts` |
-| Podcast and speaking appearances outside The MonkCast | `src/content/podcasts.ts` (images in `public/speaking/`) |
+| Talks and appearances RedMonk doesn't list | `src/content/podcasts.ts` (images in `public/speaking/`) |
+| RedMonk videos and appearances (generated) | `src/content/redmonk-videos.json` |
 | Site name, description, nav, newsletter settings | `src/lib/site.ts` |
 | Social links | `src/lib/social-platforms.ts` |
 | Colors and type | `src/app/globals.css`, `tailwind.config.ts` |
@@ -31,6 +32,19 @@ To add a publication, add an entry to `src/content/writing.ts`. Wrap text in `*a
 - The MonkCast, filtered to episodes that mention Kate, shown on `/speaking` and the home page.
 
 If a feed is down, its section falls back to a link instead of breaking the page.
+
+## Public Speaking page
+
+`/speaking` combines three sources:
+
+- The MonkCast, read live from its feed, with covers from each episode's show-notes page.
+- `src/content/redmonk-videos.json`: every video on [redmonk.com/video](https://redmonk.com/video/) featuring Kate (The Docs Are In, RedMonk Conversations, Quick Takes, and more), plus her guest spots from [RedMonk's appearances page](https://redmonk.com/blog/category/appearances/). Regenerate it with:
+
+  ```bash
+  node scripts/update-redmonk-videos.mjs
+  ```
+
+- `src/content/podcasts.ts`: talks and appearances RedMonk doesn't list. Add these by hand.
 
 ## Newsletter
 

@@ -1,0 +1,720 @@
+{
+  "updated": "2026-12-09",
+  "appearances": [
+    {
+      "title": "Dev Propulsion Labs podcast with Dr. Kate Holterhoff",
+      "url": "https://redmonk.com/blog/2026/07/14/dev-propulsion-labs-podcast-with-dr-kate-holterhoff/",
+      "date": "2026-07-14",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2026/07/Screenshot-2026-07-14-at-3.22.43-PM-1101x627.png"
+    },
+    {
+      "title": "Move faster, ship safer: RedMonk’s analysis on how leading engineering teams use agentic AI",
+      "url": "https://redmonk.com/blog/2026/06/12/move-faster-ship-safer-redmonks-analysis-on-how-leading-engineering-teams-use-agentic-ai/",
+      "date": "2026-06-12",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2026/06/1781201405033-502x627.jpeg"
+    },
+    {
+      "title": "Ep. 35 | Decoding Developer Trends: Inside the Life of a Developer-Focused Analyst with Kate Holterhoff by Overcommitted",
+      "url": "https://redmonk.com/blog/2025/11/25/ep-35-decoding-developer-trends-inside-the-life-of-a-developer-focused-analyst-with-kate-holterhoff-by-overcommitted/",
+      "date": "2025-11-25",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2025/11/43243169-1746559461812-2dc09f7562646.jpg"
+    },
+    {
+      "title": "Jago Macleod, Gari Singh, Google & Kate Holterhoff, RedMonk | KubeCon + CloudNativeCon NA 2025",
+      "url": "https://redmonk.com/blog/2025/11/21/jago-macleod-gari-singh-google-kate-holterhoff-redmonk-kubecon-cloudnativecon-na-2025/",
+      "date": "2025-11-21",
+      "kind": "talk",
+      "image": "https://redmonk.com/wp-content/uploads/2025/11/Screenshot-2025-11-21-at-11.01.33-AM-1130x627.png"
+    },
+    {
+      "title": "Between 2 Servers – S1E2 – Not THAT Hasselhoff feat. Dr. Kate Holterhoff",
+      "url": "https://redmonk.com/blog/2025/04/25/between-2-servers-s1e2-not-that-hasselhoff-feat-dr-kate-holterhoff/",
+      "date": "2025-04-25",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2025/04/Thumbnails-between-2-servers-S1-02-1115x627.jpg"
+    },
+    {
+      "title": "Kate Holterhoff: From Front-End Engineering to Developer Advocacy",
+      "url": "https://redmonk.com/blog/2024/10/16/kate-holterhoff-from-front-end-engineering-to-developer-advocacy/",
+      "date": "2024-10-16",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2024/10/maintainable-cover-robby-mid.jpg"
+    },
+    {
+      "title": "Frontend Developers: the Newest New Kingmakers with Kate Holterhoff from RedMonk",
+      "url": "https://redmonk.com/blog/2024/07/26/frontend-developers-the-newest-new-kingmakers-with-kate-holterhoff-from-redmonk/",
+      "date": "2024-07-26",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2024/07/Screenshot-2024-07-26-at-12.43.02-PM-903x627.png"
+    },
+    {
+      "title": "Software Snack Bites – State of Developer Tooling (James Governor & Kate Holterhoff)",
+      "url": "https://redmonk.com/blog/2024/03/12/software-snack-bites-state-of-developer-tooling-james-governor-kate-holterhoff/",
+      "date": "2024-03-12",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2024/03/c54a4cda-60c2-4115-b964-f66bdf8a33a3_898x892.jpg"
+    },
+    {
+      "title": "Whiskey Web and Whatnot 112: The Framework Wars, Certifications, and Cincinnati Chili with Dr. Kate Holterhoff",
+      "url": "https://redmonk.com/blog/2023/10/12/whiskey-web-and-whatnot-112-the-framework-wars-certifications-and-cincinnati-chili-with-dr-kate-holterhoff/",
+      "date": "2023-10-12",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2023/10/Screenshot-2023-10-12-at-4.44.13-PM-1200x622.png"
+    },
+    {
+      "title": "Just Work Episode 7: a talk with Kate Holterhoff",
+      "url": "https://redmonk.com/blog/2023/06/13/just-work-episode-7-a-talk-with-kate-holterhoff/",
+      "date": "2023-06-13",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2023/06/Ff2DzWnVQAAT5tY.png"
+    },
+    {
+      "title": "Upskilling in Today’s Job Market (Kate Holterhoff Keynote at SADA Groundschool)",
+      "url": "https://redmonk.com/blog/2023/03/23/upskilling-in-todays-job-market-kate-holterhoff-keynote-at-sada-groundschool/",
+      "date": "2023-03-23",
+      "kind": "talk",
+      "image": "https://redmonk.com/wp-content/uploads/2023/03/Screenshot-2023-03-23-at-12.33.31-PM-1127x627.png"
+    },
+    {
+      "title": "Measuring the Success of an Incident Response Program (Kate Holterhoff w/ Honeycomb)",
+      "url": "https://redmonk.com/blog/2023/03/02/measuring-the-success-of-an-incident-response-program-kate-holterhoff-w-honeycomb/",
+      "date": "2023-03-02",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2023/02/Honeycomb-Kate-Holterhoff-Fred-Hebert-Podcast-Thumbnail.jpg"
+    },
+    {
+      "title": "DevRel: Kate Holterhoff on Scaling Developer Success by Peritus.ai",
+      "url": "https://redmonk.com/blog/2022/11/09/devrel-kate-holterhoff-on-scaling-developer-success-by-peritus-ai/",
+      "date": "2022-11-09",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2022/11/1321.png"
+    },
+    {
+      "title": "Interlacing Literature, Academia, and Tech: Kate Holterhoff on Screaming in the Cloud",
+      "url": "https://redmonk.com/blog/2022/04/28/interlacing-literature-academia-and-tech-kate-holterhoff-on-screaming-in-the-cloud/",
+      "date": "2022-04-28",
+      "kind": "guest",
+      "image": "https://redmonk.com/wp-content/uploads/2022/04/SITC-Kate-Holterhoff.png"
+    }
+  ],
+  "videos": [
+    {
+      "title": "RedMonk Quick Take: AWS Amplify Gen 3",
+      "url": "https://redmonk.com/videos/qt-aws-amplify-gen3/",
+      "date": "2026-12-07",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/12/reinvent26-Kate-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: AWS re:Invent 2026",
+      "url": "https://redmonk.com/videos/qt-aws-reinvent-2026/",
+      "date": "2026-12-04",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/12/reinvent26-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: RedMonk Agent Activity Index",
+      "url": "https://redmonk.com/videos/qt-aai/",
+      "date": "2026-11-19",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/11/Agent-Activity-Index-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Cloudflare Connect 2026",
+      "url": "https://redmonk.com/videos/qt-cloudflare-connect-2026/",
+      "date": "2026-10-27",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/10/QTCloudflareConnect26-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Chainguard Assemble 2026",
+      "url": "https://redmonk.com/videos/qt-chainguard-assemble-london-2026/",
+      "date": "2026-10-26",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/10/QTChainguardAssemble26-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Preview: IBM TechXchange 2026",
+      "url": "https://redmonk.com/videos/ibm-techxchange-2026/",
+      "date": "2026-10-14",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/10/TXC26RMPreview-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Fastly Xcelerate NY 2026",
+      "url": "https://redmonk.com/videos/qt-fastly-xcelerate-ny-2026/",
+      "date": "2026-09-23",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/09/FastlyXcelerateNY26-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Microsoft Build 2026",
+      "url": "https://redmonk.com/videos/qt-microsoft-build-2026/",
+      "date": "2026-06-09",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/06/MSBuild26QT-1115x627.jpg"
+    },
+    {
+      "title": "What is a Trusted Data Foundation? How to Build Agentic Applications with Couchbase",
+      "url": "https://redmonk.com/videos/what-is-a-trusted-data-foundation-how-to-build-agentic-applications-with-couchbase/",
+      "date": "2026-06-04",
+      "series": "what-is",
+      "image": "https://redmonk.com/wp-content/uploads/2026/05/wihtCouchbase-1113x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: IBM Think 2026 3",
+      "url": "https://redmonk.com/videos/qt-ibm-think-2026-3/",
+      "date": "2026-05-19",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/05/QTSOGThink26-1115x627.png"
+    },
+    {
+      "title": "RedMonk Quick Take: Red Hat Summit 2026",
+      "url": "https://redmonk.com/videos/qt-red-hat-summit-2026/",
+      "date": "2026-05-18",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/05/QTRedHatSummit26-1115x627.png"
+    },
+    {
+      "title": "RedMonk Quick Take: IBM Think 2026 2",
+      "url": "https://redmonk.com/videos/qt-ibm-think-2026-2/",
+      "date": "2026-05-15",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/05/IBMThink26-2-1115x627.png"
+    },
+    {
+      "title": "RedMonk Quick Take: IBM Think 2026",
+      "url": "https://redmonk.com/videos/qt-ibm-think-2026/",
+      "date": "2026-05-08",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/05/QTIBM.Think26jpg-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Google Cloud Next 2026",
+      "url": "https://redmonk.com/videos/qt-google-cloud-next-2026/",
+      "date": "2026-04-30",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2026/04/QTGoogleCloudNext26-1115x627.jpg"
+    },
+    {
+      "title": "Opinionated Infrastructure: The Restaurant Rule: Why the Best Packager Wins in Observability",
+      "url": "https://redmonk.com/videos/restaurant-rule-why-the-best-packager-wins-in-observability/",
+      "date": "2026-04-23",
+      "series": "other",
+      "image": "https://redmonk.com/wp-content/uploads/2026/04/OI-Dynatrace-Restaurant-1144x627.png"
+    },
+    {
+      "title": "Chopping Wood, Carrying Water: VMware by Broadcom’s Open Source Story at KubeCon EU 2026 with Zach Shepherd and Dilpreet Bindra",
+      "url": "https://redmonk.com/videos/vmware-by-broadcoms-open-source-story-at-kubecon-eu-2026/",
+      "date": "2026-04-02",
+      "series": "other",
+      "image": "https://redmonk.com/wp-content/uploads/2026/04/Zach-Dilpreet-1115x627.jpg"
+    },
+    {
+      "title": "Opinionated Infrastructure: Getting AI Fit, A Guide to Proactive Observability with Alois Reitbauer",
+      "url": "https://redmonk.com/videos/getting-ai-fit-a-guide-to-proactive-observability/",
+      "date": "2026-03-17",
+      "series": "other",
+      "image": "https://redmonk.com/wp-content/uploads/2026/03/OI_AI_Fit-1123x627.png"
+    },
+    {
+      "title": "Opinionated Infrastructure: Understanding the City without Memorizing the Map with Alois Reitbauer",
+      "url": "https://redmonk.com/videos/understanding-the-city-without-memorizing-the-map/",
+      "date": "2026-03-13",
+      "series": "other",
+      "image": "https://redmonk.com/wp-content/uploads/2026/03/OI_London_Eye-1130x627.png"
+    },
+    {
+      "title": "A New Take on the Terminal with Zach Lloyd",
+      "url": "https://redmonk.com/videos/zach-lloyd/",
+      "date": "2025-12-16",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/12/Zach-Lloyd-1115x627.png"
+    },
+    {
+      "title": "From Light Bulbs to Large Language Models: Jamie Dobson on Technology’s Relay Race Through History",
+      "url": "https://redmonk.com/videos/jamie-dobson/",
+      "date": "2025-12-09",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/12/Jamie-1115x627.jpg"
+    },
+    {
+      "title": "Alex Russell on PWAs, App Stores, and Mobile Performance",
+      "url": "https://redmonk.com/videos/alex-russell/",
+      "date": "2025-11-24",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/11/MonkCast-Alex-Russell-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Java at 30 with Sharat Chander",
+      "url": "https://redmonk.com/videos/rmc-java-30-sharat-chander/",
+      "date": "2025-11-20",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/11/MonkCast-Guest-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: David Mytton on Arcjet’s Vision for Developer Security",
+      "url": "https://redmonk.com/videos/rmc-david-mytton/",
+      "date": "2025-11-18",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/11/David-Mytton-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Fear is the Startup Killer: Jack Bridger on Founders, Differentiation, & DevTools",
+      "url": "https://redmonk.com/videos/rmc-jack-bridger/",
+      "date": "2025-11-13",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/10/MonkCast-Guest-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Why the Python Software Foundation Withdrew a $1.5 Million US Government Grant Proposal (with Deb Nicholson)",
+      "url": "https://redmonk.com/videos/rmc-deb-nicholson-psf/",
+      "date": "2025-11-07",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/11/MonkCast-Guest-Thumbnail-1-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Austin Parker on AI, Olly, & OTel",
+      "url": "https://redmonk.com/videos/rmc-austin-parker/",
+      "date": "2025-10-23",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/09/Austin-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation — “Good docs are still good docs”: AX, DX, & LLMs (with Taylor Barnett-Torabi & Lyle Schemmerling)",
+      "url": "https://redmonk.com/videos/rmc-taylor-barnett-torabi-lyle-schemmerling/",
+      "date": "2025-09-30",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/09/Taylor-Lyle-1-1115x627.png"
+    },
+    {
+      "title": "RedMonk Quick Take: IBM TechXchange 2025",
+      "url": "https://redmonk.com/videos/rqt-ibm-techxchange-2025/",
+      "date": "2025-09-12",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2025/09/Techxchange-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Tales from Agency Life (with Emily Winck and Jess Burns)",
+      "url": "https://redmonk.com/videos/emily-winck-jess-burns/",
+      "date": "2025-09-04",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/08/Emily-Jess-1-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Jason Torres on Developer Hiring, Community, & Content",
+      "url": "https://redmonk.com/videos/jason-torres/",
+      "date": "2025-08-05",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/07/Jason-Torres-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: How Shawn (swyx) Wang Defines the AI Engineer",
+      "url": "https://redmonk.com/videos/shawn-swyx-wang-ai-engineer/",
+      "date": "2025-07-23",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/07/Swyx-MonkCast-Guest-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Jeremy Meiss on DevRel & the Mire of Ineffables",
+      "url": "https://redmonk.com/videos/jeremy-meiss/",
+      "date": "2025-07-17",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/07/JeremyMeiss-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Daniel Roe on Vercel’s NuxtLabs Acquisition",
+      "url": "https://redmonk.com/videos/rmc-daniel-roe/",
+      "date": "2025-07-10",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/07/Daniel-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Bob Quillin talks Observability, OpenTelemetry & ControlTheory",
+      "url": "https://redmonk.com/videos/rmc-bob-quillin/",
+      "date": "2025-06-30",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/06/Bob-Quillin-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Jacob Leverich on Observe & the Future of Observability",
+      "url": "https://redmonk.com/videos/rmc-jacob-leverich/",
+      "date": "2025-06-23",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/06/Thumbnail-Leverich-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Matt Klein on why Mobile Observability Lags Behind Server Observability",
+      "url": "https://redmonk.com/videos/rmc-matt-klein-mobile-observability/",
+      "date": "2025-06-09",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/05/matt-klein-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Ori Saporta on the Architect’s Role In Crisis",
+      "url": "https://redmonk.com/videos/rmc-ori-saporta/",
+      "date": "2025-06-05",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/06/MonkCast-Saporta-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Justin Reock on Why Java Devs Use Apache ActiveMQ",
+      "url": "https://redmonk.com/videos/rmc-justin-reock/",
+      "date": "2025-05-28",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/05/MonkCast-Justin-Reock-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Do Frontend Developers Want Frontend Observability? (with Todd Gardner)",
+      "url": "https://redmonk.com/videos/rmc-frontend-observability-todd-gardner/",
+      "date": "2025-04-22",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/04/MonkCast-Todd-Gardner-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Science Fiction, the Hacker Ethic, & We Just Build Hammers (with Coraline Ada Ehmke)",
+      "url": "https://redmonk.com/videos/rmc-coraline-ada-ehmke/",
+      "date": "2025-04-15",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/04/MonkCast-Ehmke-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation with John O’Hara, Inventor of AMQP, on Why Standards are Worth Persevering With",
+      "url": "https://redmonk.com/videos/rmc-john-ohara/",
+      "date": "2025-04-07",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/04/Ohara-MonkCast-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: RabbitMQ Was Designed for the Cloud Era (with Alexis Richardson)",
+      "url": "https://redmonk.com/videos/rmc-alexis-richardson/",
+      "date": "2025-03-31",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/Richardson-MonkCast-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Andrew Hutchings on the WordPress War",
+      "url": "https://redmonk.com/videos/andrew-hutchings/",
+      "date": "2025-03-24",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/03/Hutchings-Monkcast-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Ram Iyengar on DevX at Cloud Foundry from cf push to Korifi",
+      "url": "https://redmonk.com/videos/ram-iyengar-cloud-foundry/",
+      "date": "2025-03-20",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/03/Iyengar-thumbnail-1-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Cloud Foundry’s Paketo Buildpacks (with Ram Iyengar)",
+      "url": "https://redmonk.com/videos/ram-iyengar/",
+      "date": "2025-03-18",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/03/Iyengar-thumbnail-2-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Thomas Dohmke Chats AI Agents and Shower Coding",
+      "url": "https://redmonk.com/videos/rmc-thomas-dohmke-chats-ai-agents-and-shower-coding/",
+      "date": "2025-03-13",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/03/Thomas-Dohmke-Chats-AI-Agents-and-Shower-Coding-Thumbnail-D2-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: How GitHub is Getting Beginners into Git (with Kedasha Kerr and Andrea Griffiths)",
+      "url": "https://redmonk.com/videos/kedasha-kerr-and-andrea-griffiths/",
+      "date": "2025-02-27",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/Kerr-Griffiths-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Jason Lengstorf from Screamo to CodeTV",
+      "url": "https://redmonk.com/videos/jason-lengstorf/",
+      "date": "2025-02-24",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/Lengstorf-thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: How GitHub Education Aspires to Reach 1 Billion Developers (with Avni Khatri Fein)",
+      "url": "https://redmonk.com/videos/avni-khatri-fein/",
+      "date": "2025-02-20",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/Fein-thumb-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Making Container Isolation a Reality with Alex Zenla",
+      "url": "https://redmonk.com/videos/alex-zenla/",
+      "date": "2025-02-13",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/Zenla-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation with Derek Collison, “the Forrest Gump of Messaging”",
+      "url": "https://redmonk.com/videos/derek-collison/",
+      "date": "2025-02-10",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/CollisonThumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Cassidy Williams Talks Companionable Coding & GitHub Copilot",
+      "url": "https://redmonk.com/videos/cassidy-williams/",
+      "date": "2025-02-03",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/02/williams-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Zack Chapple on Zephyr Cloud, Micro Frontends, and Module Federation",
+      "url": "https://redmonk.com/videos/zack-chapple/",
+      "date": "2025-01-27",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2025/01/chappleThumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: Ryan Dahl on the Deno v Oracle Petition",
+      "url": "https://redmonk.com/videos/rmc-ryan-dahl-on-the-deno-v-oracle-petition/",
+      "date": "2024-12-16",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/12/DahlThumbnail-1115x627.png"
+    },
+    {
+      "title": "A RedMonk Conversation: How Daytona is Simplifying Development Environments (with Ivan Burazin)",
+      "url": "https://redmonk.com/videos/rmc-how-daytona-is-simplifying-development-environments-with-ivan-burazin/",
+      "date": "2024-12-10",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/12/RMC-Daytona-Thumbnail-V2-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Why Engineering Orgs Should be Thinking About Mobile SLOs (with Andrew Tunall)",
+      "url": "https://redmonk.com/videos/rmc-why-engineering-orgs-should-be-thinking-about-mobile-slos-with-andrew-tunall/",
+      "date": "2024-12-02",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/11/RMC-Embrace-24-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Erin Schnabel on the Commonhaus Foundation",
+      "url": "https://redmonk.com/videos/rmc-erin-schnabel-on-the-commonhaus-foundation/",
+      "date": "2024-11-25",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/11/Schnabel-Thumbnail-1115x627.png"
+    },
+    {
+      "title": "What is an Integrated Cloud Native App Platform? How to Dynamically Configure Infrastructure with VMware Tanzu Platform",
+      "url": "https://redmonk.com/videos/what-is-an-integrated-cloud-native-app-platform/",
+      "date": "2024-10-24",
+      "series": "what-is",
+      "image": "https://redmonk.com/wp-content/uploads/2024/10/WiHt-Tanzu-24-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Stephen O’Grady and Kate Holterhoff on IBM’s Analyst Forum",
+      "url": "https://redmonk.com/videos/rqt-stephen-ogrady-and-kate-holterhoff-on-ibms-analyst-forum/",
+      "date": "2024-10-21",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2024/10/RedMonk-Quick-Take-2048-x-1536-px-Billboard-Landscape-1200x400.jpg"
+    },
+    {
+      "title": "What is AI at the Edge? How Fastly’s Response Caching Aims to Reduce Costs & Improve Performance",
+      "url": "https://redmonk.com/videos/what-is-ai-at-the-edge-how-fastly-response-caching/",
+      "date": "2024-09-12",
+      "series": "what-is",
+      "image": "https://redmonk.com/wp-content/uploads/2024/09/WiHt-Fastly-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: Communication and Nursing Education (with Dr. Rebekah Greene)",
+      "url": "https://redmonk.com/videos/the-docs-are-in-communication-and-nursing-education-with-dr-rebekah-greene/",
+      "date": "2024-05-09",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2024/05/DAI-Dr-Greene-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "The Docs are In: Clinical Psychology, Scientific Rigor, and Developer Success (with Dr. Carol Lee)",
+      "url": "https://redmonk.com/videos/the-docs-are-in-clinical-psychology-scientific-rigor-and-developer-success-with-dr-carol-lee/",
+      "date": "2024-04-25",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2024/04/DAI-Carol-Lee-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Engaging with Developers on Hacker News with Dan Moore",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-engaging-with-developers-on-hacker-news-with-dan-moore/",
+      "date": "2024-03-28",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/03/RMC-Dan-Moore-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation with Developer Certification Enthusiast Justin Wheeler",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-with-developer-certification-enthusiast-justin-wheeler/",
+      "date": "2024-03-21",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/03/RMC-Justine-Wheeler-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: A Frontend Optimized Database Stack with Carl Sverre",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-a-frontend-optimized-database-stack-with-carl-sverre/",
+      "date": "2024-02-29",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2024/02/RMC-Carl-Sverre-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "A Quick(ish) Take On Fast Cars: RedMonk Talks AWS Technology in F1™",
+      "url": "https://redmonk.com/videos/a-quickish-take-on-fast-cars-redmonk-talks-aws-technology-in-f1/",
+      "date": "2024-02-26",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2024/02/RMC-F1-Thumbnail-V1-1115x627.jpg"
+    },
+    {
+      "title": "The Docs are In: An Examined Life in DevX Engineering with Dr. Ryan Feigenbaum",
+      "url": "https://redmonk.com/videos/the-docs-are-in-an-examined-life-in-devx-engineering-with-dr-ryan-feigenbaum/",
+      "date": "2024-01-03",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/11/DAI-Dr-Ryan-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Simon Willison on Industry’s Tardy Response to the AI Prompt Injection Vulnerability",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-simon-willison-on-industrys-tardy-response-to-the-ai-prompt-injection-vulnerability/",
+      "date": "2023-12-20",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2023/12/RMC-Simon-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Tracy Lee on the JavaScript Ecosystem and Developer Relations",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-tracy-lee-on-the-javascript-ecosystem-and-developer-relations/",
+      "date": "2023-11-06",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2023/10/RMC-Dot-Labs-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: Snark as Rhetoric (with Corey Quinn)",
+      "url": "https://redmonk.com/videos/the-docs-are-in-snark-as-rhetoric-with-corey-quinn/",
+      "date": "2023-10-30",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/10/DAI-Corey-Thumbnail-V2-1107x627.jpg"
+    },
+    {
+      "title": "The Docs are In: A History of AI with Dr. Tobias Wilson-Bates",
+      "url": "https://redmonk.com/videos/the-docs-are-in-a-history-of-ai-with-dr-tobias-wilson-bates/",
+      "date": "2023-10-17",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/10/DAI-Dr-Tobias-Thumbnail-V2-1107x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Organizing Tech Conferences and Java Users Groups with Vincent Mayers",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-organizing-tech-conferences-and-java-users-groups-with-vincent-mayers/",
+      "date": "2023-09-26",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2023/09/RMC-Gradle-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: From Academic to AI Startup Founder with Allen Romano",
+      "url": "https://redmonk.com/videos/the-docs-are-in-from-academic-to-ai-startup-founder-with-allen-romano/",
+      "date": "2023-08-18",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/08/DAI-Romano-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: Digital Humanities, Open Source, and Communities of Learning (with Dr. Lisa Tagliaferri)",
+      "url": "https://redmonk.com/videos/the-docs-are-in-digital-humanities-open-source-and-communities-of-learning-with-dr-lisa-tagliaferri/",
+      "date": "2023-07-31",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/07/DAI-Lisa-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: The State of Mobile Experience",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-the-state-of-mobile-experience/",
+      "date": "2023-07-26",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2023/07/RMC-Embrace-Thumbnail-V4-no-slides-1115x627.jpg"
+    },
+    {
+      "title": "The Docs are In: Exploring the Intersection of Tech Comm and Academia with Dr. Liz Hutter and Dr. Halcyon Lawrence",
+      "url": "https://redmonk.com/videos/the-docs-are-in-exploring-the-intersection-of-tech-comm-and-academia-with-dr-liz-hutter-and-dr-halcyon-lawrence/",
+      "date": "2023-07-25",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/05/DAI-Dr-Halycon-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: the Taylor Swift Episode (with Dr. Casey Alane Wilson)",
+      "url": "https://redmonk.com/videos/the-docs-are-in-the-taylor-swift-episode/",
+      "date": "2023-07-18",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/07/DAI-Wilson-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "What is GraphQL? How AWS AppSync is empowering full stack developers",
+      "url": "https://redmonk.com/videos/what-is-graphql-how-aws-appsync-is-empowering-full-stack-developers/",
+      "date": "2023-06-20",
+      "series": "what-is",
+      "image": "https://redmonk.com/wp-content/uploads/2023/06/WiHt-AWS-23-Thumbnail-1115x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: ‘I thought there would be cake’ & other eulogies of academics turned technologists",
+      "url": "https://redmonk.com/videos/the-docs-are-in-i-thought-there-would-be-cake-other-eulogies-of-academics-turned-technologists/",
+      "date": "2023-05-22",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/04/DAI-Dr-Eli-Thumbnail-V2.remini-enhanced-1107x627.jpg"
+    },
+    {
+      "title": "The Docs are In: Docs Like Code (With Anne Gentle)",
+      "url": "https://redmonk.com/videos/docs-like-code-with-anne-gentle/",
+      "date": "2023-05-16",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/05/DAI-Anne-Gentle-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "The Docs are In: Upskilling Insights from a Podcaster & Solution Architect at Red Hat",
+      "url": "https://redmonk.com/videos/the-docs-are-in-upskilling-insights-from-a-podcaster-solution-architect-at-red-hat/",
+      "date": "2023-03-12",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/04/DAI-Red-Hat-Angela-Thumbnail-J149-1107x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: Documentation – the Bridgework of OSS",
+      "url": "https://redmonk.com/videos/the-docs-are-in-documentation-the-bridgework-of-oss/",
+      "date": "2023-01-25",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/01/DAI-Bridgework-of-OSS-Thumbnail-1107x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: Making OSS Sticky",
+      "url": "https://redmonk.com/videos/the-docs-are-in-making-oss-sticky/",
+      "date": "2023-01-19",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2023/01/k43XFVyQ-1107x627.jpeg"
+    },
+    {
+      "title": "RedMonk Quick Take: Google Cloud Next ’22 (Part 2)",
+      "url": "https://redmonk.com/videos/redmonk-quick-take-google-cloud-next-22-part-2/",
+      "date": "2022-11-01",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2022/11/RM-QuickTake-Google-Next-22-Vid-2-Thumbbnail-V2-1115x627.jpg"
+    },
+    {
+      "title": "RedMonk Quick Take: Google Cloud Next ’22 (Part 1)",
+      "url": "https://redmonk.com/videos/redmonk-quick-take-google-cloud-next-22-part-1/",
+      "date": "2022-10-24",
+      "series": "quick-takes",
+      "image": "https://redmonk.com/wp-content/uploads/2022/10/RM-QuickTake-Google-Next-22-Vid-1-Thumbbnail-1115x627.jpg"
+    },
+    {
+      "title": "The Docs Are In: Spicy Takes on Documentation",
+      "url": "https://redmonk.com/videos/the-docs-are-in-spicy-takes-on-documentation/",
+      "date": "2022-10-20",
+      "series": "docs-are-in"
+    },
+    {
+      "title": "The Docs Are In: Certifications",
+      "url": "https://redmonk.com/videos/the-docs-are-in-certifications/",
+      "date": "2022-07-28",
+      "series": "docs-are-in",
+      "image": "https://redmonk.com/wp-content/uploads/2022/07/DAI-certs-thumbnail.jpg"
+    },
+    {
+      "title": "A RedMonk Conversation: Frontend & Prototyping at IBM",
+      "url": "https://redmonk.com/videos/a-redmonk-conversation-frontend-prototyping-at-ibm/",
+      "date": "2022-07-26",
+      "series": "conversations",
+      "image": "https://redmonk.com/wp-content/uploads/2022/07/RMC-UX-IBM-Thumbbnail-1115x627.png"
+    }
+  ]
+}
