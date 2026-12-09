@@ -7,7 +7,8 @@ export interface Appearance {
   title: string
   /** Event or show. */
   show: string
-  url: string
+  /** Leave out if the event page and recording are gone. */
+  url?: string
   kind: 'talk' | 'guest'
   /** ISO date (YYYY-MM-DD) or year (YYYY). */
   date: string
@@ -39,6 +40,15 @@ export const appearances: Appearance[] = [
     kind: 'guest',
     date: '2026-01-01',
     image: '/speaking/code-with-jason-286.jpg',
+  },
+  {
+    title: 'What Is an Industry Analyst? A TL;DR for the Perplexed',
+    show: 'Devnexus 2025',
+    // The session page (devnexus.com/presentations/…) was removed after the
+    // conference; add the recording here if one turns up.
+    kind: 'talk',
+    date: '2025',
+    image: '/speaking/devnexus-2025.jpg',
   },
   {
     title: 'A 5-Minute History & Future of Platform Engineering',
