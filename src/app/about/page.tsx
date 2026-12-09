@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import RichText from '@/components/RichText'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 const shortBio =
-  'Kate Holterhoff writes about science, technology, and the imagination. She is an industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently Speculation and the Darwinian Method in British Romance Fiction, 1859–1914 (Ohio University Press, 2025).'
+  'Kate Holterhoff writes about science, technology, and the imagination. She is an industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently *Speculation and the Darwinian Method in British Romance Fiction, 1859–1914* (Ohio University Press, 2025).'
 
 export default function AboutPage() {
   return (
@@ -80,7 +81,9 @@ export default function AboutPage() {
             Short bio
           </h2>
           <p className="mb-3 text-base text-muted">For event programs, bylines, and press.</p>
-          <blockquote className="border-l-2 border-accent pl-5 text-base">{shortBio}</blockquote>
+          <blockquote className="border-l-2 border-accent pl-5 text-base">
+            <RichText text={shortBio} />
+          </blockquote>
         </section>
       </article>
 
