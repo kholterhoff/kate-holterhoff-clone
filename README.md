@@ -45,7 +45,7 @@ The "Cited by" tab under All writing lists work by other scholars that cites Kat
   node scripts/update-citations.mjs
   ```
 
-- `manualCitations` in `src/content/citations.ts`, for anything new on Scholar since the snapshot.
+- `manualCitations` in `src/content/citations.ts`: arXiv papers that cite Kate's RedMonk posts ([full-text search](https://search.arxiv.org/?query=Holterhoff); most hits there are other Holterhoffs), plus anything new on Scholar since the snapshot.
 
 Kate's own papers, bibliography listings, and duplicates are left out.
 

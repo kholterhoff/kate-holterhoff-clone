@@ -138,7 +138,7 @@ function CitedBy({ citations }: { citations: CitingWork[] }) {
     <div>
       <p className="mb-8 max-w-prose text-muted">
         Work by other scholars that cites Kate&rsquo;s research, {citations.length} in all, gathered from Google
-        Scholar and OpenAlex.
+        Scholar, OpenAlex, and arXiv.
       </p>
       <div className="divide-y divide-rule border-t border-rule">
         {years.map((year) => (

@@ -16,10 +16,37 @@ export interface Citation {
 }
 
 /**
- * Citations to add by hand, e.g. ones that show up on Google Scholar after the
- * snapshot in citations-scholar.json was taken.
+ * Citations to add by hand: arXiv papers that cite Kate's RedMonk posts
+ * (found with https://search.arxiv.org/?query=Holterhoff), and anything new on
+ * Google Scholar since the snapshot in citations-scholar.json was taken.
  */
-const manualCitations: Citation[] = []
+const manualCitations: Citation[] = [
+  {
+    title: 'Chinese Whispers About Vulnerabilities',
+    authors: ['Jukka Ruohonen'],
+    venue: 'arXiv',
+    year: 2026,
+    url: 'https://arxiv.org/abs/2611.15462',
+    cites: ['AI Slopageddon and the OSS Maintainers'],
+  },
+  {
+    title: '3100 Opinions on Code Review in an AI World: Building Causal Theory from Practitioner Discourse',
+    authors: ['Shyam Agarwal', 'Courtney Miller', 'Christian Kästner', 'Bogdan Vasilescu'],
+    venue: 'arXiv',
+    year: 2026,
+    url: 'https://arxiv.org/abs/2607.07980',
+    cites: ['The Generative AI Policy Landscape in Open Source'],
+  },
+  {
+    title:
+      '“AI Slop is DDoSing Open Source”: Understanding the Impact of AI-Generated Contributions on Open Source Sustainability',
+    authors: ['Sadia Afroz', 'Courtney Miller', 'Tyler Menezes', 'Edward Gilmour', 'Anita Sarma', 'Zixuan Feng'],
+    venue: 'arXiv',
+    year: 2026,
+    url: 'https://arxiv.org/abs/2607.04003',
+    cites: ['AI Slopageddon and the OSS Maintainers'],
+  },
+]
 
 /** Title with case, accents, spaces, and punctuation stripped, so near-identical titles match. Keeps any script. */
 const key = (title: string) =>
@@ -41,7 +68,7 @@ const sameWork = (a: string, b: string) => {
  *   (Scholar blocks automated access, so it's collected by hand).
  * - citations.json: OpenAlex, rebuilt by scripts/update-citations.mjs. Where
  *   it has the same work, its full author names and DOI links win.
- * - manualCitations above.
+ * - manualCitations above, including arXiv papers that cite her RedMonk posts.
  */
 function merge(): Citation[] {
   const merged: Citation[] = [...manualCitations, ...scholar.citations].map((c) => ({ ...c, cites: [...c.cites] }))
