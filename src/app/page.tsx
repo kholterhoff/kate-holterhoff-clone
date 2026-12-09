@@ -24,20 +24,19 @@ export default async function Home() {
         <div>
           <p className="label mb-5">Writer · Scholar · Analyst</p>
           <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
-            Fiction and nonfiction about biology, technology, and the imagination.
+            Writing about science, technology, and the imagination.
           </h1>
           <p className="max-w-prose text-muted">
-            Kate Holterhoff is at work on a novel of speculative fiction where the life sciences
-            meet the machines we build. She is the author of two books on Victorian fiction and
-            science, and an industry analyst at{' '}
+            Kate Holterhoff writes about how people imagine new science and technology. She is the
+            author of two books on Victorian literature and science, and an industry analyst at{' '}
             <a href="https://redmonk.com/team/kate-holterhoff/" className="prose-link">
               RedMonk
             </a>
             , where she writes and podcasts about how developers adopt new technology.
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-            <Link href="/fiction" className="button">
-              About the fiction
+            <Link href="/writing" className="button">
+              Read her writing
             </Link>
             <Link href="/about" className="action-link self-center">
               Full bio →
@@ -64,13 +63,13 @@ export default async function Home() {
         </h2>
         <div className="grid gap-px border border-rule bg-rule md:grid-cols-[1fr_1.6fr]">
           <div className="flex flex-col bg-paper p-6 md:p-8">
-            <p className="label mb-3">Fiction</p>
-            <h3 className="mb-3 text-2xl">A novel in progress</h3>
+            <p className="label mb-3">Writing</p>
+            <h3 className="mb-3 text-2xl">Books, essays, and analysis</h3>
             <p className="mb-6 text-muted">
-              Upmarket speculative fiction where biology and technology collide.
+              From Darwin and Victorian romance to frontend engineering and AI.
             </p>
-            <Link href="/fiction" className="action-link mt-auto">
-              Read more →
+            <Link href="/writing" className="action-link mt-auto">
+              Browse the writing →
             </Link>
           </div>
 

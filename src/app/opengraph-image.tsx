@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Kate Holterhoff: fiction and nonfiction about biology, technology, and the imagination'
+export const alt = 'Kate Holterhoff: writing about science, technology, and the imagination'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: 96, lineHeight: 1.05 }}>Kate Holterhoff</div>
         <div style={{ fontSize: 40, marginTop: 24, color: '#5a5f5d' }}>
-          Fiction and nonfiction about biology, technology, and the imagination
+          Writing about science, technology, and the imagination
         </div>
       </div>
       <div style={{ height: 6, width: 160, background: '#1c5045' }} />

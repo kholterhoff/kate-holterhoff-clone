@@ -5,12 +5,12 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Kate Holterhoff is a writer of speculative fiction, a scholar of Victorian literature and science, and an industry analyst at RedMonk.',
+    'Kate Holterhoff is a writer, a scholar of Victorian literature and science, and an industry analyst at RedMonk.',
   alternates: { canonical: '/about' },
 }
 
 const shortBio =
-  'Kate Holterhoff writes speculative fiction about biology and technology. She is an industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently Speculation and the Darwinian Method in British Romance Fiction, 1859–1914 (Ohio University Press, 2025).'
+  'Kate Holterhoff writes about science, technology, and the imagination. She is an industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently Speculation and the Darwinian Method in British Romance Fiction, 1859–1914 (Ohio University Press, 2025).'
 
 export default function AboutPage() {
   return (
@@ -21,9 +21,8 @@ export default function AboutPage() {
 
         <div className="space-y-5">
           <p>
-            Kate Holterhoff writes fiction and nonfiction about how people imagine science and
-            technology. She is at work on a novel of upmarket speculative fiction where biology and
-            technology collide.
+            Kate Holterhoff writes about how people imagine science and technology, from Darwin&rsquo;s
+            Victorian readers to developers working with AI.
           </p>
           <p>
             She earned her Ph.D. in literary and cultural studies at Carnegie Mellon University in

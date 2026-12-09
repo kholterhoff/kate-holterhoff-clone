@@ -5,7 +5,7 @@
  * Text fields support *asterisks* for italics.
  */
 
-export type WritingCategory = 'books' | 'technology' | 'scholarship' | 'fiction'
+export type WritingCategory = 'books' | 'technology' | 'scholarship'
 
 export type CvSection =
   | 'books'
@@ -37,8 +37,6 @@ export const writingCategories: { id: WritingCategory; label: string }[] = [
   { id: 'books', label: 'Books' },
   { id: 'technology', label: 'Tech Writing' },
   { id: 'scholarship', label: 'Academic Publications' },
-  // Shown automatically once a fiction entry is added.
-  { id: 'fiction', label: 'Fiction' },
 ]
 
 export const cvSections: { id: CvSection; label: string }[] = [
