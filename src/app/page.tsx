@@ -80,7 +80,7 @@ export default async function Home() {
             height={642}
             priority
             sizes="(min-width: 768px) 360px, 320px"
-            className="aspect-square w-full border border-rule object-cover"
+            className="aspect-square w-full rounded-full border border-rule object-cover"
           />
         </div>
       </section>
