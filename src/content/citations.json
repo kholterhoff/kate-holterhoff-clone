@@ -1,0 +1,601 @@
+{
+  "updated": "2026-12-09",
+  "citations": [
+    {
+      "title": "Towards an Ethical Strategy for Research Data Infrastructures: Digitalizing Archives of Historical Hate",
+      "authors": [
+        "Jan Krasni"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "year": 2026,
+      "url": "https://doi.org/10.2139/ssrn.5963014",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Imperial looting: gem-theft in Victorian popular fiction",
+      "authors": [
+        "M Leon"
+      ],
+      "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+      "year": 2026,
+      "url": "https://doi.org/10.5287/ora-9ekxmn5nv",
+      "cites": [
+        "Picturing Africa: Illustration in the Allan Quatermain Adventure Fictions of H. Rider Haggard"
+      ]
+    },
+    {
+      "title": "Race",
+      "authors": [
+        "Paul Kléber Monod"
+      ],
+      "venue": "Cambridge University Press eBooks",
+      "year": 2026,
+      "url": "https://doi.org/10.1017/9781009652339.010",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "The Concept of Gene: History and RNA-Driven Evolution",
+      "authors": [
+        "William A. Haseltine",
+        "Roberto Patarca"
+      ],
+      "venue": "Springer eBooks",
+      "year": 2026,
+      "url": "https://doi.org/10.1007/978-3-032-31089-7_3",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Koloniale Bildwelten und archivethische Verantwortung im digitalen Raum: Überlegungen zur Präsentation kolonialer Fotografien in Online-Katalogen und Portalen",
+      "authors": [
+        "Heidi Brunner"
+      ],
+      "venue": "Informationswissenschaft Theorie Methode und Praxis",
+      "year": 2025,
+      "url": "https://doi.org/10.18755/iw.2025.14",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "An ‘English home’: Constructions of familiarity and instability in Lucy Atkinson’s Recollections of Tartar steppes and their inhabitants (1863)",
+      "authors": [
+        "Maxime Louise Honinx",
+        "Marjolein Goethals"
+      ],
+      "venue": "English Text Construction",
+      "year": 2025,
+      "url": "https://doi.org/10.1075/etc.25011.pir",
+      "cites": [
+        "Picturing Africa: Illustration in the Allan Quatermain Adventure Fictions of H. Rider Haggard"
+      ]
+    },
+    {
+      "title": "Studies of mtDNA epigenetics and structural integrity in health, aging, and Parkinson’s disease",
+      "authors": [
+        "Romain Guillaume Bernard Guitton"
+      ],
+      "venue": "NVA (Nasjonalt vitenarkiv)",
+      "year": 2025,
+      "url": "https://openalex.org/W7236886484",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Epigenetic inheritance of acquired traits via stem cells dedifferentiation/differentiation or transdifferentiation cycles",
+      "authors": [
+        "Arshak R. Alexanian"
+      ],
+      "venue": "Cells and Development",
+      "year": 2024,
+      "url": "https://doi.org/10.1016/j.cdev.2024.203928",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Training MLIS Students in DH: Hands-On Consultation Project",
+      "authors": [
+        "Helene Williams"
+      ],
+      "venue": "IDEAH",
+      "year": 2024,
+      "url": "https://doi.org/10.21428/f1f23564.fb43d250",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Settler Capitalist Frontiers",
+      "authors": [
+        "Johan Höglund"
+      ],
+      "venue": "New comparisons in world literature",
+      "year": 2024,
+      "url": "https://doi.org/10.1007/978-3-031-60645-8_2",
+      "cites": [
+        "Late Nineteenth-Century Adventure Fiction and the Anthropocene"
+      ]
+    },
+    {
+      "title": "How Does Germline Regenerate?",
+      "authors": [
+        "Kate MacCord"
+      ],
+      "venue": "University of Chicago Press eBooks",
+      "year": 2024,
+      "url": "https://doi.org/10.7208/chicago/9780226830506.001.0001",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Locating yourself in the historical record: challenges of provenance and metadata schemas in the library of congress’s digital materials",
+      "authors": [
+        "Kathryn Manis",
+        "Patricia Wilde"
+      ],
+      "venue": "Archival Science",
+      "year": 2024,
+      "url": "https://doi.org/10.1007/s10502-024-09465-7",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Arbiters of Ugliness: A Review of Strategies for Describing Offensive Archival Materials",
+      "authors": [
+        "Leah Minandeo"
+      ],
+      "year": 2024,
+      "url": "https://doi.org/10.22237/tiwj/1693353840",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Preserving and fostering legacies and learning: The Grisham Law School Library’s dedication to academic excellence and service in the face of historical challenges",
+      "authors": [
+        "Marci Wicker"
+      ],
+      "venue": "Public & Access Services Quarterly",
+      "year": 2024,
+      "url": "https://doi.org/10.1080/15228959.2024.2323738",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Hybridization from the Earliest Times till Darwin",
+      "authors": [
+        "Prakash Gorroochurn"
+      ],
+      "venue": "Springer eBooks",
+      "year": 2024,
+      "url": "https://doi.org/10.1007/978-3-031-69374-8_3",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "That Darwin Rejected Lamarck’s Ideas of Use and Disuse and of the Inheritance of Acquired Traits",
+      "authors": [
+        "Richard W. Burkhardt"
+      ],
+      "venue": "Cambridge University Press eBooks",
+      "year": 2024,
+      "url": "https://doi.org/10.1017/9781009375719.009",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "遺伝と進化と優生と : フランシス・ゴルトンと統計学再考",
+      "authors": [
+        "雄一郎 川名"
+      ],
+      "venue": "Institutional Repositories DataBase (IRDB)",
+      "year": 2024,
+      "url": "https://openalex.org/W7208387502",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "A Knowledge Graph of Contentious Terminology for Inclusive Representation of Cultural Heritage",
+      "authors": [
+        "Andrei Nesterov",
+        "Laura Hollink",
+        "Marieke van Erp",
+        "Jacco van Ossenbruggen"
+      ],
+      "venue": "Lecture notes in computer science",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/978-3-031-33455-9_30",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Multiethnic Digital Humanities",
+      "authors": [
+        "David S. Roh"
+      ],
+      "venue": "Wiley eBooks",
+      "year": 2023,
+      "url": "https://doi.org/10.1002/9781119652540.ch7",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "A Structuralist Method: Or Why Darwin’s Pangenesis Remained a Remarkable Blind Spot in Jean Gayon’s Writings",
+      "authors": [
+        "Laurent Loison"
+      ],
+      "venue": "History, philosophy and theory of the life sciences",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/978-3-031-28157-0_6",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Revealing the archive, reckoning with the past: inclusive approaches to institutional history",
+      "authors": [
+        "Melanie Maksin",
+        "Debra Bucher"
+      ],
+      "venue": "Reference Services Review",
+      "year": 2023,
+      "url": "https://doi.org/10.1108/rsr-04-2023-0043",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
+      ]
+    },
+    {
+      "title": "Molecular biology tools used to study hominin evolution",
+      "authors": [
+        "René J. Herrera",
+        "Ralph Garcia‐Bertrand"
+      ],
+      "venue": "Elsevier eBooks",
+      "year": 2023,
+      "url": "https://doi.org/10.1016/b978-0-12-819086-9.00012-9",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "An Overview of Digital Resources for the Study of Victorian Fiction",
+      "authors": [
+        "Lydia Craig"
+      ],
+      "venue": "Dickens Studies Annual",
+      "year": 2022,
+      "url": "https://doi.org/10.5325/dickstudannu.53.1.0070",
+      "cites": [
+        "Social Justice and Victorian Digital Humanities"
+      ]
+    },
+    {
+      "title": "A EVOLUÇÃO BIOLÓGICA À LUZ DA CULTURA CIENTÍFICA E HISTÓRIA DA CIÊNCIA EM LIVROS DIDÁTICOS DO ENSINO MÉDIO (PNLD, 2015)",
+      "authors": [
+        "Beatriz Marques Assad",
+        "Rebekah Giese de Paula Machado",
+        "Evander Ruthieri da Silva"
+      ],
+      "venue": "Revista Contexto & Educação",
+      "year": 2021,
+      "url": "https://doi.org/10.21527/2179-1309.2021.115.10550",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Making Deep History: Zeal, Perseverance, and the Time Revolution of 1859",
+      "authors": [
+        "Clive Gamble"
+      ],
+      "year": 2021,
+      "url": "https://doi.org/10.1093/oso/9780198870692.001.0001",
+      "cites": [
+        "Liberal Evolutionism and the Satirical Ape"
+      ]
+    },
+    {
+      "title": "Phenotypic Plasticity & Evolution",
+      "authors": [
+        "David W. Pfennig"
+      ],
+      "venue": "CRC Press eBooks",
+      "year": 2021,
+      "url": "https://doi.org/10.1201/9780429343001",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Protamine—The Journey from DNA to Heparin Neutralization to Gene therapy",
+      "authors": [
+        "Jecko V. Thachil"
+      ],
+      "venue": "Seminars in Thrombosis and Hemostasis",
+      "year": 2021,
+      "url": "https://doi.org/10.1055/s-0041-1736574",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Eclipsing the Eclipse?: A Neo-Darwinian Historiography Revisited",
+      "authors": [
+        "Max Meulendijks"
+      ],
+      "venue": "Journal of the History of Biology",
+      "year": 2021,
+      "url": "https://doi.org/10.1007/s10739-021-09650-9",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "On the Neglected Shifting Balance Theory, Bateson– Dobzhansky–Muller Model & Quantum Evolution Plus the Role of Mitochondrial Membrane Potential (Mmp) Impact on Covid-19",
+      "authors": [
+        "Sorush Niknamian"
+      ],
+      "venue": "Open Access Journal of Oncology and Medicine",
+      "year": 2021,
+      "url": "https://doi.org/10.32474/oajom.2021.04.000186",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "The Fertile Darwins: Epigenesis, Organicism, and the Problem of Inheritance",
+      "authors": [
+        "Devin Griffiths"
+      ],
+      "venue": "Romanticism and Victorianism on the Net",
+      "year": 2020,
+      "url": "https://doi.org/10.7202/1069959ar",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Neurogenetics, Genome-Wide Association and Candidate Gene Studies",
+      "authors": [
+        "József Haller"
+      ],
+      "venue": "Springer eBooks",
+      "year": 2020,
+      "url": "https://doi.org/10.1007/978-3-030-46331-1_3",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Nineteenth- and Early Twentieth-Century Representations of the Oberammergau Passion Play: Heredity, Eugenic Theatre, and “Epic Selection”",
+      "authors": [
+        "Leanne Groeneveld"
+      ],
+      "venue": "Theatre Survey",
+      "year": 2020,
+      "url": "https://doi.org/10.1353/tsu.2021.a977189",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Extracellular Vesicles as Innovative Tool for Diagnosis, Regeneration and Protection against Neurological Damage",
+      "authors": [
+        "Pavle R. Anđjus",
+        "Maja Kosanović",
+        "Katarina D. Milicevic",
+        "Mukesh Gautam",
+        "Seppo Juhani Vainio",
+        "Denis Jagečić",
+        "Elena N. Kozlova",
+        "Augustas Pivoriūnas",
+        "Juan Carlos Chachques",
+        "Mirena Sakaj",
+        "Giulia Brunello",
+        "Dinko Mitrečić",
+        "Barbara Zavan"
+      ],
+      "venue": "International Journal of Molecular Sciences",
+      "year": 2020,
+      "url": "https://doi.org/10.3390/ijms21186859",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Charles Darwin and the scientific mind",
+      "authors": [
+        "David Stack"
+      ],
+      "venue": "The British Journal for the History of Science",
+      "year": 2019,
+      "url": "https://doi.org/10.1017/s0007087418000973",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Monstrous Femininities: Elizabethan Influence on Nineteenth-Century Literature",
+      "authors": [
+        "Grace Chen"
+      ],
+      "venue": "UA Campus Repository (The University of Arizona)",
+      "year": 2019,
+      "url": "https://openalex.org/W3085688906",
+      "cites": [
+        "Egyptology and Darwinian Evolution in Conan Doyle and H. Rider Haggard: The Scientific Imagination"
+      ]
+    },
+    {
+      "title": "Natural Selection",
+      "authors": [
+        "Elena Račevska"
+      ],
+      "venue": "Springer eBooks",
+      "year": 2018,
+      "url": "https://doi.org/10.1007/978-3-319-47829-6_542-1",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "The production of a physiological puzzle: how Cytisus adami confused and inspired a century’s botanists, gardeners, and evolutionists",
+      "authors": [
+        "John Lidwell-Durnin"
+      ],
+      "venue": "History & Philosophy of the Life Sciences",
+      "year": 2018,
+      "url": "https://doi.org/10.1007/s40656-018-0207-0",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "With and Without Galton: Vasilii Florinskii and the Fate of Eugenics in Russia",
+      "authors": [
+        "Nikolai Krementsov"
+      ],
+      "venue": "Open Book Publishers",
+      "year": 2018,
+      "url": "https://doi.org/10.11647/obp.0144",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "The History and Historiography of Eugenics",
+      "authors": [
+        "Paul Julian Weindling"
+      ],
+      "venue": "Historiographies of science",
+      "year": 2018,
+      "url": "https://doi.org/10.1007/978-3-319-74456-8_9-1",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Darwin's Pangenesis: A Theory of Everything?",
+      "authors": [
+        "Yongsheng Liu"
+      ],
+      "venue": "Advances in genetics",
+      "year": 2018,
+      "url": "https://doi.org/10.1016/bs.adgen.2018.05.001",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "The Influence of Darwin's Pangenesis on Later Theories",
+      "authors": [
+        "Yongsheng Liu"
+      ],
+      "venue": "Advances in genetics",
+      "year": 2018,
+      "url": "https://doi.org/10.1016/bs.adgen.2018.05.003",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "The “evolutionary field” hypothesis. Non-Mendelian transgenerational inheritance mediates diversification and evolution",
+      "authors": [
+        "Corrado Spadafora"
+      ],
+      "venue": "Progress in Biophysics and Molecular Biology",
+      "year": 2017,
+      "url": "https://doi.org/10.1016/j.pbiomolbio.2017.12.001",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Sperm-Mediated Transgenerational Inheritance",
+      "authors": [
+        "Corrado Spadafora"
+      ],
+      "venue": "Frontiers in Microbiology",
+      "year": 2017,
+      "url": "https://doi.org/10.3389/fmicb.2017.02401",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "In between mental evolution and unconscious memory: Lamarckism, Darwinism, and professionalism in late Victorian Britain",
+      "authors": [
+        "Cristiano Turbil"
+      ],
+      "venue": "Journal of the History of the Behavioral Sciences",
+      "year": 2017,
+      "url": "https://doi.org/10.1002/jhbs.21870",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "An intellectual history of the inheritance of acquired characteristics before Darwin: readers and ideas",
+      "authors": [
+        "John Lidwell-Durnin"
+      ],
+      "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+      "year": 2017,
+      "url": "https://doi.org/10.5287/ora-jv6degdyd",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Soma to germline inheritance of extrachromosomal genetic information via a LINE‐1 reverse transcriptase‐based mechanism",
+      "authors": [
+        "Corrado Spadafora"
+      ],
+      "venue": "BioEssays",
+      "year": 2016,
+      "url": "https://doi.org/10.1002/bies.201500197",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Genetics of Obsessive-compulsive Disorder: From Phenotypes to Pharmacogenetics",
+      "authors": [
+        "Gwyneth C. Zai"
+      ],
+      "venue": "TSpace (University of Toronto)",
+      "year": 2016,
+      "url": "https://openalex.org/W2517134732",
+      "cites": [
+        "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Filmic Bodies as Terministic (Silver) Screens: Embodied Social Anxieties in Videodrome",
+      "authors": [
+        "Bagwell, Daniel Steven"
+      ],
+      "venue": "WakeSpace Scholarship (Wake Forest University)",
+      "year": 2014,
+      "url": "https://openalex.org/W121615493",
+      "cites": [
+        "Beauty as a Terministic Screen in Charles Darwin's The Descent of Man"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BookShowcase from '@/components/BookShowcase'
-import WritingArchive, { type ArchiveItem } from '@/components/WritingArchive'
+import WritingArchive, { type ArchiveItem, type ArchiveTab } from '@/components/WritingArchive'
+import { citations } from '@/content/citations'
 import { books } from '@/content/books'
 import { type WritingCategory, writing, writingCategories } from '@/content/writing'
 import { formatDate, getRedMonkPosts } from '@/lib/feeds'
@@ -37,9 +38,12 @@ export default async function WritingPage({ searchParams }: WritingPageProps) {
 
   const items: ArchiveItem[] = [...redmonkItems, ...writing.map((entry) => ({ entry }))]
 
-  const initialCategory = writingCategories.some((option) => option.id === category)
-    ? (category as WritingCategory)
-    : 'all'
+  const initialCategory: ArchiveTab =
+    category === 'cited-by'
+      ? 'cited-by'
+      : writingCategories.some((option) => option.id === category)
+        ? (category as WritingCategory)
+        : 'all'
 
   return (
     <div>
@@ -73,7 +77,12 @@ export default async function WritingPage({ searchParams }: WritingPageProps) {
 
       <h2 className="section-title mb-6">All writing</h2>
 
-      <WritingArchive items={items} categories={writingCategories} initialCategory={initialCategory} />
+      <WritingArchive
+        items={items}
+        categories={writingCategories}
+        initialCategory={initialCategory}
+        citations={citations}
+      />
 
       <p className="mt-10 text-base text-muted">
         More technology writing:{' '}

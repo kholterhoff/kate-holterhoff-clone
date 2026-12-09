@@ -18,6 +18,7 @@ npm run dev
 | CV appointments, education, courses | `src/content/cv.ts` |
 | Talks and appearances RedMonk doesn't list | `src/content/podcasts.ts` (images in `public/speaking/`) |
 | RedMonk videos and appearances (generated) | `src/content/redmonk-videos.json` |
+| Citations of Kate's work ("Cited by" tab on /writing) | `src/content/citations.ts` |
 | Site name, description, nav, newsletter settings | `src/lib/site.ts` |
 | Social links | `src/lib/social-platforms.ts` |
 | Colors and type | `src/app/globals.css`, `tailwind.config.ts` |
@@ -32,6 +33,21 @@ To add a publication, add an entry to `src/content/writing.ts`. Wrap text in `*a
 - The MonkCast, filtered to episodes that mention Kate, shown on `/speaking` and the home page.
 
 If a feed is down, its section falls back to a link instead of breaking the page.
+
+## Cited by
+
+The "Cited by" tab under All writing lists work by other scholars that cites Kate. `src/content/citations.ts` merges three sources:
+
+- `src/content/citations-scholar.json`: a snapshot of the "Cited by" lists on [Kate's Google Scholar profile](https://scholar.google.com/citations?user=4HNN1QgAAAAJ). Scholar blocks automated access, so this is collected by hand; the file notes when.
+- `src/content/citations.json`: citations from [OpenAlex](https://openalex.org), which also supplies full author names and DOI links. Regenerate it with:
+
+  ```bash
+  node scripts/update-citations.mjs
+  ```
+
+- `manualCitations` in `src/content/citations.ts`, for anything new on Scholar since the snapshot.
+
+Kate's own papers, bibliography listings, and duplicates are left out.
 
 ## Public Speaking page
 
