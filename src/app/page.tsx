@@ -155,7 +155,7 @@ export default async function Home() {
                 {latestEpisode.title}
               </a>{' '}
               on The MonkCast.{' '}
-              <Link href="/podcasts" className="prose-link">
+              <Link href="/speaking" className="prose-link">
                 More episodes
               </Link>
             </p>

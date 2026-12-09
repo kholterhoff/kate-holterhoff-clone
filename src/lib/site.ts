@@ -22,6 +22,6 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { href: '/fiction', label: 'Fiction' },
   { href: '/writing', label: 'Writing' },
-  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/speaking', label: 'Public Speaking' },
   { href: '/about', label: 'About' },
 ]

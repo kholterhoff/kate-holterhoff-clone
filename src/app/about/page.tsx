@@ -64,7 +64,7 @@ export default function AboutPage() {
               <em>console.log()</em>
             </a>{' '}
             and hosts conversations on{' '}
-            <Link href="/podcasts" className="prose-link">
+            <Link href="/speaking" className="prose-link">
               The MonkCast
             </Link>
             . Her writing on technology has also appeared in <em>CSS-Tricks</em> and{' '}

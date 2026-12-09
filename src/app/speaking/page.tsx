@@ -1,24 +1,44 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { appearances } from '@/content/podcasts'
 import { formatDate, getMonkCastEpisodes } from '@/lib/feeds'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Podcasts',
+  title: 'Public Speaking',
   description:
-    'Conversations hosted by Kate Holterhoff on The MonkCast and elsewhere, about developers, open source, and AI.',
-  alternates: { canonical: '/podcasts' },
+    'Podcasts and conversations hosted by Kate Holterhoff on The MonkCast and elsewhere, about developers, open source, and AI.',
+  alternates: { canonical: '/speaking' },
 }
 
-export default async function PodcastsPage() {
-  const episodes = await getMonkCastEpisodes(10)
+function Thumbnail({ src }: { src?: string }) {
+  return (
+    <div className="aspect-[16/9] overflow-hidden border border-rule bg-accent-wash">
+      {src ? (
+        <Image
+          src={src}
+          alt=""
+          width={640}
+          height={360}
+          sizes="(min-width: 768px) 280px, 100vw"
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <span className="flex h-full items-center justify-center text-sm text-muted">The MonkCast</span>
+      )}
+    </div>
+  )
+}
+
+export default async function SpeakingPage() {
+  const episodes = await getMonkCastEpisodes(10, { withImages: true })
 
   return (
     <div className="space-y-16">
       <header className="max-w-prose">
-        <p className="label mb-4">Podcasts</p>
-        <h1 className="page-title">Conversations</h1>
+        <p className="label mb-4">Public Speaking</p>
+        <h1 className="page-title">Podcasts and conversations</h1>
         <p className="text-muted">
           Kate regularly hosts{' '}
           <a href="https://monkcast.com/" className="prose-link" target="_blank" rel="noopener noreferrer">
@@ -36,10 +56,11 @@ export default async function PodcastsPage() {
         {episodes.length > 0 ? (
           <ul className="divide-y divide-rule border-y border-rule">
             {episodes.map((episode) => (
-              <li key={episode.link} className="grid gap-2 py-6 md:grid-cols-[11rem_1fr] md:gap-8">
-                <p className="label pt-1">{formatDate(episode.date)}</p>
+              <li key={episode.link} className="grid gap-5 py-8 md:grid-cols-[17.5rem_1fr] md:gap-8">
+                <Thumbnail src={episode.image} />
                 <div>
-                  <h3 className="mb-2 text-xl">
+                  <p className="meta mb-2">{formatDate(episode.date)}</p>
+                  <h3 className="mb-2 text-xl leading-snug">
                     <a href={episode.link} className="prose-link" target="_blank" rel="noopener noreferrer">
                       {episode.title}
                     </a>
@@ -70,16 +91,21 @@ export default async function PodcastsPage() {
           <h2 id="elsewhere-heading" className="section-title">
             Elsewhere
           </h2>
-          <ul className="space-y-4">
+          <ul className="divide-y divide-rule border-y border-rule">
             {appearances.map((appearance) => (
-              <li key={appearance.url}>
-                <p className="label mb-1">
-                  {appearance.show} · {appearance.role}
-                  {appearance.year ? ` · ${appearance.year}` : ''}
-                </p>
-                <a href={appearance.url} className="prose-link text-lg" target="_blank" rel="noopener noreferrer">
-                  {appearance.title}
-                </a>
+              <li key={appearance.url} className="grid gap-5 py-8 md:grid-cols-[17.5rem_1fr] md:gap-8">
+                <Thumbnail src={appearance.image} />
+                <div>
+                  <p className="label mb-2">
+                    {appearance.show} · {appearance.role}
+                    {appearance.year ? ` · ${appearance.year}` : ''}
+                  </p>
+                  <h3 className="text-xl leading-snug">
+                    <a href={appearance.url} className="prose-link" target="_blank" rel="noopener noreferrer">
+                      {appearance.title}
+                    </a>
+                  </h3>
+                </div>
               </li>
             ))}
           </ul>

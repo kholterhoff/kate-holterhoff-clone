@@ -118,11 +118,37 @@ function findShowNotesUrl(description: string): string | undefined {
   return matches?.[0]
 }
 
-/** MonkCast episodes that Kate hosts or appears in. */
-export async function getMonkCastEpisodes(limit = 8): Promise<FeedPost[]> {
+/**
+ * Cover image for a MonkCast episode, read from the og:image of its show-notes
+ * page on redmonk.com (the same approach as monkcast.com). Only RedMonk-hosted
+ * images are returned, since next.config.js allows only that host.
+ */
+async function getShowNotesImage(url: string): Promise<string | undefined> {
+  if (!/^https:\/\/redmonk\.com\/videos\//.test(url)) return undefined
+  try {
+    const response = await fetch(url, {
+      next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      headers: { Accept: 'text/html' },
+    })
+    if (!response.ok) return undefined
+    const html = await response.text()
+    const src =
+      html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1] ??
+      html.match(/<meta\s+content=["']([^"']+)["']\s+property=["']og:image["']/i)?.[1]
+    if (!src) return undefined
+    const image = decodeEntities(src).replace(/^http:\/\//, 'https://')
+    return image.startsWith('https://redmonk.com/wp-content/uploads/') ? image : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** MonkCast episodes that Kate hosts or appears in, with cover images when available. */
+export async function getMonkCastEpisodes(limit = 8, { withImages = false } = {}): Promise<FeedPost[]> {
   try {
     const items = await fetchFeed(MONKCAST_FEED_URL)
-    return items
+    const episodes = items
       .map((item) => {
         const description = readTag(item, 'description')
         return {
@@ -135,7 +161,11 @@ export async function getMonkCastEpisodes(limit = 8): Promise<FeedPost[]> {
       })
       .filter((episode) => episode.featuresKate && episode.title)
       .slice(0, limit)
-      .map(({ featuresKate: _featuresKate, ...episode }) => episode)
+      .map(({ featuresKate: _featuresKate, ...episode }): FeedPost => episode)
+    if (!withImages) return episodes
+    return Promise.all(
+      episodes.map(async (episode) => ({ ...episode, image: await getShowNotesImage(episode.link) })),
+    )
   } catch (error) {
     console.error('Failed to load MonkCast episodes:', error)
     return []
