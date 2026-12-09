@@ -5,8 +5,6 @@ import { displayDate, type MediaItem } from '@/components/MediaGrid'
 export interface SpeakingStream {
   /** Kind of work, e.g. "The MonkCast". */
   label: string
-  /** How many there are in all, e.g. "120 episodes". */
-  count: string
   /** Section of /speaking with the full list. */
   href: string
   latest?: MediaItem
@@ -18,8 +16,7 @@ export default function SpeakingSummary({ streams }: { streams: SpeakingStream[]
     <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {streams.map((stream) => (
         <li key={stream.label} className="flex flex-col border-t-2 border-accent pt-4">
-          <p className="mb-1 text-xl">{stream.label}</p>
-          <p className="meta mb-4">{stream.count}</p>
+          <p className="mb-4 text-xl">{stream.label}</p>
           {stream.latest ? <Latest item={stream.latest} /> : null}
           <Link href={stream.href} className="action-link mt-auto pt-4">
             See all →

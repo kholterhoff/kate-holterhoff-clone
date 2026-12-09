@@ -15,19 +15,16 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  const [posts, latestEpisodes, allEpisodes] = await Promise.all([
+  const [posts, latestEpisodes] = await Promise.all([
     getRedMonkPosts(3),
     getMonkCastEpisodes(1, { withImages: true }),
-    getMonkCastEpisodes(10000),
   ])
   const latestEpisode = latestEpisodes[0]
   const latestBook = books[0]
   const bookPraise = latestBook?.praise[0]
-  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
   const streams: SpeakingStream[] = [
     {
       label: 'The MonkCast',
-      count: plural(allEpisodes.length, 'episode'),
       href: '/speaking#monkcast-heading',
       latest: latestEpisode && {
         title: latestEpisode.title,
@@ -38,23 +35,16 @@ export default async function Home() {
     },
     {
       label: 'RedMonk Videos',
-      count: plural(redmonkVideos.length, 'video'),
       href: '/speaking#redmonk-video-heading',
       latest: redmonkVideos[0],
     },
-    { label: 'Talks', count: plural(talks.length, 'talk'), href: '/speaking#talks-heading', latest: talks[0] },
+    { label: 'Talks', href: '/speaking#talks-heading', latest: talks[0] },
     {
       label: 'Guest appearances',
-      count: `${guestSpots.length} podcasts and webinars`,
       href: '/speaking#guest-heading',
       latest: guestSpots[0],
     },
   ]
-  // Everything published in the last 12 months, to show how often new work comes out.
-  const yearAgo = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10)
-  const everything = [...allEpisodes, ...redmonkVideos, ...talks, ...guestSpots]
-  const pastYear = everything.filter((item) => item.date.length > 4 && item.date.slice(0, 10) >= yearAgo).length
-  const firstYear = everything.map((item) => item.date.slice(0, 4)).sort()[0]
 
   return (
     <div className="space-y-24">
@@ -189,16 +179,10 @@ export default async function Home() {
       ) : null}
 
       <section aria-labelledby="speaking-heading">
-        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-          <div>
-            <h2 id="speaking-heading" className="label mb-3">
-              Podcasts, video, and talks
-            </h2>
-            <p className="max-w-prose text-muted">
-              {everything.length} episodes, videos, and talks since {firstYear}
-              {pastYear > 0 ? `, ${pastYear} of them in the past year` : ''}.
-            </p>
-          </div>
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="speaking-heading" className="label">
+            Podcasts, video, and talks
+          </h2>
           <Link href="/speaking" className="action-link">
             All public speaking →
           </Link>
