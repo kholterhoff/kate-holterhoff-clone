@@ -38,7 +38,7 @@ If a feed is down, its section falls back to a link instead of breaking the page
 `/speaking` combines three sources:
 
 - The MonkCast, read live from its feed, with covers from each episode's show-notes page.
-- `src/content/redmonk-videos.json`: every video on [redmonk.com/video](https://redmonk.com/video/) featuring Kate (The Docs Are In, RedMonk Conversations, Quick Takes, and more), plus her guest spots from [RedMonk's appearances page](https://redmonk.com/blog/category/appearances/). Regenerate it with:
+- `src/content/redmonk-videos.json`: every video on [redmonk.com/video](https://redmonk.com/video/) Kate appears in (named in the abstract, or speaking in the transcript) (The Docs Are In, RedMonk Conversations, Quick Takes, and more), plus her guest spots from [RedMonk's appearances page](https://redmonk.com/blog/category/appearances/). Regenerate it with:
 
   ```bash
   node scripts/update-redmonk-videos.mjs

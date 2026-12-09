@@ -109,32 +109,11 @@
       "image": "https://redmonk.com/wp-content/uploads/2026/12/reinvent26-Kate-1115x627.jpg"
     },
     {
-      "title": "RedMonk Quick Take: AWS re:Invent 2026",
-      "url": "https://redmonk.com/videos/qt-aws-reinvent-2026/",
-      "date": "2026-12-04",
-      "series": "quick-takes",
-      "image": "https://redmonk.com/wp-content/uploads/2026/12/reinvent26-1115x627.jpg"
-    },
-    {
-      "title": "RedMonk Quick Take: RedMonk Agent Activity Index",
-      "url": "https://redmonk.com/videos/qt-aai/",
-      "date": "2026-11-19",
-      "series": "quick-takes",
-      "image": "https://redmonk.com/wp-content/uploads/2026/11/Agent-Activity-Index-1115x627.jpg"
-    },
-    {
       "title": "RedMonk Quick Take: Cloudflare Connect 2026",
       "url": "https://redmonk.com/videos/qt-cloudflare-connect-2026/",
       "date": "2026-10-27",
       "series": "quick-takes",
       "image": "https://redmonk.com/wp-content/uploads/2026/10/QTCloudflareConnect26-1115x627.jpg"
-    },
-    {
-      "title": "RedMonk Quick Take: Chainguard Assemble 2026",
-      "url": "https://redmonk.com/videos/qt-chainguard-assemble-london-2026/",
-      "date": "2026-10-26",
-      "series": "quick-takes",
-      "image": "https://redmonk.com/wp-content/uploads/2026/10/QTChainguardAssemble26-1115x627.jpg"
     },
     {
       "title": "RedMonk Preview: IBM TechXchange 2026",
@@ -165,13 +144,6 @@
       "image": "https://redmonk.com/wp-content/uploads/2026/05/wihtCouchbase-1113x627.jpg"
     },
     {
-      "title": "RedMonk Quick Take: IBM Think 2026 3",
-      "url": "https://redmonk.com/videos/qt-ibm-think-2026-3/",
-      "date": "2026-05-19",
-      "series": "quick-takes",
-      "image": "https://redmonk.com/wp-content/uploads/2026/05/QTSOGThink26-1115x627.png"
-    },
-    {
       "title": "RedMonk Quick Take: Red Hat Summit 2026",
       "url": "https://redmonk.com/videos/qt-red-hat-summit-2026/",
       "date": "2026-05-18",
@@ -179,67 +151,11 @@
       "image": "https://redmonk.com/wp-content/uploads/2026/05/QTRedHatSummit26-1115x627.png"
     },
     {
-      "title": "RedMonk Quick Take: IBM Think 2026 2",
-      "url": "https://redmonk.com/videos/qt-ibm-think-2026-2/",
-      "date": "2026-05-15",
-      "series": "quick-takes",
-      "image": "https://redmonk.com/wp-content/uploads/2026/05/IBMThink26-2-1115x627.png"
-    },
-    {
-      "title": "RedMonk Quick Take: IBM Think 2026",
-      "url": "https://redmonk.com/videos/qt-ibm-think-2026/",
-      "date": "2026-05-08",
-      "series": "quick-takes",
-      "image": "https://redmonk.com/wp-content/uploads/2026/05/QTIBM.Think26jpg-1115x627.jpg"
-    },
-    {
       "title": "RedMonk Quick Take: Google Cloud Next 2026",
       "url": "https://redmonk.com/videos/qt-google-cloud-next-2026/",
       "date": "2026-04-30",
       "series": "quick-takes",
       "image": "https://redmonk.com/wp-content/uploads/2026/04/QTGoogleCloudNext26-1115x627.jpg"
-    },
-    {
-      "title": "Opinionated Infrastructure: The Restaurant Rule: Why the Best Packager Wins in Observability",
-      "url": "https://redmonk.com/videos/restaurant-rule-why-the-best-packager-wins-in-observability/",
-      "date": "2026-04-23",
-      "series": "other",
-      "image": "https://redmonk.com/wp-content/uploads/2026/04/OI-Dynatrace-Restaurant-1144x627.png"
-    },
-    {
-      "title": "Chopping Wood, Carrying Water: VMware by Broadcom’s Open Source Story at KubeCon EU 2026 with Zach Shepherd and Dilpreet Bindra",
-      "url": "https://redmonk.com/videos/vmware-by-broadcoms-open-source-story-at-kubecon-eu-2026/",
-      "date": "2026-04-02",
-      "series": "other",
-      "image": "https://redmonk.com/wp-content/uploads/2026/04/Zach-Dilpreet-1115x627.jpg"
-    },
-    {
-      "title": "Opinionated Infrastructure: Getting AI Fit, A Guide to Proactive Observability with Alois Reitbauer",
-      "url": "https://redmonk.com/videos/getting-ai-fit-a-guide-to-proactive-observability/",
-      "date": "2026-03-17",
-      "series": "other",
-      "image": "https://redmonk.com/wp-content/uploads/2026/03/OI_AI_Fit-1123x627.png"
-    },
-    {
-      "title": "Opinionated Infrastructure: Understanding the City without Memorizing the Map with Alois Reitbauer",
-      "url": "https://redmonk.com/videos/understanding-the-city-without-memorizing-the-map/",
-      "date": "2026-03-13",
-      "series": "other",
-      "image": "https://redmonk.com/wp-content/uploads/2026/03/OI_London_Eye-1130x627.png"
-    },
-    {
-      "title": "A New Take on the Terminal with Zach Lloyd",
-      "url": "https://redmonk.com/videos/zach-lloyd/",
-      "date": "2025-12-16",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/12/Zach-Lloyd-1115x627.png"
-    },
-    {
-      "title": "From Light Bulbs to Large Language Models: Jamie Dobson on Technology’s Relay Race Through History",
-      "url": "https://redmonk.com/videos/jamie-dobson/",
-      "date": "2025-12-09",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/12/Jamie-1115x627.jpg"
     },
     {
       "title": "Alex Russell on PWAs, App Stores, and Mobile Performance",
@@ -254,13 +170,6 @@
       "date": "2025-11-20",
       "series": "conversations",
       "image": "https://redmonk.com/wp-content/uploads/2025/11/MonkCast-Guest-Thumbnail-1115x627.png"
-    },
-    {
-      "title": "A RedMonk Conversation: David Mytton on Arcjet’s Vision for Developer Security",
-      "url": "https://redmonk.com/videos/rmc-david-mytton/",
-      "date": "2025-11-18",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/11/David-Mytton-1115x627.jpg"
     },
     {
       "title": "A RedMonk Conversation: Fear is the Startup Killer: Jack Bridger on Founders, Differentiation, & DevTools",
@@ -333,20 +242,6 @@
       "image": "https://redmonk.com/wp-content/uploads/2025/07/Daniel-1115x627.png"
     },
     {
-      "title": "A RedMonk Conversation: Bob Quillin talks Observability, OpenTelemetry & ControlTheory",
-      "url": "https://redmonk.com/videos/rmc-bob-quillin/",
-      "date": "2025-06-30",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/06/Bob-Quillin-1115x627.png"
-    },
-    {
-      "title": "A RedMonk Conversation: Jacob Leverich on Observe & the Future of Observability",
-      "url": "https://redmonk.com/videos/rmc-jacob-leverich/",
-      "date": "2025-06-23",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/06/Thumbnail-Leverich-1115x627.png"
-    },
-    {
       "title": "A RedMonk Conversation: Matt Klein on why Mobile Observability Lags Behind Server Observability",
       "url": "https://redmonk.com/videos/rmc-matt-klein-mobile-observability/",
       "date": "2025-06-09",
@@ -403,20 +298,6 @@
       "image": "https://redmonk.com/wp-content/uploads/2025/03/Hutchings-Monkcast-Thumbnail-1115x627.png"
     },
     {
-      "title": "A RedMonk Conversation: Ram Iyengar on DevX at Cloud Foundry from cf push to Korifi",
-      "url": "https://redmonk.com/videos/ram-iyengar-cloud-foundry/",
-      "date": "2025-03-20",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/03/Iyengar-thumbnail-1-1115x627.png"
-    },
-    {
-      "title": "A RedMonk Conversation: Cloud Foundry’s Paketo Buildpacks (with Ram Iyengar)",
-      "url": "https://redmonk.com/videos/ram-iyengar/",
-      "date": "2025-03-18",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/03/Iyengar-thumbnail-2-1115x627.png"
-    },
-    {
       "title": "A RedMonk Conversation: Thomas Dohmke Chats AI Agents and Shower Coding",
       "url": "https://redmonk.com/videos/rmc-thomas-dohmke-chats-ai-agents-and-shower-coding/",
       "date": "2025-03-13",
@@ -424,32 +305,11 @@
       "image": "https://redmonk.com/wp-content/uploads/2025/03/Thomas-Dohmke-Chats-AI-Agents-and-Shower-Coding-Thumbnail-D2-1115x627.png"
     },
     {
-      "title": "A RedMonk Conversation: How GitHub is Getting Beginners into Git (with Kedasha Kerr and Andrea Griffiths)",
-      "url": "https://redmonk.com/videos/kedasha-kerr-and-andrea-griffiths/",
-      "date": "2025-02-27",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/02/Kerr-Griffiths-Thumbnail-1115x627.png"
-    },
-    {
       "title": "A RedMonk Conversation: Jason Lengstorf from Screamo to CodeTV",
       "url": "https://redmonk.com/videos/jason-lengstorf/",
       "date": "2025-02-24",
       "series": "conversations",
       "image": "https://redmonk.com/wp-content/uploads/2025/02/Lengstorf-thumbnail-1115x627.png"
-    },
-    {
-      "title": "A RedMonk Conversation: How GitHub Education Aspires to Reach 1 Billion Developers (with Avni Khatri Fein)",
-      "url": "https://redmonk.com/videos/avni-khatri-fein/",
-      "date": "2025-02-20",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/02/Fein-thumb-1115x627.png"
-    },
-    {
-      "title": "A RedMonk Conversation: Making Container Isolation a Reality with Alex Zenla",
-      "url": "https://redmonk.com/videos/alex-zenla/",
-      "date": "2025-02-13",
-      "series": "conversations",
-      "image": "https://redmonk.com/wp-content/uploads/2025/02/Zenla-Thumbnail-1115x627.png"
     },
     {
       "title": "A RedMonk Conversation with Derek Collison, “the Forrest Gump of Messaging”",
@@ -632,13 +492,6 @@
       "date": "2023-07-25",
       "series": "docs-are-in",
       "image": "https://redmonk.com/wp-content/uploads/2023/05/DAI-Dr-Halycon-Thumbnail-1107x627.jpg"
-    },
-    {
-      "title": "The Docs Are In: the Taylor Swift Episode (with Dr. Casey Alane Wilson)",
-      "url": "https://redmonk.com/videos/the-docs-are-in-the-taylor-swift-episode/",
-      "date": "2023-07-18",
-      "series": "docs-are-in",
-      "image": "https://redmonk.com/wp-content/uploads/2023/07/DAI-Wilson-Thumbnail-1107x627.jpg"
     },
     {
       "title": "What is GraphQL? How AWS AppSync is empowering full stack developers",

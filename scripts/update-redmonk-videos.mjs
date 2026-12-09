@@ -2,7 +2,7 @@
 /**
  * Rebuilds src/content/redmonk-videos.json from two RedMonk sources:
  *
- * - videos: every video on redmonk.com/video featuring Kate, grouped by series
+ * - videos: every video on redmonk.com/video that Kate appears in, tagged by series
  * - appearances: Kate's guest spots and talks elsewhere, as collected on
  *   redmonk.com/blog/category/appearances/
  *
@@ -52,6 +52,19 @@ function seriesOf(title, categories) {
   return 'other'
 }
 
+/**
+ * Whether Kate is actually in a video: named in the abstract, or speaking or
+ * introduced as a co-host in the transcript. Being the WordPress author
+ * (dc:creator) or a passing mention ("my colleague Kate Holterhoff") doesn't count.
+ */
+function appearsIn(item) {
+  const text = (name) => tag(item, name).replace(/<[^>]+>/g, ' ')
+  if (/Holterhoff/i.test(text('title')) || /Holterhoff/i.test(text('description'))) return true
+  return /Kate Holterhoff\s*(\(\d|:)|(here with|with me is|joined by) my [^.]{0,40}colleague,? (Dr\. )?Kate Holterhoff/i.test(
+    decode(text('content:encoded')),
+  )
+}
+
 /** Another analyst's solo video that only mentions Kate in passing. */
 const isSomeoneElses = (title) =>
   !/Holterhoff/i.test(title) && /(James Governor|Stephen O.Grady|Rachel Stephens|Kelly Fitzpatrick) on /i.test(title)
@@ -75,7 +88,7 @@ async function main() {
     const xml = await get(`${VIDEOS_FEED}?paged=${page}`)
     if (!xml) break
     for (const item of xml.match(/<item>[\s\S]*?<\/item>/g) ?? []) {
-      if (!/Holterhoff/i.test(item)) continue
+      if (!appearsIn(item)) continue
       const link = tag(item, 'link').trim().replace(/\/?$/, '/')
       const title = decode(tag(item, 'title')).trim().replace(/^(A RedMonk Conversation:\s*)+/i, 'A RedMonk Conversation: ')
       // RedMonk occasionally publishes the same video twice under two URLs.
