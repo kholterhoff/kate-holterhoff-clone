@@ -11,7 +11,7 @@ export interface MediaItem {
   eyebrow?: string
 }
 
-function displayDate(date: string): string {
+export function displayDate(date: string): string {
   if (/^\d{4}$/.test(date)) return date
   const time = Date.parse(date)
   if (Number.isNaN(time)) return ''
