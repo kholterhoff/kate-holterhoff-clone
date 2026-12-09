@@ -18,12 +18,6 @@ function cleanTitle(title: string): string {
   return title.replace(/\s*\(Kate Holterhoff[^)]*\)\s*$/i, '')
 }
 
-/** "A RedMonk Conversation: X" reads as just "X" under the series heading. */
-function withoutSeriesName(title: string): string {
-  const short = title.replace(/^(A RedMonk Conversation|RedMonk Quick Take|The Docs Are In)\s*[:–—-]\s*/i, '')
-  return short.charAt(0).toUpperCase() + short.slice(1)
-}
-
 const byDate = (a: MediaItem, b: MediaItem) => b.date.localeCompare(a.date)
 
 type Appearance = MediaItem & { kind: string }
@@ -38,32 +32,12 @@ const appearancesOfKind = (kind: string): MediaItem[] =>
     .map(({ kind: _kind, ...item }) => item)
     .sort(byDate)
 
+const redmonkVideos: MediaItem[] = redmonk.videos
+  .map(({ title, url, date, image }) => ({ title, url, date, image }))
+  .sort(byDate)
+
 const talks = appearancesOfKind('talk')
 const guestSpots = appearancesOfKind('guest')
-
-const series: { id: string; title: string; description: string }[] = [
-  {
-    id: 'docs-are-in',
-    title: 'The Docs Are In',
-    description: 'Kate’s series on documentation, academia, and the people who move between them.',
-  },
-  {
-    id: 'conversations',
-    title: 'RedMonk Conversations',
-    description: 'Long-form interviews with founders, maintainers, and engineers.',
-  },
-  {
-    id: 'quick-takes',
-    title: 'Quick Takes',
-    description: 'Short analysis from the floor of developer conferences.',
-  },
-  {
-    id: 'what-is',
-    title: 'What Is / How To',
-    description: 'Explainers on new developer technology.',
-  },
-  { id: 'other', title: 'More video', description: '' },
-]
 
 export default async function SpeakingPage() {
   const episodes = await getMonkCastEpisodes(9, { withImages: true })
@@ -132,34 +106,16 @@ export default async function SpeakingPage() {
         )}
       </section>
 
-      <section aria-labelledby="redmonk-video-heading" className="space-y-14">
-        <div className="max-w-prose">
-          <h2 id="redmonk-video-heading" className="section-title">
-            Video at RedMonk
+      <section aria-labelledby="redmonk-video-heading">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="redmonk-video-heading" className="section-title mb-0">
+            RedMonk Videos
           </h2>
-          <p className="text-muted">
-            More at{' '}
-            <a href="https://redmonk.com/video/" className="prose-link" target="_blank" rel="noopener noreferrer">
-              redmonk.com/video
-            </a>
-            .
-          </p>
+          <a href="https://redmonk.com/video/" className="action-link" target="_blank" rel="noopener noreferrer">
+            All RedMonk videos →
+          </a>
         </div>
-        {series.map(({ id, title, description }) => {
-          const items: MediaItem[] = redmonk.videos
-            .filter((video) => video.series === id)
-            .map((video) => ({ ...video, title: withoutSeriesName(video.title) }))
-          if (items.length === 0) return null
-          return (
-            <section key={id} aria-labelledby={`${id}-heading`}>
-              <h3 id={`${id}-heading`} className="mb-1 text-2xl">
-                {title}
-              </h3>
-              {description ? <p className="mb-6 text-base text-muted">{description}</p> : <div className="mb-6" />}
-              <MediaGrid items={items} />
-            </section>
-          )
-        })}
+        <MediaGrid items={redmonkVideos} initial={9} />
       </section>
     </div>
   )
