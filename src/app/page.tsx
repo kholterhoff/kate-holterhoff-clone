@@ -54,12 +54,12 @@ export default async function Home() {
             Kate Holterhoff
           </h1>
           <p className="max-w-prose text-muted">
-            Kate Holterhoff writes about how people imagine new science and technology. She is the
-            author of two books on Victorian literature and science, and a senior industry analyst at{' '}
+            Kate Holterhoff writes about the intersections of art and science. She is the author of two books on 19C
+            speculative fiction and the history of science, and is a senior industry analyst at{' '}
             <a href="https://redmonk.com/team/kate-holterhoff/" className="prose-link">
               RedMonk
             </a>
-            , where she writes and podcasts about how developers adopt new technology.
+            , where she writes and speaks about tech trends.
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             <Link href="/writing" className="button">
