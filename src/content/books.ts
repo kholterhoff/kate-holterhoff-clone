@@ -41,7 +41,7 @@ export const books: Book[] = [
     url: 'https://www.ohioswallow.com/9780821425961/speculation-and-the-darwinian-method-in-british-romance-fiction-1859-1914/',
     cover: { src: '/books/speculation-and-the-darwinian-method.jpg', width: 800, height: 1267 },
     description:
-      'Darwin built his theory on speculation as much as on observation. This book follows that method into the romance fiction of his era, pairing five kinds of romance (scientific, metaphysical, anthropological, gothic, and utopian) with the ways of reasoning that Victorian science used to imagine what it could not yet prove.',
+      'This study explores how British romance fictions published between 1859 and 1914 absorbed distinctly Darwinian attitudes toward the epistemology of science—one that accorded with scientific speculation. Following the 1859 publication of *On the Origin of Species*, in which Charles Darwin acknowledged arriving at his thesis by allowing himself “to speculate on the subject” of species transmutation, many romance fiction writers embraced, criticized, and promoted acts of speculating characterized as scientific. The romance fictions discussed in this book recurred to Darwin’s speculative methodology more than to rigorous Baconian empiricism because it permitted them to draw pointedly imaginative conclusions in reasonable ways.',
     honors: ['Shortlisted for the British Science Fiction Association Award, Best Non-Fiction (Long)'],
     praise: [
       {

@@ -32,7 +32,9 @@ export default function BookShowcase({ book, priority = false }: { book: Book; p
             {honor}
           </p>
         ))}
-        <p className="mb-6 max-w-prose text-muted">{book.description}</p>
+        <p className="mb-6 max-w-prose text-muted">
+          <RichText text={book.description} />
+        </p>
 
         {book.praise.length > 0 ? (
           <ul className="space-y-5">
