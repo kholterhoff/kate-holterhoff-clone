@@ -22,7 +22,7 @@ export default function SiteFooter() {
                   className="text-muted transition-colors hover:text-accent"
                 >
                   <svg className="h-5 w-5" fill="currentColor" viewBox={platform.viewBox} aria-hidden="true">
-                    <path d={platform.path} />
+                    <path d={platform.path} fillRule={platform.fillRule} />
                   </svg>
                   <span className="sr-only">{platform.name}</span>
                 </a>

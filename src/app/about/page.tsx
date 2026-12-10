@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import RichText from '@/components/RichText'
+import { orcid } from '@/lib/social-platforms'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -99,6 +100,11 @@ export default function AboutPage() {
             <Link href="/cv" className="action-link">
               Academic CV →
             </Link>
+          </li>
+          <li>
+            <a href={orcid.href} className="action-link">
+              ORCID →
+            </a>
           </li>
         </ul>
       </aside>

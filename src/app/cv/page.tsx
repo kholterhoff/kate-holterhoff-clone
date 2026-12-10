@@ -4,6 +4,7 @@ import PrintButton from '@/components/PrintButton'
 import RichText from '@/components/RichText'
 import { appointments, courses, education, researchAreas } from '@/content/cv'
 import { cvSections, entriesForCv } from '@/content/writing'
+import { orcid, orcidIconPath } from '@/lib/social-platforms'
 
 export const metadata: Metadata = {
   title: 'Academic CV',
@@ -33,6 +34,15 @@ export default function CvPage() {
       <header className="mb-12">
         <p className="label mb-4">Curriculum vitae</p>
         <h1 className="page-title">Kate Holterhoff, Ph.D.</h1>
+        <p className="-mt-4 mb-8 flex items-center gap-2 text-base">
+          <svg className="h-4 w-4 shrink-0 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={orcidIconPath} fillRule="evenodd" />
+          </svg>
+          <span className="sr-only">ORCID iD:</span>
+          <a href={orcid.href} className="prose-link">
+            {orcid.href}
+          </a>
+        </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3" data-print-hidden>
           <PrintButton />
           <span className="text-base text-muted">Use your browser&rsquo;s print dialog to save as a PDF.</span>
