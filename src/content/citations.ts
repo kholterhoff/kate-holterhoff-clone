@@ -98,9 +98,20 @@ export const citations: Citation[] = merge().sort(
   (a, b) => (b.year || -1) - (a.year || -1) || a.authors[0].localeCompare(b.authors[0]),
 )
 
-/** Kate's title as it appears in her bibliography: books in italics, the rest in quotes. */
-export function formatCitedTitle(title: string): string {
+/** Kate's cited works that aren't in writing.ts, such as RedMonk posts from the live feed. */
+const otherCitedWorks: Record<string, string> = {
+  'AI Slopageddon and the OSS Maintainers':
+    'https://redmonk.com/kholterhoff/2026/02/03/ai-slopageddon-and-the-oss-maintainers/',
+  'The Generative AI Policy Landscape in Open Source':
+    'https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/',
+}
+
+/**
+ * Kate's title as it appears in her bibliography (books in italics, the rest in
+ * quotes), with a link to where it was published when there is one.
+ */
+export function citedWork(title: string): { label: string; url?: string } {
   const entry = writing.find((w) => key(w.title.replace(/\*/g, '')) === key(title))
-  if (!entry) return `“${title}”`
-  return entry.category === 'books' ? `*${entry.title}*` : `“${entry.title}”`
+  if (!entry) return { label: `“${title}”`, url: otherCitedWorks[title] }
+  return { label: entry.category === 'books' ? `*${entry.title}*` : `“${entry.title}”`, url: entry.url }
 }

@@ -1,10 +1,10 @@
 'use client'
 
 import Image from 'next/image'
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import Citation from '@/components/Citation'
 import RichText from '@/components/RichText'
-import { type Citation as CitingWork, formatCitedTitle } from '@/content/citations'
+import { type Citation as CitingWork, citedWork } from '@/content/citations'
 import type { WritingCategory, WritingEntry } from '@/content/writing'
 
 /** A category of Kate's writing, all of it, or the works that cite her. */
@@ -167,7 +167,19 @@ function CitedBy({ citations }: { citations: CitingWork[] }) {
                       )}
                     </p>
                     <p className="meta mt-1">
-                      Cites <RichText text={c.cites.map(formatCitedTitle).join(' and ')} />
+                      Cites{' '}
+                      {c.cites.map(citedWork).map((work, i) => (
+                        <Fragment key={work.label}>
+                          {i > 0 ? ' and ' : null}
+                          {work.url ? (
+                            <a href={work.url} className="prose-link" target="_blank" rel="noopener noreferrer">
+                              <RichText text={work.label} />
+                            </a>
+                          ) : (
+                            <RichText text={work.label} />
+                          )}
+                        </Fragment>
+                      ))}
                     </p>
                   </li>
                 ))}
