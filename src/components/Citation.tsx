@@ -1,3 +1,4 @@
+import ExternalLink from '@/components/ExternalLink'
 import RichText from '@/components/RichText'
 import type { WritingEntry } from '@/content/writing'
 
@@ -42,13 +43,9 @@ export default function Citation({ entry }: { entry: WritingEntry }) {
 
   return (
     <span>
-      {entry.url ? (
-        <a href={entry.url} className="prose-link" target="_blank" rel="noopener noreferrer">
-          {titleText}
-        </a>
-      ) : (
-        titleText
-      )}
+      <ExternalLink href={entry.url} className="prose-link">
+        {titleText}
+      </ExternalLink>
       {entry.venue ? (
         <>
           {' '}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import MediaGrid, { type MediaItem } from '@/components/MediaGrid'
-import { getMonkCastEpisodes } from '@/lib/feeds'
+import ExternalLink from '@/components/ExternalLink'
+import MediaGrid from '@/components/MediaGrid'
+import { episodeToMediaItem, getMonkCastEpisodes } from '@/lib/feeds'
 import { guestSpots, redmonkVideos, talks } from '@/lib/speaking'
 
 export const revalidate = 3600
@@ -13,13 +14,7 @@ export const metadata: Metadata = {
 }
 
 export default async function SpeakingPage() {
-  const episodes = await getMonkCastEpisodes(9, { withImages: true })
-  const monkcast: MediaItem[] = episodes.map((episode) => ({
-    title: episode.title,
-    url: episode.link,
-    date: episode.date.slice(0, 10),
-    image: episode.image,
-  }))
+  const monkcast = (await getMonkCastEpisodes(9, { withImages: true })).map(episodeToMediaItem)
 
   return (
     <div className="space-y-20">
@@ -28,13 +23,13 @@ export default async function SpeakingPage() {
         <h1 className="page-title">Talks, podcasts, and video</h1>
         <p className="text-muted">
           Kate speaks at developer conferences, guests on podcasts, and hosts{' '}
-          <a href="https://monkcast.com/" className="prose-link" target="_blank" rel="noopener noreferrer">
+          <ExternalLink href="https://monkcast.com/" className="prose-link">
             The MonkCast
-          </a>{' '}
+          </ExternalLink>{' '}
           among other{' '}
-          <a href="https://redmonk.com/video/" className="prose-link" target="_blank" rel="noopener noreferrer">
+          <ExternalLink href="https://redmonk.com/video/" className="prose-link">
             video series
-          </a>{' '}
+          </ExternalLink>{' '}
           at RedMonk.
         </p>
       </header>
@@ -62,18 +57,18 @@ export default async function SpeakingPage() {
           <h2 id="monkcast-heading" className="section-title mb-0">
             The MonkCast
           </h2>
-          <a href="https://monkcast.com/" className="action-link" target="_blank" rel="noopener noreferrer">
+          <ExternalLink href="https://monkcast.com/" className="action-link">
             All episodes →
-          </a>
+          </ExternalLink>
         </div>
         {monkcast.length > 0 ? (
           <MediaGrid items={monkcast} initial={9} />
         ) : (
           <p className="text-muted">
             Episodes are available at{' '}
-            <a href="https://monkcast.com/" className="prose-link">
+            <ExternalLink href="https://monkcast.com/" className="prose-link">
               monkcast.com
-            </a>
+            </ExternalLink>
             .
           </p>
         )}
@@ -84,9 +79,9 @@ export default async function SpeakingPage() {
           <h2 id="redmonk-video-heading" className="section-title mb-0">
             RedMonk Videos
           </h2>
-          <a href="https://redmonk.com/video/" className="action-link" target="_blank" rel="noopener noreferrer">
+          <ExternalLink href="https://redmonk.com/video/" className="action-link">
             All RedMonk videos →
-          </a>
+          </ExternalLink>
         </div>
         <MediaGrid items={redmonkVideos} initial={9} />
       </section>

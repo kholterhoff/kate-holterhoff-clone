@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="text-muted">
         It may have moved in the site redesign. Try the{' '}
         <Link href="/publications" className="prose-link">
-          writing archive
+          publications
         </Link>{' '}
         or go back to the{' '}
         <Link href="/" className="prose-link">

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Newsreader } from 'next/font/google'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
+import { headshot } from '@/components/Headshot'
+import { jsonLd } from '@/lib/format'
 import { site } from '@/lib/site'
 import { socialPlatforms } from '@/lib/social-platforms'
 import './globals.css'
@@ -40,7 +42,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: site.name,
   url: site.url,
-  image: `${site.url}/kate-profile-new.png`,
+  image: `${site.url}${headshot.src}`,
   description: site.description,
   jobTitle: 'Writer and Senior Industry Analyst',
   worksFor: { '@type': 'Organization', name: 'RedMonk', url: 'https://redmonk.com' },
@@ -57,12 +59,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="flex min-h-screen flex-col antialiased">
         <script
           type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from site config
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD from site config, with "<" escaped by jsonLd()
+          dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-paper focus:p-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-2 focus:text-accent"
         >
           Skip to content
         </a>

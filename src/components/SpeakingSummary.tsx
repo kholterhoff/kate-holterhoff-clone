@@ -1,6 +1,5 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { displayDate, type MediaItem } from '@/components/MediaGrid'
+import { MediaCard, type MediaItem } from '@/components/MediaGrid'
 
 export interface SpeakingStream {
   /** Kind of work, e.g. "The MonkCast". */
@@ -16,44 +15,21 @@ export default function SpeakingSummary({ streams }: { streams: SpeakingStream[]
     <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {streams.map((stream) => (
         <li key={stream.label} className="flex flex-col border-t-2 border-accent pt-4">
-          <p className="mb-4 text-xl">{stream.label}</p>
-          {stream.latest ? <Latest item={stream.latest} /> : null}
+          <h3 className="mb-4 text-xl font-normal leading-normal tracking-normal">{stream.label}</h3>
+          {stream.latest ? (
+            <MediaCard
+              item={stream.latest}
+              metaPrefix="Latest"
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              titleAs="h4"
+              titleClassName="font-normal tracking-normal"
+            />
+          ) : null}
           <Link href={stream.href} className="action-link mt-auto pt-4">
-            See all →
+            See all <span className="sr-only">{stream.label}</span> →
           </Link>
         </li>
       ))}
     </ul>
-  )
-}
-
-function Latest({ item }: { item: MediaItem }) {
-  const body = (
-    <>
-      <div className="mb-3 aspect-[16/9] overflow-hidden border border-rule bg-accent-wash">
-        {item.image ? (
-          <Image
-            src={item.image}
-            alt=""
-            width={640}
-            height={360}
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        ) : null}
-      </div>
-      <p className="meta mb-1">
-        Latest{item.eyebrow ? ` · ${item.eyebrow}` : ''}
-        {item.eyebrow?.includes(item.date) ? '' : ` · ${displayDate(item.date)}`}
-      </p>
-      <p className={`leading-snug ${item.url ? 'group-hover:text-accent' : ''}`}>{item.title}</p>
-    </>
-  )
-  return item.url ? (
-    <a href={item.url} className="group block" target="_blank" rel="noopener noreferrer">
-      {body}
-    </a>
-  ) : (
-    <div>{body}</div>
   )
 }

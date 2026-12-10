@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
+import Headshot, { headshot } from '@/components/Headshot'
 import RichText from '@/components/RichText'
 import { orcid } from '@/lib/social-platforms'
 
@@ -82,17 +82,10 @@ export default function AboutPage() {
       </article>
 
       <aside className="space-y-6">
-        <Image
-          src="/kate-profile-new.png"
-          alt="Portrait of Kate Holterhoff"
-          width={640}
-          height={642}
-          sizes="(min-width: 768px) 288px, 100vw"
-          className="aspect-square w-full max-w-xs rounded-full object-cover ring-2 ring-accent ring-offset-[6px] ring-offset-paper"
-        />
+        <Headshot sizes="(min-width: 768px) 288px, 320px" className="max-w-xs" />
         <ul className="space-y-3">
           <li>
-            <a href="/kate-profile-new.png" download="kate-holterhoff-headshot.png" className="action-link">
+            <a href={headshot.src} download="kate-holterhoff-headshot.png" className="action-link">
               Download headshot →
             </a>
           </li>

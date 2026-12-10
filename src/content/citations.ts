@@ -1,6 +1,7 @@
 import openalex from '@/content/citations.json'
 import scholar from '@/content/citations-scholar.json'
 import { writing } from '@/content/writing'
+import { safeHref } from '@/lib/format'
 
 /** A work by another scholar that cites Kate. */
 export interface Citation {
@@ -94,9 +95,10 @@ function merge(): Citation[] {
   return merged.map((c) => (c.venue ? { ...c, venue: c.venue.replace(/ eBooks$/, '') } : c))
 }
 
-export const citations: Citation[] = merge().sort(
-  (a, b) => (b.year || -1) - (a.year || -1) || a.authors[0].localeCompare(b.authors[0]),
-)
+export const citations: Citation[] = merge()
+  // OpenAlex and Scholar links end up in href attributes, so keep only http(s) ones.
+  .map((c) => ({ ...c, url: safeHref(c.url) }))
+  .sort((a, b) => (b.year || -1) - (a.year || -1) || a.authors[0].localeCompare(b.authors[0]))
 
 /** Kate's cited works that aren't in writing.ts, such as RedMonk posts from the live feed. */
 const otherCitedWorks: Record<string, string> = {

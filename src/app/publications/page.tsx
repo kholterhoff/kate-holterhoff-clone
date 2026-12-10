@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BookShowcase from '@/components/BookShowcase'
-import WritingArchive, { type ArchiveItem, type ArchiveTab } from '@/components/WritingArchive'
+import CitedBy from '@/components/CitedBy'
+import Citation from '@/components/Citation'
+import ExternalLink from '@/components/ExternalLink'
+import WritingArchive, { type ArchiveItem } from '@/components/WritingArchive'
 import { citations } from '@/content/citations'
 import { books } from '@/content/books'
-import { type WritingCategory, writing, writingCategories } from '@/content/writing'
-import { formatDate, getRedMonkPosts } from '@/lib/feeds'
+import { type WritingEntry, writing, writingCategories } from '@/content/writing'
+import { getRedMonkPosts } from '@/lib/feeds'
+import { formatDate } from '@/lib/format'
 
 export const revalidate = 3600
 
@@ -16,50 +20,47 @@ export const metadata: Metadata = {
   alternates: { canonical: '/publications' },
 }
 
-/** Styled like the category tabs in the writing archive below. */
-const quickLink =
-  'border border-rule px-3.5 py-1.5 text-base text-muted transition-colors hover:border-accent hover:text-accent'
+export default async function PublicationsPage() {
+  const posts = await getRedMonkPosts(10)
 
-interface WritingPageProps {
-  searchParams: Promise<{ category?: string }>
-}
+  const toItem = (entry: WritingEntry, sortDate?: string): ArchiveItem => ({
+    key: `${entry.title}-${entry.year}`,
+    year: entry.year,
+    category: entry.category,
+    sortDate,
+    image: entry.image,
+    citation: <Citation entry={entry} />,
+  })
 
-export default async function WritingPage({ searchParams }: WritingPageProps) {
-  const [{ category }, posts] = await Promise.all([searchParams, getRedMonkPosts(10)])
-
-  const redmonkItems: ArchiveItem[] = posts.map((post) => ({
-    sortDate: post.date,
-    entry: {
-      title: post.title,
-      url: post.link,
-      venue: '*console.log()* (blog), RedMonk',
-      details: `${formatDate(post.date)}.`,
-      year: new Date(post.date).getUTCFullYear(),
-      category: 'technology',
-      image: post.image,
-    },
-  }))
-
-  const items: ArchiveItem[] = [...redmonkItems, ...writing.map((entry) => ({ entry }))]
-
-  const initialCategory: ArchiveTab =
-    category === 'cited-by'
-      ? 'cited-by'
-      : writingCategories.some((option) => option.id === category)
-        ? (category as WritingCategory)
-        : 'all'
+  const items: ArchiveItem[] = [
+    ...posts.map((post) =>
+      toItem(
+        {
+          title: post.title,
+          url: post.link,
+          venue: '*console.log()* (blog), RedMonk',
+          details: `${formatDate(post.date)}.`,
+          year: new Date(post.date).getUTCFullYear(),
+          category: 'technology',
+          image: post.image,
+        },
+        post.date,
+      ),
+    ),
+    ...writing.map((entry) => toItem(entry)),
+  ]
 
   return (
     <div>
       <header className="mb-14 max-w-prose">
         <h1 className="page-title">Publications</h1>
         <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap gap-2">
-          <Link href="/cv" className={quickLink}>
+          <Link href="/cv" className="chip">
             CV
           </Link>
-          <a href="https://redmonk.com/kholterhoff/" className={quickLink} target="_blank" rel="noopener noreferrer">
+          <ExternalLink href="https://redmonk.com/kholterhoff/" className="chip">
             RedMonk Blog
-          </a>
+          </ExternalLink>
         </nav>
       </header>
 
@@ -74,14 +75,16 @@ export default async function WritingPage({ searchParams }: WritingPageProps) {
         </div>
       </section>
 
-      <h2 className="section-title mb-6">All writing</h2>
-
-      <WritingArchive
-        items={items}
-        categories={writingCategories}
-        initialCategory={initialCategory}
-        citations={citations}
-      />
+      <section aria-labelledby="all-writing-heading">
+        <h2 id="all-writing-heading" className="section-title mb-6">
+          All writing
+        </h2>
+        <WritingArchive
+          items={items}
+          categories={writingCategories}
+          citedBy={citations.length > 0 ? <CitedBy citations={citations} /> : undefined}
+        />
+      </section>
     </div>
   )
 }

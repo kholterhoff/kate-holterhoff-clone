@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import ExternalLink from '@/components/ExternalLink'
+import Headshot from '@/components/Headshot'
+import MediaThumb from '@/components/MediaThumb'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import RichText from '@/components/RichText'
 import SpeakingSummary, { type SpeakingStream } from '@/components/SpeakingSummary'
 import { books } from '@/content/books'
-import { formatDate, getMonkCastEpisodes, getRedMonkPosts } from '@/lib/feeds'
+import { episodeToMediaItem, getMonkCastEpisodes, getRedMonkPosts } from '@/lib/feeds'
+import { formatDate } from '@/lib/format'
 import { guestSpots, redmonkVideos, talks } from '@/lib/speaking'
 
 export const revalidate = 3600
@@ -15,10 +19,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  const [posts, latestEpisodes] = await Promise.all([
-    getRedMonkPosts(3),
-    getMonkCastEpisodes(1, { withImages: true }),
-  ])
+  const [posts, latestEpisodes] = await Promise.all([getRedMonkPosts(3), getMonkCastEpisodes(1, { withImages: true })])
   const latestEpisode = latestEpisodes[0]
   const latestBook = books[0]
   const bookPraise = latestBook?.praise[0]
@@ -26,12 +27,7 @@ export default async function Home() {
     {
       label: 'The MonkCast',
       href: '/speaking#monkcast-heading',
-      latest: latestEpisode && {
-        title: latestEpisode.title,
-        url: latestEpisode.link,
-        date: latestEpisode.date.slice(0, 10),
-        image: latestEpisode.image,
-      },
+      latest: latestEpisode && episodeToMediaItem(latestEpisode),
     },
     {
       label: 'RedMonk Videos',
@@ -50,9 +46,7 @@ export default async function Home() {
     <div className="space-y-24">
       <section className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div>
-          <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
-            Kate Holterhoff, Ph.D.
-          </h1>
+          <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">Kate Holterhoff, Ph.D.</h1>
           <p className="max-w-prose text-muted">
             Kate Holterhoff writes about the intersections of art and science. She is the author of two books on 19C
             speculative fiction and the history of science, and is a senior industry analyst at{' '}
@@ -72,15 +66,7 @@ export default async function Home() {
         </div>
 
         <div className="mx-auto w-full max-w-xs md:max-w-none">
-          <Image
-            src="/kate-profile-new.png"
-            alt="Portrait of Kate Holterhoff"
-            width={640}
-            height={642}
-            priority
-            sizes="(min-width: 768px) 360px, 320px"
-            className="aspect-square w-full rounded-full object-cover ring-2 ring-accent ring-offset-[6px] ring-offset-paper"
-          />
+          <Headshot priority sizes="(min-width: 768px) 360px, 320px" />
         </div>
       </section>
 
@@ -151,23 +137,18 @@ export default async function Home() {
           <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
             {posts.map((post) => (
               <li key={post.link}>
-                <a href={post.link} className="group block" target="_blank" rel="noopener noreferrer">
-                  <div className="mb-4 aspect-[16/10] overflow-hidden border border-rule bg-accent-wash">
-                    {post.image ? (
-                      <Image
-                        src={post.image}
-                        alt=""
-                        width={640}
-                        height={400}
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : null}
-                  </div>
+                <ExternalLink href={post.link} className="group block">
+                  <MediaThumb
+                    src={post.image}
+                    width={640}
+                    height={400}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="mb-4 aspect-[16/10]"
+                  />
                   <p className="meta mb-2">{formatDate(post.date)}</p>
                   <h3 className="mb-2 text-xl leading-snug group-hover:text-accent">{post.title}</h3>
                   <p className="line-clamp-3 text-base text-muted">{post.summary}</p>
-                </a>
+                </ExternalLink>
               </li>
             ))}
           </ul>

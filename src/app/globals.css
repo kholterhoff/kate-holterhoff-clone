@@ -149,9 +149,31 @@
     cursor: progress;
   }
 
+  /* Filter tabs and quick links: an outlined pill, filled when pressed. */
+  .chip {
+    border: 1px solid var(--rule);
+    padding: 0.375rem 0.875rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--muted);
+    transition: color 150ms, border-color 150ms, background 150ms;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chip[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+  }
+
   .field {
     width: 100%;
-    border: 1px solid var(--rule);
+    /* --muted rather than --rule: form fields need a 3:1 boundary (WCAG 1.4.11). */
+    border: 1px solid var(--muted);
     background: var(--paper-raised);
     color: var(--ink);
     padding: 0.7rem 0.85rem;
@@ -163,6 +185,15 @@
     outline: 2px solid var(--accent);
     outline-offset: 0;
     border-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

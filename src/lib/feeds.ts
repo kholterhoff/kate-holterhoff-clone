@@ -6,6 +6,9 @@
  * page never breaks because a feed is down.
  */
 
+import type { MediaItem } from '@/components/MediaGrid'
+import { safeHref } from '@/lib/format'
+
 const REDMONK_FEED_URL = 'https://redmonk.com/kholterhoff/feed/'
 const MONKCAST_FEED_URL = 'https://api.riverside.fm/hosting/tBthkY3f.rss'
 const REVALIDATE_SECONDS = 3600
@@ -98,7 +101,7 @@ export async function getRedMonkPosts(limit = 10): Promise<FeedPost[]> {
     return items
       .map((item) => ({
         title: stripHtml(readTag(item, 'title')),
-        link: readTag(item, 'link').trim(),
+        link: safeHref(readTag(item, 'link')) ?? '',
         date: toIsoDate(readTag(item, 'pubDate')),
         summary: truncate(stripHtml(readTag(item, 'description')).replace(/\s*\[…\]\s*$/, ''), 220),
         image: firstImage(readTag(item, 'content:encoded') || readTag(item, 'description')),
@@ -153,7 +156,7 @@ export async function getMonkCastEpisodes(limit = 8, { withImages = false } = {}
         const description = readTag(item, 'description')
         return {
           title: stripHtml(readTag(item, 'title')),
-          link: findShowNotesUrl(description) ?? (readTag(item, 'link').trim() || 'https://monkcast.com/'),
+          link: findShowNotesUrl(description) ?? safeHref(readTag(item, 'link')) ?? 'https://monkcast.com/',
           date: toIsoDate(readTag(item, 'pubDate')),
           summary: truncate(stripHtml(description).split('Show notes:')[0].trim(), 240),
           featuresKate: /Holterhoff/i.test(description),
@@ -163,21 +166,14 @@ export async function getMonkCastEpisodes(limit = 8, { withImages = false } = {}
       .slice(0, limit)
       .map(({ featuresKate: _featuresKate, ...episode }): FeedPost => episode)
     if (!withImages) return episodes
-    return Promise.all(
-      episodes.map(async (episode) => ({ ...episode, image: await getShowNotesImage(episode.link) })),
-    )
+    return Promise.all(episodes.map(async (episode) => ({ ...episode, image: await getShowNotesImage(episode.link) })))
   } catch (error) {
     console.error('Failed to load MonkCast episodes:', error)
     return []
   }
 }
 
-export function formatDate(iso: string): string {
-  if (!iso) return ''
-  return new Date(iso).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  })
+/** A MonkCast episode as a card on the homepage or /speaking. */
+export function episodeToMediaItem(episode: FeedPost): MediaItem {
+  return { title: episode.title, url: episode.link, date: episode.date.slice(0, 10), image: episode.image }
 }

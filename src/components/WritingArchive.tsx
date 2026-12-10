@@ -1,48 +1,65 @@
 'use client'
 
 import Image from 'next/image'
-import { Fragment, useMemo, useState } from 'react'
-import Citation from '@/components/Citation'
-import RichText from '@/components/RichText'
-import { type Citation as CitingWork, chicagoCitation, citedWork } from '@/content/citations'
-import type { WritingCategory, WritingEntry } from '@/content/writing'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import type { WritingCategory } from '@/content/writing'
 
 /** A category of Kate's writing, all of it, or the works that cite her. */
 export type ArchiveTab = WritingCategory | 'all' | 'cited-by'
 
+/**
+ * One row of the archive. The citation itself is rendered on the server and
+ * passed in, so the formatting code and content files stay out of the browser bundle.
+ */
 export interface ArchiveItem {
-  entry: WritingEntry
+  key: string
+  year: number
+  category: WritingCategory
   /** ISO date for live feed items; used only for sorting within a year. */
   sortDate?: string
+  image?: string
+  citation: ReactNode
 }
 
 interface WritingArchiveProps {
   items: ArchiveItem[]
   categories: { id: WritingCategory; label: string }[]
-  initialCategory: ArchiveTab
-  /** Shown under a separate "Cited by" tab. */
-  citations?: CitingWork[]
+  /** Server-rendered list shown under a separate "Cited by" tab. */
+  citedBy?: ReactNode
 }
 
-export default function WritingArchive({ items, categories, initialCategory, citations = [] }: WritingArchiveProps) {
-  const [category, setCategory] = useState<ArchiveTab>(initialCategory)
+const isTab = (value: string | null, tabs: { id: string }[]): value is ArchiveTab =>
+  value !== null && tabs.some((tab) => tab.id === value)
 
-  const available = categories.filter((option) => items.some((item) => item.entry.category === option.id))
+export default function WritingArchive({ items, categories, citedBy }: WritingArchiveProps) {
+  const [category, setCategory] = useState<ArchiveTab>('all')
+
+  const tabs = useMemo(
+    () => [
+      { id: 'all' as const, label: 'All' },
+      ...categories.filter((option) => items.some((item) => item.category === option.id)),
+      ...(citedBy ? [{ id: 'cited-by' as const, label: 'Cited by' }] : []),
+    ],
+    [categories, items, citedBy],
+  )
+
+  // The page is static, so a ?category= link is applied once it loads.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('category')
+    if (isTab(requested, tabs)) setCategory(requested)
+  }, [tabs])
 
   const byYear = useMemo(() => {
-    const visible = items.filter((item) => category === 'all' || item.entry.category === category)
     const groups = new Map<number, ArchiveItem[]>()
-    for (const item of visible) {
-      const list = groups.get(item.entry.year) ?? []
+    for (const item of items) {
+      if (category !== 'all' && item.category !== category) continue
+      const list = groups.get(item.year) ?? []
       list.push(item)
-      groups.set(item.entry.year, list)
+      groups.set(item.year, list)
     }
     return [...groups.entries()]
       .sort(([a], [b]) => b - a)
-      .map(([year, list]) => [
-        year,
-        list.sort((a, b) => (b.sortDate ?? '').localeCompare(a.sortDate ?? '')),
-      ] as const)
+      .map(([year, list]) => [year, list.sort((a, b) => (b.sortDate ?? '').localeCompare(a.sortDate ?? ''))] as const)
   }, [items, category])
 
   const choose = (next: ArchiveTab) => {
@@ -54,49 +71,46 @@ export default function WritingArchive({ items, categories, initialCategory, cit
   }
 
   const label = (id: WritingCategory) => categories.find((option) => option.id === id)?.label ?? id
+  const count = byYear.reduce((total, [, list]) => total + list.length, 0)
+  const current = tabs.find((tab) => tab.id === category)?.label ?? 'All'
 
   return (
     <div>
       <fieldset className="mb-10 flex flex-wrap gap-2" data-print-hidden>
         <legend className="sr-only">Filter by category</legend>
-        {[
-          { id: 'all' as const, label: 'All' },
-          ...available,
-          ...(citations.length ? [{ id: 'cited-by' as const, label: 'Cited by' }] : []),
-        ].map((option) => (
+        {tabs.map((option) => (
           <button
             key={option.id}
             type="button"
             aria-pressed={category === option.id}
             onClick={() => choose(option.id)}
-            className={`border px-3.5 py-1.5 text-base transition-colors ${
-              category === option.id
-                ? 'border-accent bg-accent text-paper'
-                : 'border-rule text-muted hover:border-accent hover:text-accent'
-            }`}
+            className="chip"
           >
             {option.label}
           </button>
         ))}
       </fieldset>
 
+      <p className="sr-only" aria-live="polite">
+        {category === 'cited-by' ? 'Showing works that cite Kate.' : `Showing ${count} items: ${current}.`}
+      </p>
+
       {category === 'cited-by' ? (
-        <CitedBy citations={citations} />
+        citedBy
       ) : (
         <div className="divide-y divide-rule border-t border-rule">
           {byYear.map(([year, list]) => (
-            <section key={year} className="grid gap-4 py-8 md:grid-cols-[6rem_1fr]">
-              <h2 className="meta">{year}</h2>
+            <section key={year} aria-labelledby={`year-${year}`} className="grid gap-4 py-8 md:grid-cols-[6rem_1fr]">
+              <h3 id={`year-${year}`} className="meta">
+                {year}
+              </h3>
               <ul className="space-y-6">
                 {list.map((item) => (
-                  <li
-                    key={`${item.entry.title}-${item.entry.year}`}
-                    className={item.entry.image ? 'flex items-start gap-5' : undefined}
-                  >
-                    {item.entry.image ? (
+                  <li key={item.key} className={item.image ? 'flex items-start gap-5' : undefined}>
+                    {item.image ? (
                       <div className="order-last hidden shrink-0 sm:block">
                         <Image
-                          src={item.entry.image}
+                          src={item.image}
                           alt=""
                           width={176}
                           height={110}
@@ -106,10 +120,8 @@ export default function WritingArchive({ items, categories, initialCategory, cit
                       </div>
                     ) : null}
                     <div className="min-w-0 flex-1">
-                      <p className="label mb-1">{label(item.entry.category)}</p>
-                      <p className="text-[1.0625rem] leading-relaxed">
-                        <Citation entry={item.entry} />
-                      </p>
+                      <p className="label mb-1">{label(item.category)}</p>
+                      <p className="text-[1.0625rem] leading-relaxed">{item.citation}</p>
                     </div>
                   </li>
                 ))}
@@ -118,62 +130,6 @@ export default function WritingArchive({ items, categories, initialCategory, cit
           ))}
         </div>
       )}
-    </div>
-  )
-}
-
-function CitedBy({ citations }: { citations: CitingWork[] }) {
-  const years = [...new Set(citations.map((c) => c.year))].sort((a, b) => b - a)
-  return (
-    <div>
-      <p className="mb-8 max-w-prose text-muted">
-        Work by other scholars that cites Kate&rsquo;s research, {citations.length} in all, gathered from Google
-        Scholar, OpenAlex, and arXiv.
-      </p>
-      <div className="divide-y divide-rule border-t border-rule">
-        {years.map((year) => (
-          <section key={year} className="grid gap-4 py-8 md:grid-cols-[6rem_1fr]">
-            <h2 className="meta">{year || 'Undated'}</h2>
-            <ul className="space-y-6">
-              {citations
-                .filter((c) => c.year === year)
-                .map((c) => ({ c, chicago: chicagoCitation(c) }))
-                .map(({ c, chicago }) => (
-                  <li key={`${c.title}-${c.authors[0]}`}>
-                    <p className="text-[1.0625rem] leading-relaxed">
-                      {chicago.authors}{' '}
-                      {c.url ? (
-                        <a href={c.url} className="prose-link" target="_blank" rel="noopener noreferrer">
-                          <RichText text={chicago.title} />
-                        </a>
-                      ) : (
-                        <RichText text={chicago.title} />
-                      )}{' '}
-                      <span className="text-muted">
-                        <RichText text={chicago.rest} />
-                      </span>
-                    </p>
-                    <p className="meta mt-1">
-                      Cites{' '}
-                      {c.cites.map(citedWork).map((work, i) => (
-                        <Fragment key={work.label}>
-                          {i > 0 ? ' and ' : null}
-                          {work.url ? (
-                            <a href={work.url} className="prose-link" target="_blank" rel="noopener noreferrer">
-                              <RichText text={work.label} />
-                            </a>
-                          ) : (
-                            <RichText text={work.label} />
-                          )}
-                        </Fragment>
-                      ))}
-                    </p>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-      </div>
     </div>
   )
 }
