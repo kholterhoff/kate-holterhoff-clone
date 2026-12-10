@@ -10,7 +10,7 @@ import { formatDate, getRedMonkPosts } from '@/lib/feeds'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Writing',
+  title: 'Publications',
   description:
     'Books, tech writing, and academic publications by Kate Holterhoff, from Victorian fiction and Darwin to frontend engineering and AI.',
   alternates: { canonical: '/writing' },
