@@ -22,17 +22,13 @@ export default function AboutPage() {
 
         <div className="space-y-5">
           <p>
-            Kate Holterhoff writes about how people imagine science and technology, from Darwin&rsquo;s
-            Victorian readers to developers working with AI.
-          </p>
-          <p>
-            She earned her Ph.D. in literary and cultural studies at Carnegie Mellon University in
-            2016 and went on to be a Marion L. Brittain Postdoctoral Fellow at the Georgia Institute
-            of Technology, where she remains an{' '}
+            Kate Holterhoff earned her Ph.D. in literary and cultural studies at Carnegie Mellon University in 2016 and
+            went on to be a Marion L. Brittain Postdoctoral Fellow at the Georgia Institute of Technology, where she
+            remains an{' '}
             <a href="https://wcprogram.lmc.gatech.edu/people/person/kate-holterhoff" className="prose-link">
               affiliated researcher
             </a>
-            . Her books,{' '}
+            . She is the author of two books,{' '}
             <a
               href="https://www.ohioswallow.com/9780821425961/speculation-and-the-darwinian-method-in-british-romance-fiction-1859-1914/"
               className="prose-link"
@@ -46,20 +42,21 @@ export default function AboutPage() {
             >
               <em>Illustration in Fin-de-Siècle Transatlantic Romance Fiction</em>
             </a>{' '}
-            (Routledge, 2022), follow Victorian writers who used adventure stories to think through
-            evolution, empire, and the image. She also directs{' '}
+            (Routledge, 2022). Her work has appeared in <em>Digital Humanities Quarterly</em>, <em>Configurations</em>,{' '}
+            <em>English Literature in Transition, 1880–1920</em>, <em>Journal of Victorian Culture</em>, and{' '}
+            <em>The Journal of the History of Biology</em>, among other venues. Kate also directs{' '}
             <a href="https://www.visualhaggard.org/" className="prose-link">
               <em>Visual Haggard</em>
             </a>
             , a digital archive of illustrations from H. Rider Haggard&rsquo;s novels.
           </p>
           <p>
-            Today she is an industry analyst at{' '}
+            Today, Kate is a senior industry analyst at{' '}
             <a href="https://redmonk.com/team/kate-holterhoff/" className="prose-link">
               RedMonk
             </a>
-            , the developer-focused analyst firm, where she covers frontend engineering, AI,
-            developer experience, and open source. She writes the blog{' '}
+            , the developer-focused analyst firm, where she covers frontend engineering, AI, developer experience, and
+            open source. She writes the blog{' '}
             <a href="https://redmonk.com/kholterhoff/" className="prose-link">
               <em>console.log()</em>
             </a>{' '}
@@ -69,10 +66,6 @@ export default function AboutPage() {
             </Link>
             . Her writing on technology has also appeared in <em>CSS-Tricks</em> and{' '}
             <em>The Chronicle of Higher Education</em>.
-          </p>
-          <p>
-            Before all that, she trained as a visual artist, earning a B.F.A. in fine art from the
-            University of Cincinnati.
           </p>
         </div>
 
