@@ -51,7 +51,7 @@ export default async function Home() {
       <section className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div>
           <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
-            Writing about science, technology, and the imagination.
+            Kate Holterhoff
           </h1>
           <p className="max-w-prose text-muted">
             Kate Holterhoff writes about how people imagine new science and technology. She is the

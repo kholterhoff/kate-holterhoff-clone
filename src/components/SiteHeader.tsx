@@ -31,9 +31,14 @@ export default function SiteHeader() {
   return (
     <header data-site-header className="border-b border-rule">
       <div className="mx-auto flex max-w-page items-center justify-between px-5 py-5 sm:px-8">
-        <Link href="/" className="text-xl tracking-tight sm:text-2xl">
-          Kate Holterhoff
-        </Link>
+        {/* The homepage leads with Kate's name as its heading, so the header doesn't repeat it. */}
+        {pathname === '/' ? (
+          <span />
+        ) : (
+          <Link href="/" className="text-xl tracking-tight sm:text-2xl">
+            Kate Holterhoff
+          </Link>
+        )}
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex gap-7">
