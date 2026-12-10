@@ -6,7 +6,15 @@ function titleFormat(entry: WritingEntry): 'italic' | 'quoted' | 'plain' {
   return entry.cv === 'books' || entry.category === 'books' ? 'italic' : 'quoted'
 }
 
-/** One bibliography-style line: Title. Venue. Details. */
+/**
+ * One entry in Chicago bibliography style, without the author (it's Kate's own list):
+ *   Journal article  “Title.” *Journal* 27, no. 3 (2019): 271–300.
+ *   Chapter          “Title.” In *Book*, edited by Name, 44–71. Place: Publisher, 2020.
+ *   Web / blog       “Title.” *Site*, May 31, 2018.
+ *   Book             *Title*. Series. Place: Publisher, 2025.
+ * The venue is followed by a space when the details start with a volume number,
+ * otherwise by a comma.
+ */
 export default function Citation({ entry }: { entry: WritingEntry }) {
   const format = titleFormat(entry)
   // Don't add a period after a title that already ends in ? or !
@@ -15,7 +23,7 @@ export default function Citation({ entry }: { entry: WritingEntry }) {
   const titleText =
     format === 'quoted' ? (
       <>
-        “<RichText text={entry.title} />
+        “<RichText text={entry.title.replace(/“/g, '‘').replace(/”/g, '’')} />
         {stop}”
       </>
     ) : format === 'italic' ? (
@@ -26,7 +34,10 @@ export default function Citation({ entry }: { entry: WritingEntry }) {
         {stop}
       </>
     ) : (
-      <RichText text={entry.title} />
+      <>
+        <RichText text={entry.title} />
+        {stop}
+      </>
     )
 
   return (
@@ -41,7 +52,8 @@ export default function Citation({ entry }: { entry: WritingEntry }) {
       {entry.venue ? (
         <>
           {' '}
-          <RichText text={entry.venue} />.
+          <RichText text={entry.venue} />
+          {entry.details && /^\d/.test(entry.details) ? '' : entry.details ? ',' : '.'}
         </>
       ) : null}
       {entry.details ? (

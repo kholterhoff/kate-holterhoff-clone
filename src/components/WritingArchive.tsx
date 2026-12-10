@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { Fragment, useMemo, useState } from 'react'
 import Citation from '@/components/Citation'
 import RichText from '@/components/RichText'
-import { type Citation as CitingWork, citedWork } from '@/content/citations'
+import { type Citation as CitingWork, chicagoCitation, citedWork } from '@/content/citations'
 import type { WritingCategory, WritingEntry } from '@/content/writing'
 
 /** A category of Kate's writing, all of it, or the works that cite her. */
@@ -122,16 +122,6 @@ export default function WritingArchive({ items, categories, initialCategory, cit
   )
 }
 
-/** Up to three names, then "et al." Ends with a period either way. */
-function authorList(authors: string[]): string {
-  if (authors.length > 3) return `${authors.slice(0, 3).join(', ')}, et al.`
-  const names = authors.join(', ')
-  return names.endsWith('.') ? names : `${names}.`
-}
-
-/** A period after the title, unless it already ends in punctuation. */
-const stop = (text: string) => (/[.?!]$/.test(text) ? '' : '.')
-
 function CitedBy({ citations }: { citations: CitingWork[] }) {
   const years = [...new Set(citations.map((c) => c.year))].sort((a, b) => b - a)
   return (
@@ -147,24 +137,21 @@ function CitedBy({ citations }: { citations: CitingWork[] }) {
             <ul className="space-y-6">
               {citations
                 .filter((c) => c.year === year)
-                .map((c) => (
+                .map((c) => ({ c, chicago: chicagoCitation(c) }))
+                .map(({ c, chicago }) => (
                   <li key={`${c.title}-${c.authors[0]}`}>
                     <p className="text-[1.0625rem] leading-relaxed">
-                      {authorList(c.authors)}{' '}
+                      {chicago.authors}{' '}
                       {c.url ? (
                         <a href={c.url} className="prose-link" target="_blank" rel="noopener noreferrer">
-                          {c.title}
+                          <RichText text={chicago.title} />
                         </a>
                       ) : (
-                        c.title
-                      )}
-                      {c.venue ? (
-                        <>
-                          {stop(c.title)} <span className="text-muted">{c.venue}.</span>
-                        </>
-                      ) : (
-                        stop(c.title)
-                      )}
+                        <RichText text={chicago.title} />
+                      )}{' '}
+                      <span className="text-muted">
+                        <RichText text={chicago.rest} />
+                      </span>
                     </p>
                     <p className="meta mt-1">
                       Cites{' '}

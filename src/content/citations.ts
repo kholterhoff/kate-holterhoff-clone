@@ -115,3 +115,65 @@ export function citedWork(title: string): { label: string; url?: string } {
   if (!entry) return { label: `“${title}”`, url: otherCitedWorks[title] }
   return { label: entry.category === 'books' ? `*${entry.title}*` : `“${entry.title}”`, url: entry.url }
 }
+
+/** Citing works that are books, so their titles go in italics rather than quotes. */
+const citingBooks = new Set(
+  [
+    'American Scary',
+    'Making Deep History',
+    "The Victorian Mind's Eye",
+    'Fieldwork of Empire',
+    'Egyptian Gothic',
+    'Design history and culture',
+    'Humanizing the Digital',
+  ].map(key),
+)
+
+/** Repositories, preprint servers, universities, and publishers, which Chicago sets in roman. */
+const romanVenue =
+  /arxiv|repository|archive \(|tspace|wakespace|nva \(|irdb|^macquarie university$|press$|publishers$|^(springer|elsevier|wiley)$/i
+
+/** "ACM" → "A. C. M." so initials read the way Chicago sets them. */
+function dotInitials(name: string): string {
+  const parts = name.split(' ')
+  if (parts.length < 2 || !/^\p{Lu}{1,4}$/u.test(parts[0])) return name
+  return [[...parts[0]].map((c) => `${c}.`).join(' '), ...parts.slice(1)].join(' ')
+}
+
+/** First author inverted ("Kwok, A. C. M."); Chicago lists up to ten, else seven and "et al." */
+function chicagoAuthors(authors: string[]): string {
+  const names = authors.map(dotInitials)
+  const first = names[0].includes(',')
+    ? names[0]
+    : (() => {
+        const parts = names[0].split(' ')
+        return parts.length < 2 ? names[0] : `${parts.at(-1)}, ${parts.slice(0, -1).join(' ')}`
+      })()
+  const list = [first, ...names.slice(1)]
+  let text: string
+  if (list.length > 10) text = `${list.slice(0, 7).join(', ')}, et al`
+  else if (list.length === 1) text = list[0]
+  else if (list.length === 2) text = `${list[0]}, and ${list[1]}`
+  else text = `${list.slice(0, -1).join(', ')}, and ${list.at(-1)}`
+  return text.endsWith('.') ? text : `${text}.`
+}
+
+/**
+ * A citing work in Chicago bibliography style, split so the title can be linked:
+ *   Kwok, A. C. M. “Victorians Viewing the Vikings.” *Nineteenth Century Studies*, 2026.
+ *   Gamble, Clive. *Making Deep History*. 2021.
+ */
+export function chicagoCitation(c: Citation): { authors: string; title: string; rest: string } {
+  const isBook = [...citingBooks].some((k) => key(c.title).startsWith(k))
+  const ends = /[.?!]$/.test(c.title)
+  const title = isBook
+    ? `*${c.title}*${ends ? '' : '.'}`
+    : `“${c.title.replace(/“/g, '‘').replace(/”/g, '’')}${ends ? '' : '.'}”`
+  const venue = c.venue ? (isBook || romanVenue.test(c.venue) ? c.venue : `*${c.venue}*`) : ''
+  const date = c.year ? String(c.year) : 'n.d.'
+  return {
+    authors: chicagoAuthors(c.authors),
+    title,
+    rest: `${venue ? `${venue}, ` : ''}${date}${date.endsWith('.') ? '' : '.'}`,
+  }
+}

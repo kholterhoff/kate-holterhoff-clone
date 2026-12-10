@@ -28,7 +28,7 @@ export default async function WritingPage({ searchParams }: WritingPageProps) {
     entry: {
       title: post.title,
       url: post.link,
-      venue: '*console.log()*, RedMonk',
+      venue: '*console.log()* (blog), RedMonk',
       details: `${formatDate(post.date)}.`,
       year: new Date(post.date).getUTCFullYear(),
       category: 'technology',
