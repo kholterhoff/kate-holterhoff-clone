@@ -63,7 +63,7 @@ export default async function Home() {
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             <Link href="/writing" className="button">
-              Read her writing
+              Read her publications
             </Link>
             <Link href="/about" className="action-link self-center">
               Full bio →
@@ -90,10 +90,10 @@ export default async function Home() {
         </h2>
         <div className="grid gap-px border border-rule bg-rule md:grid-cols-[1fr_1.6fr]">
           <div className="flex flex-col bg-paper p-6 md:p-8">
-            <p className="label mb-3">Writing</p>
+            <p className="label mb-3">Publications</p>
             <h3 className="mb-6 text-2xl">Books, essays, and analysis</h3>
             <Link href="/writing" className="action-link mt-auto">
-              Browse the writing →
+              Browse the publications →
             </Link>
           </div>
 
