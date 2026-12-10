@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/writing' },
 }
 
+/** Styled like the category tabs in the writing archive below. */
+const quickLink =
+  'border border-rule px-3.5 py-1.5 text-base text-muted transition-colors hover:border-accent hover:text-accent'
+
 interface WritingPageProps {
   searchParams: Promise<{ category?: string }>
 }
@@ -48,20 +52,15 @@ export default async function WritingPage({ searchParams }: WritingPageProps) {
   return (
     <div>
       <header className="mb-14 max-w-prose">
-        <p className="label mb-4">Writing</p>
-        <h1 className="page-title">Books, tech writing, and scholarship</h1>
-        <p className="text-muted">
-          Kate writes about how people imagine new science and technology, from Darwin&rsquo;s
-          Victorian readers to developers working with AI. Recent posts from her RedMonk blog,{' '}
-          <a href="https://redmonk.com/kholterhoff/" className="prose-link">
-            <em>console.log()</em>
-          </a>
-          , appear here automatically. The complete academic record is in the{' '}
-          <Link href="/cv" className="prose-link">
+        <h1 className="page-title">Publications</h1>
+        <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap gap-2">
+          <Link href="/cv" className={quickLink}>
             CV
           </Link>
-          .
-        </p>
+          <a href="https://redmonk.com/kholterhoff/" className={quickLink} target="_blank" rel="noopener noreferrer">
+            RedMonk Blog
+          </a>
+        </nav>
       </header>
 
       <section id="books" aria-labelledby="books-heading" className="mb-20 scroll-mt-8">
