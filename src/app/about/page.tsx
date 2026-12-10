@@ -87,7 +87,7 @@ export default function AboutPage() {
           width={640}
           height={642}
           sizes="(min-width: 768px) 288px, 100vw"
-          className="aspect-square w-full max-w-xs rounded-full border border-rule object-cover"
+          className="aspect-square w-full max-w-xs rounded-full object-cover ring-2 ring-accent ring-offset-[6px] ring-offset-paper"
         />
         <ul className="space-y-3">
           <li>
