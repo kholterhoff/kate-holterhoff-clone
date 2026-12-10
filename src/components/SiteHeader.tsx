@@ -55,12 +55,24 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="text-[1.0625rem] text-muted hover:text-accent md:hidden"
+          className="-mr-2 p-2 text-muted hover:text-accent md:hidden"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? 'Close' : 'Menu'}
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
         </button>
       </div>
 
