@@ -63,7 +63,7 @@ export default async function Home() {
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             <Link href="/writing" className="button">
-              Read her publications
+              Publications
             </Link>
             <Link href="/about" className="action-link self-center">
               Full bio →
