@@ -51,7 +51,7 @@ export default async function Home() {
       <section className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div>
           <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
-            Kate Holterhoff
+            Kate Holterhoff, Ph.D.
           </h1>
           <p className="max-w-prose text-muted">
             Kate Holterhoff writes about the intersections of art and science. She is the author of two books on 19C
