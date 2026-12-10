@@ -2,7 +2,7 @@ export const site = {
   name: 'Kate Holterhoff',
   url: 'https://kateholterhoff.com',
   description:
-    'Kate Holterhoff writes about science, technology, and the imagination. She is an industry analyst at RedMonk and the author of two books on Victorian fiction and science.',
+    'Kate Holterhoff writes about science, technology, and the imagination. She is a senior industry analyst at RedMonk and the author of two books on Victorian fiction and science.',
 }
 
 /**

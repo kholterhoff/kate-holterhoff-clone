@@ -6,12 +6,12 @@ import RichText from '@/components/RichText'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Kate Holterhoff is a writer, a scholar of Victorian literature and science, and an industry analyst at RedMonk.',
+    'Kate Holterhoff is a writer, a scholar of Victorian literature and science, and a senior industry analyst at RedMonk.',
   alternates: { canonical: '/about' },
 }
 
 const shortBio =
-  'Kate Holterhoff writes about science, technology, and the imagination. She is an industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently *Speculation and the Darwinian Method in British Romance Fiction, 1859–1914* (Ohio University Press, 2025).'
+  'Kate Holterhoff writes about science, technology, and the imagination. She is a senior industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently *Speculation and the Darwinian Method in British Romance Fiction, 1859–1914* (Ohio University Press, 2025).'
 
 export default function AboutPage() {
   return (
@@ -65,7 +65,7 @@ export default function AboutPage() {
               The MonkCast
             </Link>
             . Her writing on technology has also appeared in <em>CSS-Tricks</em> and{' '}
-            <em>The Chronicle of Higher Education</em>.
+            <em>The Chronicle of Higher Education</em>. Kate lives in Atlanta.
           </p>
         </div>
 

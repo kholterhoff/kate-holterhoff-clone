@@ -55,7 +55,7 @@ export default async function Home() {
           </h1>
           <p className="max-w-prose text-muted">
             Kate Holterhoff writes about how people imagine new science and technology. She is the
-            author of two books on Victorian literature and science, and an industry analyst at{' '}
+            author of two books on Victorian literature and science, and a senior industry analyst at{' '}
             <a href="https://redmonk.com/team/kate-holterhoff/" className="prose-link">
               RedMonk
             </a>

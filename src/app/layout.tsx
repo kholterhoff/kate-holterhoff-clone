@@ -42,7 +42,7 @@ const personJsonLd = {
   url: site.url,
   image: `${site.url}/kate-profile-new.png`,
   description: site.description,
-  jobTitle: 'Writer and Industry Analyst',
+  jobTitle: 'Writer and Senior Industry Analyst',
   worksFor: { '@type': 'Organization', name: 'RedMonk', url: 'https://redmonk.com' },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Carnegie Mellon University' },
