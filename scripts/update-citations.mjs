@@ -11,7 +11,7 @@
  * Skipped: Kate's own work, bibliography listings, and duplicates (the same
  * paper posted in several places, or the chapters of a book already listed).
  */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 
 const AUTHOR = 'A5037629707' // Kate Holterhoff on OpenAlex
 const API = 'https://api.openalex.org'
@@ -73,6 +73,16 @@ async function main() {
   const output = kept
     .map(({ type: _type, ...c }) => c)
     .sort((a, b) => b.year - a.year || a.authors[0].localeCompare(b.authors[0]))
+
+  // Only rewrite the file when the citations changed, so the weekly job doesn't
+  // open a pull request just to bump the date.
+  const previous = await readFile(OUT, 'utf8')
+    .then((text) => JSON.parse(text).citations)
+    .catch(() => null)
+  if (JSON.stringify(previous) === JSON.stringify(output)) {
+    console.log(`No change: still ${output.length} citations.`)
+    return
+  }
   await writeFile(OUT, `${JSON.stringify({ updated: new Date().toISOString().slice(0, 10), citations: output }, null, 2)}\n`)
   console.log(`Wrote ${output.length} citations (from ${found.length} OpenAlex records) to ${OUT.pathname}`)
 }
