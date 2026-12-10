@@ -50,7 +50,6 @@ export default async function Home() {
     <div className="space-y-24">
       <section className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div>
-          <p className="label mb-5">Writer · Scholar · Analyst</p>
           <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
             Writing about science, technology, and the imagination.
           </h1>
