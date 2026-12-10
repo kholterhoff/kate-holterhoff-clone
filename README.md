@@ -18,7 +18,7 @@ npm run dev
 | CV appointments, education, courses | `src/content/cv.ts` |
 | Talks and appearances RedMonk doesn't list | `src/content/podcasts.ts` (images in `public/speaking/`) |
 | RedMonk videos and appearances (generated) | `src/content/redmonk-videos.json` |
-| Citations of Kate's work ("Cited by" tab on /writing) | `src/content/citations.ts` |
+| Citations of Kate's work ("Cited by" tab on /publications) | `src/content/citations.ts` |
 | Site name, description, nav, newsletter settings | `src/lib/site.ts` |
 | Social links | `src/lib/social-platforms.ts` |
 | Colors and type | `src/app/globals.css`, `tailwind.config.ts` |
@@ -29,7 +29,7 @@ To add a publication, add an entry to `src/content/writing.ts`. Wrap text in `*a
 
 `src/lib/feeds.ts` reads two RSS feeds on the server and caches them for an hour:
 
-- Kate's RedMonk blog, shown on `/writing` and the home page.
+- Kate's RedMonk blog, shown on `/publications` and the home page.
 - The MonkCast, filtered to episodes that mention Kate, shown on `/speaking` and the home page.
 
 If a feed is down, its section falls back to a link instead of breaking the page.

@@ -62,7 +62,7 @@ export default async function Home() {
             , where she writes and speaks about tech trends.
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-            <Link href="/writing" className="button">
+            <Link href="/publications" className="button">
               Publications
             </Link>
             <Link href="/about" className="action-link self-center">
@@ -92,14 +92,14 @@ export default async function Home() {
           <div className="flex flex-col bg-paper p-6 md:p-8">
             <p className="label mb-3">Publications</p>
             <h3 className="mb-6 text-2xl">Books, essays, and analysis</h3>
-            <Link href="/writing" className="action-link mt-auto">
+            <Link href="/publications" className="action-link mt-auto">
               Browse the publications →
             </Link>
           </div>
 
           {latestBook ? (
             <div className="grid gap-6 bg-paper p-6 sm:grid-cols-[9rem_1fr] md:p-8">
-              <Link href="/writing#books" className="block self-start">
+              <Link href="/publications#books" className="block self-start">
                 <Image
                   src={latestBook.cover.src}
                   alt={`Cover of ${latestBook.title}`}
@@ -129,7 +129,7 @@ export default async function Home() {
                     </figcaption>
                   </figure>
                 ) : null}
-                <Link href="/writing#books" className="action-link mt-auto">
+                <Link href="/publications#books" className="action-link mt-auto">
                   Books and reviews →
                 </Link>
               </div>
@@ -144,7 +144,7 @@ export default async function Home() {
             <h2 id="redmonk-heading" className="label">
               Lately at RedMonk
             </h2>
-            <Link href="/writing?category=technology" className="action-link">
+            <Link href="/publications?category=technology" className="action-link">
               All tech writing →
             </Link>
           </div>

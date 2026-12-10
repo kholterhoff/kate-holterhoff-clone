@@ -11,10 +11,11 @@ const nextConfig = {
     // Keep links to the old site structure working.
     return [
       { source: '/academic', destination: '/cv', permanent: true },
-      { source: '/analyst', destination: '/writing', permanent: true },
+      { source: '/analyst', destination: '/publications', permanent: true },
+      { source: '/writing', destination: '/publications', permanent: true },
       { source: '/podcasts', destination: '/speaking', permanent: true },
       // Temporary while there is no published fiction; restore src/app/fiction from git when there is.
-      { source: '/fiction', destination: '/writing', permanent: false },
+      { source: '/fiction', destination: '/publications', permanent: false },
     ]
   },
 }

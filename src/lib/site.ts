@@ -20,7 +20,7 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { href: '/writing', label: 'Publications' },
+  { href: '/publications', label: 'Publications' },
   { href: '/speaking', label: 'Public Speaking' },
   { href: '/about', label: 'About' },
 ]

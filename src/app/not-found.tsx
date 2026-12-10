@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="page-title">This page doesn&rsquo;t exist</h1>
       <p className="text-muted">
         It may have moved in the site redesign. Try the{' '}
-        <Link href="/writing" className="prose-link">
+        <Link href="/publications" className="prose-link">
           writing archive
         </Link>{' '}
         or go back to the{' '}

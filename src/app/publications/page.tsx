@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: 'Publications',
   description:
     'Books, tech writing, and academic publications by Kate Holterhoff, from Victorian fiction and Darwin to frontend engineering and AI.',
-  alternates: { canonical: '/writing' },
+  alternates: { canonical: '/publications' },
 }
 
 /** Styled like the category tabs in the writing archive below. */
@@ -82,14 +82,6 @@ export default async function WritingPage({ searchParams }: WritingPageProps) {
         initialCategory={initialCategory}
         citations={citations}
       />
-
-      <p className="mt-10 text-base text-muted">
-        More technology writing:{' '}
-        <a href="https://redmonk.com/kholterhoff/" className="prose-link" target="_blank" rel="noopener noreferrer">
-          all posts at RedMonk
-        </a>
-        .
-      </p>
     </div>
   )
 }
