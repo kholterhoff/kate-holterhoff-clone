@@ -417,7 +417,8 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Visual Haggard: The Illustration Archive',
-    venue: '*Rider Haggard Society Journal*',
+    cover: '/covers/haggard-journal-126.jpg',
+    venue: '*The Haggard Journal*',
     details: '126 (July 2018): 4–6.',
     year: 2018,
     category: 'scholarship',
