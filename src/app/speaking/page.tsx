@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import ExternalLink from '@/components/ExternalLink'
+import JsonLd from '@/components/JsonLd'
 import MediaGrid from '@/components/MediaGrid'
 import { episodeToMediaItem, getMonkCastEpisodes } from '@/lib/feeds'
 import { guestSpots, redmonkVideos, talks } from '@/lib/speaking'
+import { talksLd } from '@/lib/structured-data'
 
 export const revalidate = 3600
 
@@ -34,6 +36,7 @@ export default async function SpeakingPage() {
         </p>
       </header>
 
+      {talks.length > 0 ? <JsonLd data={talksLd(talks)} /> : null}
       {talks.length > 0 ? (
         <section aria-labelledby="talks-heading">
           <h2 id="talks-heading" className="section-title mb-8">

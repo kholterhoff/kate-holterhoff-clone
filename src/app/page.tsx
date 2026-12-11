@@ -7,6 +7,7 @@ import MediaThumb from '@/components/MediaThumb'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import RichText from '@/components/RichText'
 import SpeakingSummary, { type SpeakingStream } from '@/components/SpeakingSummary'
+import { intro } from '@/content/bio'
 import { books } from '@/content/books'
 import { episodeToMediaItem, getMonkCastEpisodes, getRedMonkPosts } from '@/lib/feeds'
 import { formatDate } from '@/lib/format'
@@ -48,12 +49,7 @@ export default async function Home() {
         <div>
           <h1 className="mb-6 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">Kate Holterhoff, Ph.D.</h1>
           <p className="max-w-prose text-muted">
-            Kate Holterhoff writes about the intersections of art and science. She is the author of two books on 19C
-            speculative fiction and the history of science, and is a senior industry analyst at{' '}
-            <a href="https://redmonk.com/team/kate-holterhoff/" className="prose-link">
-              RedMonk
-            </a>
-            , where she writes and speaks about tech trends.
+            <RichText text={intro} links />
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             <Link href="/publications" className="button">

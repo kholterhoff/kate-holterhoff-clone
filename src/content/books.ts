@@ -20,6 +20,7 @@ export interface Praise {
 export interface Book {
   title: string
   publisher: string
+  isbn: string
   series?: string
   year: number
   url: string
@@ -36,6 +37,7 @@ export const books: Book[] = [
   {
     title: 'Speculation and the Darwinian Method in British Romance Fiction, 1859–1914',
     publisher: 'Ohio University Press',
+    isbn: '9780821425961',
     series: 'Series in Victorian Studies',
     year: 2025,
     url: 'https://www.ohioswallow.com/9780821425961/speculation-and-the-darwinian-method-in-british-romance-fiction-1859-1914/',
@@ -93,6 +95,7 @@ export const books: Book[] = [
   {
     title: 'Illustration in Fin-de-Siècle Transatlantic Romance Fiction',
     publisher: 'Routledge',
+    isbn: '9780367862091',
     series: 'British Art: Histories and Interpretations since 1700',
     year: 2022,
     url: 'https://www.routledge.com/Illustration-in-Fin-de-Siecle-Transatlantic-Romance-Fiction/Holterhoff/p/book/9780367862091',

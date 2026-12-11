@@ -1,73 +1,32 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Headshot, { headshot } from '@/components/Headshot'
+import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
+import { longBio, shortBio, summary } from '@/content/bio'
+import { profilePageLd } from '@/lib/structured-data'
 import { orcid } from '@/lib/social-platforms'
 
 export const metadata: Metadata = {
   title: 'About',
-  description:
-    'Kate Holterhoff is a writer, a scholar of Victorian literature and science, and a senior industry analyst at RedMonk.',
+  description: summary,
   alternates: { canonical: '/about' },
 }
-
-const shortBio =
-  'Kate Holterhoff writes about science, technology, and the imagination. She is a senior industry analyst at RedMonk and the author of two books on Victorian fiction and science, most recently *Speculation and the Darwinian Method in British Romance Fiction, 1859–1914* (Ohio University Press, 2025).'
 
 export default function AboutPage() {
   return (
     <div className="grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+      <JsonLd data={profilePageLd()} />
       <article className="max-w-prose">
         <p className="label mb-4">About</p>
         <h1 className="page-title">Kate Holterhoff</h1>
 
         <div className="space-y-5">
-          <p>
-            Kate Holterhoff earned her Ph.D. in literary and cultural studies at Carnegie Mellon University in 2016 and
-            went on to be a Marion L. Brittain Postdoctoral Fellow at the Georgia Institute of Technology, where she
-            remains an{' '}
-            <a href="https://wcprogram.lmc.gatech.edu/people/person/kate-holterhoff" className="prose-link">
-              affiliated researcher
-            </a>
-            . She is the author of two books,{' '}
-            <a
-              href="https://www.ohioswallow.com/9780821425961/speculation-and-the-darwinian-method-in-british-romance-fiction-1859-1914/"
-              className="prose-link"
-            >
-              <em>Speculation and the Darwinian Method in British Romance Fiction, 1859–1914</em>
-            </a>{' '}
-            (Ohio University Press, 2025) and{' '}
-            <a
-              href="https://www.routledge.com/Illustration-in-Fin-de-Siecle-Transatlantic-Romance-Fiction/Holterhoff/p/book/9780367862091"
-              className="prose-link"
-            >
-              <em>Illustration in Fin-de-Siècle Transatlantic Romance Fiction</em>
-            </a>{' '}
-            (Routledge, 2022). Her work has appeared in <em>Digital Humanities Quarterly</em>, <em>Configurations</em>,{' '}
-            <em>English Literature in Transition, 1880–1920</em>, <em>Journal of Victorian Culture</em>, and{' '}
-            <em>The Journal of the History of Biology</em>, among other venues. Kate also directs{' '}
-            <a href="https://www.visualhaggard.org/" className="prose-link">
-              <em>Visual Haggard</em>
-            </a>
-            , a digital archive of illustrations from H. Rider Haggard&rsquo;s novels.
-          </p>
-          <p>
-            Today, Kate is a senior industry analyst at{' '}
-            <a href="https://redmonk.com/team/kate-holterhoff/" className="prose-link">
-              RedMonk
-            </a>
-            , the developer-focused analyst firm, where she covers frontend engineering, AI, developer experience, and
-            open source. She writes the blog{' '}
-            <a href="https://redmonk.com/kholterhoff/" className="prose-link">
-              <em>console.log()</em>
-            </a>{' '}
-            and hosts conversations on{' '}
-            <Link href="/speaking" className="prose-link">
-              The MonkCast
-            </Link>
-            . Her writing on technology has also appeared in <em>CSS-Tricks</em> and{' '}
-            <em>The Chronicle of Higher Education</em>. Kate lives in Atlanta.
-          </p>
+          {longBio.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>
+              <RichText text={paragraph} links />
+            </p>
+          ))}
         </div>
 
         <section aria-labelledby="press-heading" className="mt-14 border-t border-rule pt-8">

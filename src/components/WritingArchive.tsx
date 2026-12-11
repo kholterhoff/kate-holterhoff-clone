@@ -101,9 +101,9 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
         {category === 'cited-by' ? 'Showing works that cite Kate.' : `Showing ${count} items: ${current}.`}
       </p>
 
-      {category === 'cited-by' ? (
-        citedBy
-      ) : (
+      {/* Always in the HTML, so crawlers and agents see who cites Kate; the tab only shows or hides it. */}
+      {citedBy ? <div hidden={category !== 'cited-by'}>{citedBy}</div> : null}
+      {category === 'cited-by' ? null : (
         <div className="divide-y divide-rule border-t border-rule">
           {byYear.map(([year, list]) => (
             <section key={year} aria-labelledby={`year-${year}`} className="grid gap-4 py-8 md:grid-cols-[6rem_1fr]">

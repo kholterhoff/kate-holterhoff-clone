@@ -5,6 +5,7 @@ import BookShowcase from '@/components/BookShowcase'
 import CitedBy from '@/components/CitedBy'
 import Citation from '@/components/Citation'
 import ExternalLink from '@/components/ExternalLink'
+import JsonLd from '@/components/JsonLd'
 import WritingArchive, { type ArchiveItem } from '@/components/WritingArchive'
 import { citations } from '@/content/citations'
 import { books } from '@/content/books'
@@ -12,6 +13,7 @@ import { logos } from '@/content/logos'
 import { type WritingEntry, writing, writingCategories } from '@/content/writing'
 import { getRedMonkPosts } from '@/lib/feeds'
 import { formatDate } from '@/lib/format'
+import { publicationsLd } from '@/lib/structured-data'
 
 export const revalidate = 3600
 
@@ -61,6 +63,7 @@ export default async function PublicationsPage() {
 
   return (
     <div>
+      <JsonLd data={publicationsLd(books, writing)} />
       <header className="mb-14 max-w-prose">
         <h1 className="page-title">Publications</h1>
         <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap gap-2">
