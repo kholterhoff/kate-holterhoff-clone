@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import type { Logo } from '@/content/logos'
 import type { WritingCategory } from '@/content/writing'
 
 /** A category of Kate's writing, all of it, or the works that cite her. */
@@ -21,6 +22,8 @@ export interface ArchiveItem {
   image?: string
   /** Book cover, shown tall. */
   cover?: { src: string; width: number; height: number }
+  /** Outlet logo, shown in a square tile when there's no cover. */
+  logo?: Logo
   citation: ReactNode
 }
 
@@ -109,7 +112,10 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
               </h3>
               <ul className="space-y-6">
                 {list.map((item) => (
-                  <li key={item.key} className={item.image || item.cover ? 'flex items-start gap-5' : undefined}>
+                  <li
+                    key={item.key}
+                    className={item.image || item.cover || item.logo ? 'flex items-start gap-5' : undefined}
+                  >
                     {item.cover ? (
                       <div className="order-last shrink-0">
                         <Image
@@ -119,6 +125,22 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
                           height={item.cover.height}
                           sizes="96px"
                           className="h-auto w-16 border border-rule shadow-sm sm:w-24"
+                        />
+                      </div>
+                    ) : item.logo ? (
+                      <div
+                        className="order-last flex aspect-square w-16 shrink-0 items-center justify-center border border-rule bg-white p-2 shadow-sm sm:w-24"
+                        style={item.logo.background ? { background: item.logo.background } : undefined}
+                      >
+                        <Image
+                          src={item.logo.src}
+                          alt=""
+                          width={96}
+                          height={96}
+                          sizes="96px"
+                          // SVG logos are already small and sharp at any size.
+                          unoptimized={item.logo.src.endsWith('.svg')}
+                          className="max-h-full w-full object-contain"
                         />
                       </div>
                     ) : item.image ? (

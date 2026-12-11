@@ -5,6 +5,8 @@
  * Text fields support *asterisks* for italics.
  */
 
+import type { LogoId } from '@/content/logos'
+
 export type WritingCategory = 'books' | 'technology' | 'scholarship'
 
 export type CvSection =
@@ -33,6 +35,8 @@ export interface WritingEntry {
   image?: string
   /** Cover of the book or journal it appeared in, saved in public/covers/ at 200px wide. */
   cover?: string
+  /** Logo of the outlet, from logos.ts, when there's no cover. */
+  logo?: LogoId
   /** Others who edited it with Kate, e.g. a special issue. */
   coEditors?: string
 }
@@ -77,6 +81,7 @@ export const writing: WritingEntry[] = [
   // Journal articles
   {
     title: 'Adventure Literature',
+    logo: 'oxfordBibliographies',
     url: 'https://www.oxfordbibliographies.com/display/document/obo-9780199799558/obo-9780199799558-0194.xml',
     venue: 'In *Oxford Bibliographies in Victorian Literature*',
     details: 'edited by Lisa Rodensky. New York: Oxford University Press, 2023.',
@@ -96,6 +101,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Audio Guides for Digital Archives',
+    logo: 'josotl',
     url: 'https://scholarworks.iu.edu/journals/index.php/josotl/article/view/32982',
     venue: '*Journal of the Scholarship of Teaching and Learning*',
     details: '21, no. 2 (2021): 144–146.',
@@ -115,6 +121,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Social Justice and Victorian Digital Humanities',
+    logo: 'jvc',
     url: 'https://academic.oup.com/jvc/article/24/3/354/5557724',
     venue: 'Digital Forum, *Journal of Victorian Culture*',
     details: '24, no. 3 (July 2019): 354–360.',
@@ -124,6 +131,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'From Disclaimer to Critique: Race and the Digital Image Archivist',
+    logo: 'dhq',
     url: 'https://dhq.digitalhumanities.org/vol/11/3/000324/000324.html',
     venue: '*Digital Humanities Quarterly*',
     details: '11, no. 3 (2017).',
@@ -134,6 +142,7 @@ export const writing: WritingEntry[] = [
   {
     title:
       'Egyptology and Darwinian Evolution in Conan Doyle and H. Rider Haggard: The Scientific Imagination',
+    logo: 'eltPress',
     url: 'https://muse.jhu.edu/article/657904',
     venue: '*English Literature in Transition, 1880–1920*',
     details: '60, no. 3 (June 2017): 314–340.',
@@ -143,6 +152,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Liberal Evolutionism and the Satirical Ape',
+    logo: 'jvc',
     url: 'https://academic.oup.com/jvc/article-abstract/21/2/205/4095167',
     venue: '*Journal of Victorian Culture*',
     details: '21, no. 2 (2016): 1–21.',
@@ -162,6 +172,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "Beauty as a Terministic Screen in Charles Darwin's *The Descent of Man*",
+    logo: 'victorianNetwork',
     url: 'https://www.victoriannetwork.org/index.php/vn/article/view/13',
     venue: '*Victorian Network*',
     details: '2, no. 1 (Summer 2010): 49–69.',
@@ -225,6 +236,7 @@ export const writing: WritingEntry[] = [
   // Special issues
   {
     title: 'Illustration and Gender',
+    logo: 'ncgs',
     url: 'https://www.ncgsjournal.com/issue112/issue112.html',
     venue: 'Special issue, *Nineteenth-Century Gender Studies*',
     coEditors: 'Nicole Lobdell',
@@ -270,6 +282,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Review of *Reductive Reading: A Syntax of Victorian Moralizing*, by Sarah Allison',
+    logo: 'v21',
     url: 'http://v21collective.org/collations-book-forum-on-sarah-allisons-reductive-reading-a-syntax-of-victorian-moralizing/',
     details: 'Collations: Book Forum, *V21*, June 17, 2019.',
     year: 2019,
@@ -279,6 +292,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Review of *Haunting Modernity and the Gothic Presence in British Modernist Literature*, by Daniel Darvay',
+    logo: 'eltPress',
     url: 'https://muse.jhu.edu/article/710491',
     details:
       '*English Literature in Transition, 1880–1920* 62, no. 1 (2019): 118–122.',
@@ -310,6 +324,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Review of *Before Einstein: The Fourth Dimension in Fin de Siècle Literature and Culture*, by Elizabeth L. Throesch',
+    logo: 'eltPress',
     url: 'https://muse.jhu.edu/article/690561',
     details:
       '*English Literature in Transition, 1880–1920* 61, no. 3 (2018): 396–399.',
@@ -342,6 +357,7 @@ export const writing: WritingEntry[] = [
   // Public writing
   {
     title: 'Add Background Colors to SVGs Using the “rect” Element',
+    logo: 'cssTricks',
     url: 'https://css-tricks.com/add-background-colors-to-svgs-using-the-rect-element/',
     venue: '*CSS-Tricks*',
     details: 'February 20, 2020.',
@@ -351,6 +367,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: '‘With feelings which I cannot describe’: How Illustrators of Fin-de-Siècle Romance Fiction Depicted Wonders Surpassing Human Description',
+    logo: 'romanticIllustrationNetwork',
     url: 'https://romanticillustrationnetwork.com/2022/04/01/with-feelings-which-i-cannot-describe-how-illustrators-of-fin-de-siecle-romance-fiction-depicted-wonders-surpassing-human-description%EF%BF%BC%EF%BF%BC/',
     venue: '*Romantic Illustration Network*',
     details: 'April 1, 2022.',
@@ -360,6 +377,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'How I Learned to Stop Worrying and Love Engineering Documentation',
+    logo: 'nebo',
     url: 'https://www.neboagency.com/blog/how-i-learned-to-stop-worrying-and-love-engineering-documentation/',
     venue: '*Nebo Blog*',
     details: 'June 21, 2019.',
@@ -369,6 +387,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'From Academic to Developer: Why Career Changes Are No Longer Off Limits',
+    logo: 'nebo',
     url: 'https://www.neboagency.com/blog/from-academic-to-developer-why-career-changes-are-no-longer-off-limits/',
     venue: '*Nebo Blog*',
     details: 'January 25, 2019.',
@@ -378,6 +397,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Genius.com as an Alternative Social Media',
+    logo: 'chronicle',
     url: 'https://www.chronicle.com/blogs/profhacker/genius-alternative-social-media',
     venue: '*ProfHacker* (blog), *Chronicle of Higher Education*',
     details: 'August 30, 2018.',
@@ -387,6 +407,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "Visualizing the Bicycle and the New Woman in *The Lady's Realm*",
+    logo: 'medium',
     url: 'https://medium.com/@kateholterhoff/visualizing-the-bicycle-and-the-new-woman-in-the-ladys-realm-b1c7cf91048',
     venue: '*Medium*',
     details: 'May 31, 2018.',
@@ -404,6 +425,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Using Digital Archives to Teach Data Set Creation and Visualization Design',
+    logo: 'chronicle',
     url: 'https://www.chronicle.com/blogs/profhacker/digital-archives-data-set-creation',
     venue: '*ProfHacker* (blog), *Chronicle of Higher Education*',
     details: 'September 29, 2017.',
@@ -413,6 +435,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Report II: Poetry and Melancholia Conference',
+    logo: 'sshm',
     venue: '*Society for the Social History of Medicine Gazette*',
     details: '55 (December 2014): 6.',
     year: 2014,
@@ -421,6 +444,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Ethics and the Digital Archive: The Case for Visualizing H. Rider Haggard',
+    logo: 'jvc',
     url: 'https://jvc.oup.com/2013/10/21/ethics-and-the-digital-archive-the-case-for-visualizing-h-rider-haggard/',
     venue: 'Neo-Victorian Studies & Digital Humanities Week, edited by Lisa Hager. *Journal of Victorian Culture Online*',
     details: 'October 21, 2013.',

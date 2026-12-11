@@ -8,6 +8,7 @@ import ExternalLink from '@/components/ExternalLink'
 import WritingArchive, { type ArchiveItem } from '@/components/WritingArchive'
 import { citations } from '@/content/citations'
 import { books } from '@/content/books'
+import { logos } from '@/content/logos'
 import { type WritingEntry, writing, writingCategories } from '@/content/writing'
 import { getRedMonkPosts } from '@/lib/feeds'
 import { formatDate } from '@/lib/format'
@@ -36,6 +37,7 @@ export default async function PublicationsPage() {
         : entry.cover
           ? { src: entry.cover, width: 200, height: 300 }
           : undefined,
+    logo: entry.logo ? logos[entry.logo] : undefined,
     citation: <Citation entry={entry} showAuthor />,
   })
 
