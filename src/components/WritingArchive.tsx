@@ -134,7 +134,8 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
                       </div>
                     ) : null}
                     <div className="min-w-0 flex-1">
-                      <p className="label mb-1">{label(item.category)}</p>
+                      {/* On a filtered tab every row has the same category, so the label only shows under All. */}
+                      {category === 'all' ? <p className="label mb-1">{label(item.category)}</p> : null}
                       <p className="text-[1.0625rem] leading-relaxed">{item.citation}</p>
                     </div>
                   </li>

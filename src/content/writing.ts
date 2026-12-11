@@ -33,6 +33,8 @@ export interface WritingEntry {
   image?: string
   /** Cover of the book or journal it appeared in, saved in public/covers/ at 200px wide. */
   cover?: string
+  /** Others who edited it with Kate, e.g. a special issue. */
+  coEditors?: string
 }
 
 export const writingCategories: { id: WritingCategory; label: string }[] = [
@@ -224,7 +226,8 @@ export const writing: WritingEntry[] = [
   {
     title: 'Illustration and Gender',
     url: 'https://www.ncgsjournal.com/issue112/issue112.html',
-    venue: 'Edited with Nicole Lobdell. Special issue, *Nineteenth-Century Gender Studies*',
+    venue: 'Special issue, *Nineteenth-Century Gender Studies*',
+    coEditors: 'Nicole Lobdell',
     details: '11, no. 2 (Summer 2015).',
     year: 2015,
     category: 'scholarship',

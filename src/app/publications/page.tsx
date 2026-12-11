@@ -36,7 +36,7 @@ export default async function PublicationsPage() {
         : entry.cover
           ? { src: entry.cover, width: 200, height: 300 }
           : undefined,
-    citation: <Citation entry={entry} />,
+    citation: <Citation entry={entry} showAuthor />,
   })
 
   const items: ArchiveItem[] = [
