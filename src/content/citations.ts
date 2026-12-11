@@ -133,7 +133,7 @@ const citingBooks = new Set(
 
 /** Repositories, preprint servers, universities, and publishers, which Chicago sets in roman. */
 const romanVenue =
-  /arxiv|repository|archive \(|tspace|wakespace|nva \(|irdb|^macquarie university$|press$|publishers$|^(springer|elsevier|wiley)$/i
+  /arxiv|repository|archive \(|tspace|wakespace|nva \(|irdb|thesis|^macquarie university$|press$|publishers$|^(springer|elsevier|wiley)$/i
 
 /** "ACM" → "A. C. M." so initials read the way Chicago sets them. */
 function dotInitials(name: string): string {
