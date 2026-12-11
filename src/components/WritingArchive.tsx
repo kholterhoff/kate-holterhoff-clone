@@ -118,7 +118,7 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
                           width={item.cover.width}
                           height={item.cover.height}
                           sizes="96px"
-                          className="w-16 border border-rule shadow-sm sm:w-24"
+                          className="h-auto w-16 border border-rule shadow-sm sm:w-24"
                         />
                       </div>
                     ) : item.image ? (

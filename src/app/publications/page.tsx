@@ -30,7 +30,12 @@ export default async function PublicationsPage() {
     category: entry.category,
     sortDate,
     image: entry.image,
-    cover: entry.category === 'books' ? books.find((book) => book.title === entry.title)?.cover : undefined,
+    cover:
+      entry.category === 'books'
+        ? books.find((book) => book.title === entry.title)?.cover
+        : entry.cover
+          ? { src: entry.cover, width: 200, height: 300 }
+          : undefined,
     citation: <Citation entry={entry} />,
   })
 

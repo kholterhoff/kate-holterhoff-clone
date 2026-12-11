@@ -31,6 +31,8 @@ export interface WritingEntry {
   featured?: boolean
   /** Header image for live feed posts. */
   image?: string
+  /** Cover of the book or journal it appeared in, saved in public/covers/ at 200px wide. */
+  cover?: string
 }
 
 export const writingCategories: { id: WritingCategory; label: string }[] = [
@@ -82,6 +84,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "Illustrating White Cannibals in *Harper's Weekly*: Adventure Fiction and Pictorial Journalism",
+    cover: '/covers/american-periodicals.jpg',
     url: 'https://muse.jhu.edu/article/819751/summary',
     venue: '*American Periodicals: A Journal of History & Criticism*',
     details: '31, no. 2 (2021): 134–154.',
@@ -100,6 +103,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Late-Nineteenth-Century Adventure Fiction and the Anthropocene',
+    cover: '/covers/configurations.jpg',
     url: 'https://muse.jhu.edu/article/731585/summary',
     venue: '*Configurations*',
     details: '27, no. 3 (2019): 271–300.',
@@ -146,6 +150,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "The History and Reception of Charles Darwin's Hypothesis of Pangenesis",
+    cover: '/covers/journal-of-the-history-of-biology.jpg',
     url: 'https://link.springer.com/article/10.1007/s10739-014-9377-0',
     venue: '*Journal of the History of Biology*',
     details: '47, no. 4 (2014): 661–695.',
@@ -166,6 +171,7 @@ export const writing: WritingEntry[] = [
   // Book chapters
   {
     title: 'Romance Fiction, Folk Tales, and Poetry: Amy Sawyer and the Arts and Crafts Movement',
+    cover: '/covers/nineteenth-century-women-illustrators.jpg',
     url: 'https://www.manchesterhive.com/display/9781526161703/9781526161703.00020.xml',
     venue: 'In *Nineteenth-Century Women Illustrators and Cartoonists*',
     details: 'edited by Joanna Devereux, 195–208. Manchester: Manchester University Press, 2023.',
@@ -175,6 +181,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "‘An absurd parody of the Professor’: Illustrating Professor Challenger",
+    cover: '/covers/reexamining-arthur-conan-doyle.jpg',
     url: 'https://books.google.com/books/about/Re_examining_Arthur_Conan_Doyle.html?id=5StCEAAAQBAJ',
     venue: 'In *Re-examining Arthur Conan Doyle*',
     details: 'edited by Nils Clausson, 116–140. Newcastle upon Tyne: Cambridge Scholars, 2021.',
@@ -184,6 +191,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Picturing Africa: Illustration in the Allan Quatermain Adventure Fictions of H. Rider Haggard',
+    cover: '/covers/imperial-middlebrow.jpg',
     url: 'https://brill.com/view/book/edcoll/9789004426566/BP000003.xml',
     venue: 'In *Imperial Middlebrow: Cross-colonial Encounters and Expressions of Power in Middlebrow Literature and Culture, 1890–1940*',
     details: 'edited by Christoph Ehland and Jana Gohrisch, 44–71. Leiden: Brill, 2020.',
@@ -193,6 +201,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'Science',
+    cover: '/covers/companion-to-victorian-popular-fiction.jpg',
     url: 'https://mcfarlandbooks.com/product/companion-to-victorian-popular-fiction/',
     venue: 'In *Companion to Victorian Popular Fiction*',
     details: 'edited by Kevin A. Morrison, 207–209. Jefferson: McFarland, 2018.',
@@ -202,6 +211,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "Liminality and Power in Bram Stoker's *Jewel of Seven Stars*",
+    cover: '/covers/from-wollstonecraft-to-stoker.jpg',
     url: 'https://books.google.com/books/about/From_Wollstonecraft_to_Stoker.html?id=FLvJsajyk_8C',
     venue: 'In *Critical Essays on Victorian Gothic and Sensation Fiction from Wollstonecraft to Stoker*',
     details: 'edited by Marilyn Brock, 132–143. Jefferson: McFarland, 2009.',
@@ -224,6 +234,7 @@ export const writing: WritingEntry[] = [
   // Editions
   {
     title: '*The Autobiography of Christopher Kirkland*, by Eliza Lynn Linton',
+    cover: '/covers/autobiography-of-christopher-kirkland.jpg',
     url: 'https://books.google.com/books/about/The_Autobiography_of_Christopher_Kirklan.html?id=L-J-vYI-KjsC',
     details: 'Edited by Deborah Meem and Kate Holterhoff. Brighton, UK: Victorian Secrets, 2011. First published 1885.',
     year: 2011,
@@ -233,6 +244,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: '*Sowing the Wind*, by Eliza Lynn Linton',
+    cover: '/covers/sowing-the-wind.jpg',
     url: 'https://www.goodreads.com/book/show/24616432-sowing-the-wind',
     details: 'Edited by Deborah Meem and Kate Holterhoff. Brighton, UK: Victorian Secrets, 2014. First published 1867.',
     year: 2014,
@@ -246,6 +258,7 @@ export const writing: WritingEntry[] = [
     title:
       'Review of *Catastrophic Thinking: Extinction and the Value of Diversity from Darwin to the Anthropocene*, by David Sepkoski',
     url: 'https://www.journals.uchicago.edu/doi/10.1086/717027',
+    cover: '/covers/isis.jpg',
     details: '*Isis* 112, no. 4 (December 2021): 848–849.',
     year: 2021,
     category: 'scholarship',
@@ -273,6 +286,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: "Review of *Evolution and Imagination in Victorian Children's Literature*, by Jessica Straley",
+    cover: '/covers/victorian-review.jpg',
     url: 'https://muse.jhu.edu/article/711537',
     details: '*Victorian Review* 43, no. 2 (2018): 311–314.',
     year: 2018,
@@ -282,6 +296,7 @@ export const writing: WritingEntry[] = [
   },
   {
     title: 'What Mary Shelley Can Teach STEM Readers',
+    cover: '/covers/science-fiction-studies.jpg',
     url: 'https://www.jstor.org/stable/10.5621/sciefictstud.45.2.0341',
     details:
       'Review of *Frankenstein; or, The Modern Prometheus: Annotated for Scientists, Engineers, and Creators of All Kinds*, by Mary Shelley. *Science Fiction Studies* 45, no. 2 (2018): 341–344.',
@@ -305,6 +320,7 @@ export const writing: WritingEntry[] = [
       'Review of *The Ploy of Instinct: Victorian Sciences of Nature and Sexuality in Liberal Governance*, by Kathleen Frederickson',
     url: 'https://www.cambridge.org/core/journals/journal-of-british-studies/article/kathleen-frederickson-the-ploy-of-instinct-victorian-sciences-of-nature-and-sexuality-in-liberal-governance-forms-of-living-new-york-fordham-university-press-2014-pp-236-10500-cloth/14C2ABB3EE4D5B5EE3C45AD76E9981C4',
     details: '*Journal of British Studies* 56, no. 2 (2017): 424–425.',
+    cover: '/covers/journal-of-british-studies.jpg',
     year: 2017,
     category: 'scholarship',
     cv: 'reviews',
