@@ -73,6 +73,9 @@ export default async function PublicationsPage() {
           <ExternalLink href="https://redmonk.com/kholterhoff/" className="chip">
             RedMonk Blog
           </ExternalLink>
+          <a href="#all-writing" className="chip">
+            All writing
+          </a>
         </nav>
       </header>
 
@@ -87,7 +90,7 @@ export default async function PublicationsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="all-writing-heading">
+      <section id="all-writing" aria-labelledby="all-writing-heading" className="scroll-mt-8">
         <h2 id="all-writing-heading" className="section-title mb-6">
           All writing
         </h2>

@@ -19,6 +19,7 @@ export default function Headshot({
       width={headshot.width}
       height={headshot.height}
       priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
       sizes={sizes}
       className={`aspect-square w-full rounded-full object-cover ring-2 ring-accent ring-offset-[6px] ring-offset-paper ${className}`}
     />
