@@ -1,7 +1,8 @@
+import Link from 'next/link'
 import ExternalLink from '@/components/ExternalLink'
 import HiddenOnHome from '@/components/HiddenOnHome'
 import NewsletterSignup from '@/components/NewsletterSignup'
-import { site } from '@/lib/site'
+import { navItems, site } from '@/lib/site'
 import { socialPlatforms } from '@/lib/social-platforms'
 
 export default function SiteFooter() {
@@ -16,6 +17,17 @@ export default function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-5 md:items-end">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {[{ href: '/', label: 'Home' }, ...navItems].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-base text-muted transition-colors hover:text-accent">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <ul className="-mx-1.5 flex gap-2">
             {socialPlatforms.map((platform) => (
               <li key={platform.name}>

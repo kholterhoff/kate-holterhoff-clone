@@ -69,7 +69,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-page flex-1 px-5 pt-12 sm:px-8 sm:pt-16">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-page flex-1 px-5 pt-12 outline-none sm:px-8 sm:pt-16"
+        >
           {children}
         </main>
         <SiteFooter />

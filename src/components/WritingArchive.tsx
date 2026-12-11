@@ -17,7 +17,10 @@ export interface ArchiveItem {
   category: WritingCategory
   /** ISO date for live feed items; used only for sorting within a year. */
   sortDate?: string
+  /** Header image for a live feed post, shown wide. */
   image?: string
+  /** Book cover, shown tall. */
+  cover?: { src: string; width: number; height: number }
   citation: ReactNode
 }
 
@@ -106,8 +109,19 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
               </h3>
               <ul className="space-y-6">
                 {list.map((item) => (
-                  <li key={item.key} className={item.image ? 'flex items-start gap-5' : undefined}>
-                    {item.image ? (
+                  <li key={item.key} className={item.image || item.cover ? 'flex items-start gap-5' : undefined}>
+                    {item.cover ? (
+                      <div className="order-last shrink-0">
+                        <Image
+                          src={item.cover.src}
+                          alt=""
+                          width={item.cover.width}
+                          height={item.cover.height}
+                          sizes="96px"
+                          className="w-16 border border-rule shadow-sm sm:w-24"
+                        />
+                      </div>
+                    ) : item.image ? (
                       <div className="order-last hidden shrink-0 sm:block">
                         <Image
                           src={item.image}

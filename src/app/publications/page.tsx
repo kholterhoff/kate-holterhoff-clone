@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BackToTop from '@/components/BackToTop'
 import BookShowcase from '@/components/BookShowcase'
 import CitedBy from '@/components/CitedBy'
 import Citation from '@/components/Citation'
@@ -29,6 +30,7 @@ export default async function PublicationsPage() {
     category: entry.category,
     sortDate,
     image: entry.image,
+    cover: entry.category === 'books' ? books.find((book) => book.title === entry.title)?.cover : undefined,
     citation: <Citation entry={entry} />,
   })
 
@@ -85,6 +87,8 @@ export default async function PublicationsPage() {
           citedBy={citations.length > 0 ? <CitedBy citations={citations} /> : undefined}
         />
       </section>
+
+      <BackToTop />
     </div>
   )
 }
