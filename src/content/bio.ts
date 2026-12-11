@@ -63,6 +63,7 @@ export const location = 'Atlanta, Georgia'
 
 /** Profiles that describe Kate but aren't social links in the footer. */
 export const otherProfiles = [
+  { name: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q96106085' },
   { name: 'Google Scholar', url: 'https://scholar.google.com/citations?user=4HNN1QgAAAAJ' },
   { name: 'RedMonk', url: employer.profile },
 ]
