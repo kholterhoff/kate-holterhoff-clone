@@ -6,12 +6,13 @@ import RichText from '@/components/RichText'
 import { longBio, shortBio, summary } from '@/content/bio'
 import { profilePageLd } from '@/lib/structured-data'
 import { orcid } from '@/lib/social-platforms'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
   description: summary,
-  alternates: { canonical: '/about' },
-}
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (

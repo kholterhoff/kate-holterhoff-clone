@@ -5,15 +5,16 @@ import MediaGrid from '@/components/MediaGrid'
 import { episodeToMediaItem, getMonkCastEpisodes } from '@/lib/feeds'
 import { guestSpots, redmonkVideos, talks } from '@/lib/speaking'
 import { talksLd } from '@/lib/structured-data'
+import { pageMetadata } from '@/lib/site'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Public Speaking',
   description:
     'Talks, podcast appearances, and video by Kate Holterhoff, including The MonkCast, The Docs Are In, and RedMonk Conversations.',
-  alternates: { canonical: '/speaking' },
-}
+  path: '/speaking',
+})
 
 export default async function SpeakingPage() {
   const monkcast = (await getMonkCastEpisodes(9, { withImages: true })).map(episodeToMediaItem)

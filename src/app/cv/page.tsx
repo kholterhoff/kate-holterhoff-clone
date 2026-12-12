@@ -5,13 +5,14 @@ import RichText from '@/components/RichText'
 import { appointments, courses, education, researchAreas } from '@/content/cv'
 import { cvSections, entriesForCv } from '@/content/writing'
 import { orcid, orcidIconPath } from '@/lib/social-platforms'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Academic CV',
   description:
     'Academic CV of Kate Holterhoff: appointments, education, publications, digital humanities work, and teaching.',
-  alternates: { canonical: '/cv' },
-}
+  path: '/cv',
+})
 
 function Rows({ rows }: { rows: { label: string; years: string }[] }) {
   return (

@@ -1,7 +1,8 @@
 import { ImageResponse } from 'next/og'
+import { ogImage } from '@/lib/site'
 
-export const alt = 'Kate Holterhoff: writing about the intersections of art and science'
-export const size = { width: 1200, height: 630 }
+export const alt = ogImage.alt
+export const size = { width: ogImage.width, height: ogImage.height }
 export const contentType = 'image/png'
 
 export default function OpengraphImage() {

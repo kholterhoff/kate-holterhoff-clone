@@ -3,7 +3,7 @@ import { Newsreader } from 'next/font/google'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
 import JsonLd from '@/components/JsonLd'
-import { site } from '@/lib/site'
+import { sharedOpenGraph, site, twitterCreator } from '@/lib/site'
 import { siteLd } from '@/lib/structured-data'
 import './globals.css'
 
@@ -23,16 +23,14 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   openGraph: {
-    type: 'website',
-    siteName: site.name,
-    url: site.url,
+    ...sharedOpenGraph,
+    url: '/',
     title: site.name,
     description: site.description,
-    locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    creator: '@KateHolterhoff',
+    creator: twitterCreator,
   },
 }
 

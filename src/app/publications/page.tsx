@@ -14,15 +14,16 @@ import { type WritingEntry, writing, writingCategories } from '@/content/writing
 import { getRedMonkPosts } from '@/lib/feeds'
 import { formatDate } from '@/lib/format'
 import { publicationsLd } from '@/lib/structured-data'
+import { pageMetadata } from '@/lib/site'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Publications',
   description:
     'Books, tech writing, and academic publications by Kate Holterhoff, from Victorian fiction and Darwin to frontend engineering and AI.',
-  alternates: { canonical: '/publications' },
-}
+  path: '/publications',
+})
 
 export default async function PublicationsPage() {
   const posts = await getRedMonkPosts(10)
