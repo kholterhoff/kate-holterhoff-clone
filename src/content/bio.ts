@@ -26,7 +26,7 @@ export const metaDescription =
   'Senior industry analyst at RedMonk and author of two books on Victorian speculative fiction and the history of science.'
 
 /** For event programs, bylines, and press. */
-export const shortBio = `${tagline} She is a senior industry analyst at RedMonk, where she writes and speaks about tech trends, and the author of two books on nineteenth-century speculative fiction and the history of science, most recently *Speculation and the Darwinian Method in British Romance Fiction, 1859–1914* (Ohio University Press, 2025).`
+export const shortBio = `${tagline} She is a senior industry analyst at RedMonk, where she researches and speaks about tech trends, and the author of two books on nineteenth-century speculative fiction and the history of science, most recently *Speculation and the Darwinian Method in British Romance Fiction, 1859–1914* (Ohio University Press, 2025).`
 
 /** The full bio on the About page. */
 export const longBio = [
