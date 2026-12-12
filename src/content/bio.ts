@@ -16,7 +16,7 @@ export const employer = {
 }
 
 /** The homepage introduction. */
-export const intro = `${tagline} She is the author of two books on 19C speculative fiction and the history of science, and is a senior industry analyst at [RedMonk](${employer.profile}), where she writes and speaks about tech trends.`
+export const intro = `${tagline} She is the author of two books on 19C speculative fiction and the history of science, and is a senior industry analyst at [RedMonk](${employer.profile}), where she researches and speaks about tech trends.`
 
 /** One plain sentence or two, for meta descriptions and link previews. */
 export const summary = `${tagline} She is a senior industry analyst at RedMonk and the author of two books on nineteenth-century speculative fiction and the history of science.`
