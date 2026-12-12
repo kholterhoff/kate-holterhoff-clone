@@ -3,14 +3,14 @@ import Link from 'next/link'
 import Headshot, { headshot } from '@/components/Headshot'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
-import { longBio, shortBio, summary } from '@/content/bio'
+import { longBio, metaDescription, shortBio } from '@/content/bio'
 import { profilePageLd } from '@/lib/structured-data'
 import { orcid } from '@/lib/social-platforms'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
   title: 'About',
-  description: summary,
+  description: metaDescription,
   path: '/about',
 })
 

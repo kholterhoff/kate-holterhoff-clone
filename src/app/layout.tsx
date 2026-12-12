@@ -17,7 +17,7 @@ const serif = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, Writer`,
+    default: site.title,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...sharedOpenGraph,
     url: '/',
-    title: site.name,
+    title: site.title,
     description: site.description,
   },
   twitter: {

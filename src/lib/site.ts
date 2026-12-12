@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { summary } from '@/content/bio'
+import { metaDescription } from '@/content/bio'
 
 export const site = {
   name: 'Kate Holterhoff',
   url: 'https://kateholterhoff.com',
-  description: summary,
+  /** The homepage's title in search results and link previews. */
+  title: 'Kate Holterhoff · Writer and Industry Analyst at RedMonk',
+  description: metaDescription,
 }
 
 /** The share card drawn by src/app/opengraph-image.tsx. */
