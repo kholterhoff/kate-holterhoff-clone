@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import Headshot, { headshot } from '@/components/Headshot'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { longBio, metaDescription, shortBio } from '@/content/bio'
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+    <div className="grid gap-12 md:grid-cols-[1fr_20rem] md:gap-16">
       <JsonLd data={profilePageLd()} />
       <article className="max-w-prose">
         <p className="label mb-4">About</p>
@@ -41,11 +41,22 @@ export default function AboutPage() {
         </section>
       </article>
 
-      <aside className="space-y-6">
-        <Headshot sizes="(min-width: 768px) 288px, 320px" className="max-w-xs" />
+      <aside className="space-y-8 md:self-start">
+        {/* Cut-out portrait standing in front of an arch in the accent wash. */}
+        <div className="relative mx-auto max-w-xs pt-6">
+          <div aria-hidden className="absolute inset-x-0 bottom-0 top-[18%] rounded-t-full bg-accent-wash" />
+          <Image
+            src="/kate-about-cutout.webp"
+            alt="Portrait of Kate Holterhoff"
+            width={900}
+            height={1230}
+            sizes="270px"
+            className="relative mx-auto w-[84%]"
+          />
+        </div>
         <ul className="space-y-3">
           <li>
-            <a href={headshot.src} download="kate-holterhoff-headshot.png" className="action-link">
+            <a href="/kate-holterhoff-headshot.jpg" download="kate-holterhoff-headshot.jpg" className="action-link">
               Download headshot →
             </a>
           </li>
