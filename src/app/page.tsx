@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import ExternalLink from '@/components/ExternalLink'
-import Headshot from '@/components/Headshot'
+import Headshot, { homeHeadshot } from '@/components/Headshot'
 import MediaThumb from '@/components/MediaThumb'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import RichText from '@/components/RichText'
@@ -62,7 +62,7 @@ export default async function Home() {
         </div>
 
         <div className="mx-auto w-full max-w-xs md:max-w-none">
-          <Headshot priority sizes="(min-width: 768px) 360px, 320px" />
+          <Headshot photo={homeHeadshot} priority sizes="(min-width: 768px) 360px, 320px" />
         </div>
       </section>
 
