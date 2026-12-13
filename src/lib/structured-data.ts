@@ -3,7 +3,7 @@
  * who Kate is, what she's an authority on, and what she has published, so every
  * entry points back to the same Person (`personId`).
  */
-import { headshot } from '@/components/Headshot'
+import { pressHeadshot } from '@/components/Headshot'
 import type { MediaItem } from '@/components/MediaGrid'
 import {
   affiliations,
@@ -39,7 +39,7 @@ export function personLd() {
     name: site.name,
     honorificSuffix: 'Ph.D.',
     url: site.url,
-    image: absolute(headshot.src),
+    image: absolute(pressHeadshot.src),
     description: summary,
     jobTitle,
     worksFor: { '@type': 'Organization', name: employer.name, url: employer.url },

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import CopyButton from '@/components/CopyButton'
+import { pressHeadshot } from '@/components/Headshot'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { longBio, metaDescription, shortBio } from '@/content/bio'
-import { profilePageLd } from '@/lib/structured-data'
-import { orcid } from '@/lib/social-platforms'
+import { plain, profilePageLd } from '@/lib/structured-data'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
@@ -32,12 +33,18 @@ export default function AboutPage() {
 
         <section aria-labelledby="press-heading" className="mt-14 border-t border-rule pt-8">
           <h2 id="press-heading" className="section-title">
-            Short bio
+            Press kit
           </h2>
-          <p className="mb-3 text-base text-muted">For event programs, bylines, and press.</p>
+          <p className="mb-3 text-base text-muted">A short bio and headshot for event programs, bylines, and press.</p>
           <blockquote className="border-l-2 border-accent pl-5 text-base">
             <RichText text={shortBio} />
           </blockquote>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <CopyButton text={plain(shortBio)} label="Copy bio" />
+            <a href={pressHeadshot.src} download="kate-holterhoff-headshot.jpg" className="action-link">
+              Download headshot →
+            </a>
+          </div>
         </section>
       </article>
 
@@ -54,23 +61,9 @@ export default function AboutPage() {
             className="relative mx-auto w-[84%]"
           />
         </div>
-        <ul className="space-y-3">
-          <li>
-            <a href="/kate-holterhoff-headshot.jpg" download="kate-holterhoff-headshot.jpg" className="action-link">
-              Download headshot →
-            </a>
-          </li>
-          <li>
-            <Link href="/cv" className="action-link">
-              Academic CV →
-            </Link>
-          </li>
-          <li>
-            <a href={orcid.href} className="action-link">
-              ORCID →
-            </a>
-          </li>
-        </ul>
+        <Link href="/cv" className="action-link block">
+          Academic CV →
+        </Link>
       </aside>
     </div>
   )
