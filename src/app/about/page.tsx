@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="grid gap-12 md:grid-cols-[1fr_20rem] md:gap-16">
+    <div className="grid gap-12 md:grid-cols-[1fr_24rem] md:gap-14">
       <JsonLd data={profilePageLd()} />
       <article className="max-w-prose">
         <p className="label mb-4">About</p>
@@ -48,17 +48,18 @@ export default function AboutPage() {
         </section>
       </article>
 
-      <aside className="space-y-8 md:self-start">
+      <aside className="space-y-8 md:mt-10 md:self-start">
         {/* Cut-out portrait standing in front of an arch in the accent wash. */}
-        <div className="relative mx-auto max-w-xs pt-6">
+        <div className="relative mx-auto max-w-sm pt-6 md:max-w-none">
           <div aria-hidden className="absolute inset-x-0 bottom-0 top-[18%] rounded-t-full bg-accent-wash" />
           <Image
             src="/kate-about-cutout.webp"
             alt="Portrait of Kate Holterhoff"
             width={900}
             height={1230}
-            sizes="270px"
-            className="relative mx-auto w-[84%]"
+            priority
+            sizes="(min-width: 768px) 340px, 320px"
+            className="relative mx-auto w-[86%]"
           />
         </div>
         <Link href="/cv" className="action-link block">
