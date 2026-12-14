@@ -34,6 +34,8 @@ export default async function PublicationsPage() {
     key: `${entry.title}-${entry.year}`,
     year: entry.year,
     category: entry.category,
+    // Kate's books are academic monographs, so they're listed with her scholarship too.
+    alsoIn: entry.category === 'books' ? ['scholarship'] : undefined,
     sortDate,
     image: entry.image,
     cover:

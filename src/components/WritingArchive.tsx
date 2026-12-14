@@ -16,6 +16,8 @@ export interface ArchiveItem {
   key: string
   year: number
   category: WritingCategory
+  /** Other tabs the item also appears under, e.g. books under Academic Publications. */
+  alsoIn?: ArchiveTab[]
   /** ISO date for live feed items; used only for sorting within a year. */
   sortDate?: string
   /** Header image for a live feed post, shown wide. */
@@ -61,7 +63,7 @@ export default function WritingArchive({ items, categories, projects, citedBy }:
   const byYear = useMemo(() => {
     const groups = new Map<number, ArchiveItem[]>()
     for (const item of items) {
-      if (category !== 'all' && item.category !== category) continue
+      if (category !== 'all' && item.category !== category && !item.alsoIn?.includes(category)) continue
       const list = groups.get(item.year) ?? []
       list.push(item)
       groups.set(item.year, list)
