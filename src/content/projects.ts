@@ -18,8 +18,9 @@ export const projects: Project[] = [
   {
     title: 'The Generative AI Policy Landscape in Open Source',
     url: 'https://oss-ai-policies.netlify.app/',
+    role: 'Author · RedMonk',
     description:
-      'An interactive survey of how 88 open source foundations and projects are responding to AI-generated contributions: where each one stands, when policies appeared, the concerns behind them, disclosure rules, and a searchable directory of every policy.',
+      'An interactive survey of how 88 open source foundations and projects are responding to AI-generated contributions: where each one stands, when policies appeared, the concerns behind them, disclosure rules, and a searchable directory of every policy. Kate introduced it in a [companion post](https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/) on *console.log()*, her RedMonk blog.',
     screenshot: '/projects/oss-ai-policies.webp',
   },
   {
