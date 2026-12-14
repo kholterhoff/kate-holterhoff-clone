@@ -6,7 +6,7 @@ import type { Logo } from '@/content/logos'
 import type { WritingCategory } from '@/content/writing'
 
 /** A category of Kate's writing, all of it, or the works that cite her. */
-export type ArchiveTab = WritingCategory | 'all' | 'cited-by'
+export type ArchiveTab = WritingCategory | 'all' | 'projects' | 'cited-by'
 
 /**
  * One row of the archive. The citation itself is rendered on the server and
@@ -30,6 +30,8 @@ export interface ArchiveItem {
 interface WritingArchiveProps {
   items: ArchiveItem[]
   categories: { id: WritingCategory; label: string }[]
+  /** Server-rendered list of digital projects, shown under its own tab. */
+  projects?: ReactNode
   /** Server-rendered list shown under a separate "Cited by" tab. */
   citedBy?: ReactNode
 }
@@ -37,16 +39,17 @@ interface WritingArchiveProps {
 const isTab = (value: string | null, tabs: { id: string }[]): value is ArchiveTab =>
   value !== null && tabs.some((tab) => tab.id === value)
 
-export default function WritingArchive({ items, categories, citedBy }: WritingArchiveProps) {
+export default function WritingArchive({ items, categories, projects, citedBy }: WritingArchiveProps) {
   const [category, setCategory] = useState<ArchiveTab>('all')
 
   const tabs = useMemo(
     () => [
       { id: 'all' as const, label: 'All' },
       ...categories.filter((option) => items.some((item) => item.category === option.id)),
+      ...(projects ? [{ id: 'projects' as const, label: 'Digital Projects' }] : []),
       ...(citedBy ? [{ id: 'cited-by' as const, label: 'Cited by' }] : []),
     ],
-    [categories, items, citedBy],
+    [categories, items, projects, citedBy]
   )
 
   // The page is static, so a ?category= link is applied once it loads.
@@ -98,12 +101,17 @@ export default function WritingArchive({ items, categories, citedBy }: WritingAr
       </fieldset>
 
       <p className="sr-only" aria-live="polite">
-        {category === 'cited-by' ? 'Showing works that cite Kate.' : `Showing ${count} items: ${current}.`}
+        {category === 'cited-by'
+          ? 'Showing works that cite Kate.'
+          : category === 'projects'
+            ? 'Showing digital projects.'
+            : `Showing ${count} items: ${current}.`}
       </p>
 
       {/* Always in the HTML, so crawlers and agents see who cites Kate; the tab only shows or hides it. */}
       {citedBy ? <div hidden={category !== 'cited-by'}>{citedBy}</div> : null}
-      {category === 'cited-by' ? null : (
+      {projects ? <div hidden={category !== 'projects'}>{projects}</div> : null}
+      {category === 'cited-by' || category === 'projects' ? null : (
         <div className="divide-y divide-rule border-t border-rule">
           {byYear.map(([year, list]) => (
             <section key={year} aria-labelledby={`year-${year}`} className="grid gap-4 py-8 md:grid-cols-[6rem_1fr]">

@@ -6,10 +6,12 @@ import CitedBy from '@/components/CitedBy'
 import Citation from '@/components/Citation'
 import ExternalLink from '@/components/ExternalLink'
 import JsonLd from '@/components/JsonLd'
+import ProjectList from '@/components/ProjectList'
 import WritingArchive, { type ArchiveItem } from '@/components/WritingArchive'
 import { citations } from '@/content/citations'
 import { books } from '@/content/books'
 import { logos } from '@/content/logos'
+import { projects } from '@/content/projects'
 import { type WritingEntry, writing, writingCategories } from '@/content/writing'
 import { getRedMonkPosts } from '@/lib/feeds'
 import { formatDate } from '@/lib/format'
@@ -56,8 +58,8 @@ export default async function PublicationsPage() {
           category: 'technology',
           image: post.image,
         },
-        post.date,
-      ),
+        post.date
+      )
     ),
     ...writing.map((entry) => toItem(entry)),
   ]
@@ -98,6 +100,7 @@ export default async function PublicationsPage() {
         <WritingArchive
           items={items}
           categories={writingCategories}
+          projects={<ProjectList projects={projects} />}
           citedBy={citations.length > 0 ? <CitedBy citations={citations} /> : undefined}
         />
       </section>
