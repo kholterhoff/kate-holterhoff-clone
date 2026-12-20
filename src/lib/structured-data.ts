@@ -152,7 +152,10 @@ export function publicationsLd(books: Book[], works: WritingEntry[]) {
   }
 }
 
-/** Conference talks, as events Kate spoke at. */
+/**
+ * Conference talks, as works Kate gave. Not schema.org Events: Google reads those as
+ * upcoming events to list, and wants a venue, exact dates, and an organizer for each.
+ */
 export function talksLd(talks: MediaItem[]) {
   return {
     '@context': CONTEXT,
@@ -162,12 +165,13 @@ export function talksLd(talks: MediaItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       item: {
-        '@type': 'Event',
+        '@type': 'CreativeWork',
+        genre: 'Talk',
         name: talk.title,
-        startDate: talk.date,
+        datePublished: talk.date,
         ...(talk.url ? { url: talk.url } : {}),
-        ...(talk.eyebrow ? { superEvent: { '@type': 'Event', name: talk.eyebrow } } : {}),
-        performer: kate,
+        ...(talk.eyebrow ? { description: `Talk at ${talk.eyebrow}` } : {}),
+        author: kate,
       },
     })),
   }
