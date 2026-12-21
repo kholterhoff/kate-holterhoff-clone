@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-21",
   "citations": [
     {
       "title": "Towards an Ethical Strategy for Research Data Infrastructures: Digitalizing Archives of Historical Hate",
@@ -55,7 +55,7 @@
       "authors": [
         "Heidi Brunner"
       ],
-      "venue": "Informationswissenschaft Theorie Methode und Praxis",
+      "venue": "Informationswissenschaft: Theorie, Methode und Praxis",
       "year": 2025,
       "url": "https://doi.org/10.18755/iw.2025.14",
       "cites": [
@@ -301,7 +301,7 @@
     {
       "title": "Making Deep History: Zeal, Perseverance, and the Time Revolution of 1859",
       "authors": [
-        "Clive Gamble"
+        "Clive S. Gamble"
       ],
       "year": 2021,
       "url": "https://doi.org/10.1093/oso/9780198870692.001.0001",
@@ -343,6 +343,18 @@
       "url": "https://doi.org/10.1007/s10739-021-09650-9",
       "cites": [
         "The History and Reception of Charles Darwin’s Hypothesis of Pangenesis"
+      ]
+    },
+    {
+      "title": "Pioneers and Feminisms: The Swedish Suffrage Movement as Archival Boundary Object",
+      "authors": [
+        "Rachel Pierce"
+      ],
+      "venue": "Digital Culture & Society",
+      "year": 2021,
+      "url": "https://doi.org/10.14361/dcs-2020-0206",
+      "cites": [
+        "From Disclaimer to Critique: Race and the Digital Image Archivist"
       ]
     },
     {
@@ -432,7 +444,7 @@
     {
       "title": "Monstrous Femininities: Elizabethan Influence on Nineteenth-Century Literature",
       "authors": [
-        "Grace Chen"
+        "Grace Y. Chen"
       ],
       "venue": "UA Campus Repository (The University of Arizona)",
       "year": 2019,
